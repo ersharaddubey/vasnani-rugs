@@ -1,10 +1,21 @@
 import { Link } from "react-router-dom";
 
+const cols = [
+  ["Shop", [["All rugs", "/shop"], ["Offers", "/offer"], ["Cart", "/cart"]]],
+  ["About us", [["Our story", "/about"], ["Journal", "/journal"]]],
+  ["Help", [["Contact", "/contact"], ["Custom rugs", "/contact"]]],
+];
 const Footer = () => (
-  <footer className="bg-primary text-white py-10 px-4 text-center space-y-3">
-    <p className="font-titleFont text-2xl">Gaanth Rugs</p>
-    <p className="text-sm">Handmade rugs from India.</p>
-    <p className="flex justify-center gap-6 text-sm"><Link to="/shop">Shop</Link><Link to="/offer">Offers</Link><Link to="/contact">Contact</Link></p>
+  <footer className="bg-gray-100 border-t border-border">
+    <div className="max-w-container mx-auto px-4 py-12 grid gap-8 sm:grid-cols-4 text-sm">
+      <p className="font-titleFont text-xl uppercase tracking-widest text-primary">Gaanth Rugs</p>
+      {cols.map(([h, list]) => (
+        <div key={h} className="space-y-2">
+          <h3 className="uppercase tracking-wider font-bold">{h}</h3>
+          {list.map(([t, to]) => <Link key={t} to={to} className="block text-secondary hover:text-accent">{t}</Link>)}
+        </div>
+      ))}
+    </div>
   </footer>
 );
 export default Footer;

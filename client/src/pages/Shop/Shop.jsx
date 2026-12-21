@@ -11,9 +11,18 @@ const Shop = () => {
   const [itemsPerPage, setItemsPerPage] = useState(12);
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedCategory = searchParams.get("cat");
-  const setSelectedCategory = (cat) => setSearchParams(cat ? { cat } : {}, { replace: true });
-  const [selectedColor, setSelectedColor] = useState(null);
-  const [selectedBrand, setSelectedBrand] = useState(null);
+  const selectedColor = searchParams.get("color");
+  const selectedBrand = searchParams.get("weave");
+  const setParam = (key) => (value) =>
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (value) next.set(key, value);
+      else next.delete(key);
+      return next;
+    }, { replace: true });
+  const setSelectedCategory = setParam("cat");
+  const setSelectedColor = setParam("color");
+  const setSelectedBrand = setParam("weave");
   const [selectedPrice, setSelectedPrice] = useState(null);
   const [sortBy, setSortBy] = useState("default");
 
@@ -24,9 +33,7 @@ const Shop = () => {
     Boolean(selectedPrice);
 
   const resetAllFilters = () => {
-    setSelectedCategory(null);
-    setSelectedColor(null);
-    setSelectedBrand(null);
+    setSearchParams({}, { replace: true });
     setSelectedPrice(null);
     setSortBy("default");
   };

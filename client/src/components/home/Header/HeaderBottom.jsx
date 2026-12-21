@@ -81,7 +81,7 @@ const HeaderBottom = () => {
   const totalCartCount = products.reduce((acc, p) => acc + (p.quantity || 1), 0);
 
   return (
-    <div className="w-full bg-gray-100/90 border-b border-gray-200 sticky top-20 z-40 backdrop-blur-md">
+    <div className="w-full bg-white border-b border-gray-200 sticky top-0 z-40 backdrop-blur-md">
       <div className="max-w-container mx-auto px-4">
         <Flex className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between w-full py-3 lg:py-0 h-auto lg:h-20 gap-4 lg:gap-0">
           
