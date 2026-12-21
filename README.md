@@ -1,5 +1,11 @@
-# Gaanth Rugs (MERN)
-Chahiye: Node 18+ aur MongoDB (local ya Atlas).
-Terminal 1: cd server && npm install && npm start
-Terminal 2: cd client && npm install && npm run dev
-Atlas: MONGO_URL environment variable set karo.
+# Gaanth Rugs
+
+React + Vite + Tailwind storefront. Demo data and demo payment.
+
+```bash
+corepack enable
+corepack pnpm install
+corepack pnpm dev
+```
+
+`pnpm build` writes to `docs/`, which GitHub Pages serves. Old versions are in `legacy/`.

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaanth Rugs: handmade rugs from India</title>
+<meta name="claude:search" content="Multipage demo website for a handmade rug shop. Visitors browse sample rugs, filter by room and weave, add to a bag and try a custom rug form. Indigo and madder colours with patterned rug artwork.">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Marcellus&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f6f2;--fg:#24222b;--card:#fff;--line:#ddd7cd;--head:#1b2450;--ind:#1b2450;--red:#9c2f2b;--gold:#cf9222;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121425;--fg:#e9e7ef;--card:#1b1e33;--line:#353955;--head:#f1cd83;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121425;--fg:#e9e7ef;--card:#1b1e33;--line:#353955;--head:#f1cd83;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Mukta,system-ui,sans-serif}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;color:var(--head);line-height:1.25}
+h1{font-size:clamp(2rem,5vw,3.4rem);margin:.3em 0}h2{font-size:1.8rem;margin:56px 0 12px}h3{margin:14px 0 2px;font-size:1.2rem}a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{background:var(--ind);color:#fff;text-align:center;font-size:.85rem;padding:4px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px 5%}nav b{font:1.6rem 'Yatra One',serif;color:var(--head);margin-right:auto}
+nav a{text-decoration:none;border-bottom:2px solid transparent}nav a[aria-current],nav a:hover{border-color:var(--red)}#mb{display:none}
+@media(max-width:800px){#mb{display:block}nav a{display:none;width:100%}nav.open a{display:block}header{max-height:90vh;overflow:auto}}
+main{max-width:1180px;margin:auto;padding:28px 5% 60px;min-height:65vh}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:48px;align-items:center}
+.slider{overflow:hidden;background:var(--ind);color:#fff}.track{display:flex;transition:transform .6s}
+.slide{min-width:100%;padding:44px 8%}.slide h1{color:#fff}.slide .rug{max-width:270px;margin:auto}
+.dots{display:flex;gap:8px;justify-content:center;padding-bottom:16px}.dots button{background:none;border:1px solid #fff;color:#fff;min-width:34px;cursor:pointer}.dots .on{background:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:36px 26px;margin:22px 0}
+.grid>div{background:var(--card);border:1px solid var(--line);padding:18px}.rug{display:block;width:100%;height:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.tiles button{font:1.2rem Marcellus,serif;background:var(--card);color:var(--head);border:1px solid var(--line);border-bottom:4px solid var(--red);padding:26px;cursor:pointer}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;padding:11px 24px;font:600 1rem Mukta,sans-serif;text-decoration:none;cursor:pointer}
+button,select,input,textarea{font:inherit}select,input,textarea{padding:10px;background:var(--card);color:var(--fg);border:1px solid var(--line)}
+form{display:grid;gap:12px;max-width:480px}.filters{display:flex;flex-wrap:wrap;gap:12px}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer}
+.band{background:var(--ind);color:#fff;padding:36px;margin:56px 0 0}.band h2{color:#f1cd83;margin-top:0}
+footer{background:var(--ind);color:#fff;text-align:center;padding:36px 5%;line-height:2.2}
+:focus-visible{outline:3px solid var(--gold)}@media(prefers-reduced-motion:reduce){.track{transition:none}}
+.slide{position:relative;aspect-ratio:1400/620;min-height:420px;background-size:cover;background-position:68% bottom;padding:0;color:var(--fg)}
+.copy{position:absolute;left:5%;top:8%;max-width:min(430px,88%);background:#fffffff0;color:#222;padding:20px 28px}.copy h1{color:#1b2450;font-size:clamp(1.5rem,3.2vw,2.6rem)}
+.slider{margin:-28px calc(50% - 50vw) 0;background:none}.dots{padding:12px}.dots button{color:var(--fg);border-color:var(--line)}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.tiles button{background:none;border:0;padding:0}.tiles img{display:block;width:100%;margin-bottom:8px}
+.grid>div{background:none;border:0;padding:0}.grid .rug{background:#eee9e0;padding:18px}.hero>.rug{max-width:380px;margin:auto}
+h2{text-align:center}body{overflow-x:hidden}.top{display:none}
+:root:not([data-theme=dark]){--bg:#fff}
+</style>
+</head>
+<body>
+<header><div class="top">Sample store: prices and policies are placeholders</div><nav><b>Gaanth Rugs</b><button id="mb" onclick="this.parentNode.classList.toggle('open')">Menu</button><a href="#home">Home</a><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#wallart">Wall art</a><a href="#projects">Projects</a><a href="#journal">Journal</a><a href="#craft">Craft</a><a href="#custom">Custom</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#bag">Bag (<span id="n">0</span>)</a></nav></header>
+<main id="m"></main>
+<footer><p><a href="#sizes">Size guide</a> | <a href="#care">Rug care</a> | <a href="#faq">FAQ</a> | <a href="#shipping">Shipping and returns</a> | <a href="#visit">Visit us</a> | <a href="#trade">Trade enquiries</a> | <a href="#privacy">Privacy</a></p>Gaanth Rugs demo website. Products, prices and policies are samples.</footer>
+<script>
+const R=[
+['Neel Bagh','Living room','Hand knotted',48000,'#1f2a5a','#a3322c','#e9dfc8'],
+['Laal Qila','Dining room','Hand knotted',56000,'#7d241f','#d99a1e','#2b2b45'],
+['Haldi','Bedroom','Hand tufted',18500,'#b87d0e','#f3e2b3','#8a3b25'],
+['Sagar','Living room','Hand loom',22000,'#14606b','#cfe3df','#1f2a5a'],
+['Gulabi Nagar','Bedroom','Flat weave',9800,'#b4486a','#f4d7d5','#7d241f'],
+['Aravalli','Dining room','Flat weave',12500,'#4d5d3a','#d8cfae','#8b6b45'],
+['Jharokha','Hallway','Hand knotted',32000,'#5a2a4f','#e0b04a','#f1e6d2'],
+['Titli','Kids room','Hand tufted',14500,'#2f7f8f','#f2c14e','#e8765c'],
+['Registan','Living room','Hand tufted',26000,'#a8622d','#ead7b0','#6e3b1f'],
+['Baarish','Bedroom','Hand loom',19800,'#4a5a72','#cdd5de','#2b3447'],
+['Phulkari','Hallway','Flat weave',8600,'#c2452d','#f0b429','#2e6b4f'],
+['Chandni','Living room','Hand knotted',64000,'#8d8a86','#f4f1ea','#3d3b45']];
+const W={'Hand knotted':'Every knot is tied by hand on the warp. It takes the longest and lasts the longest.','Hand tufted':'Yarn is punched into a backing with a hand tool. Quicker to make, soft underfoot.','Hand loom':'Woven on a loom for an even, refined surface.','Flat weave':'No pile. Light, reversible and easy to move.'};
+const cache={};
+function rugCanvas(a,b,c){const k=a+b+c;if(cache[k])return cache[k];
+const v=Math.max(0,R.findIndex(r=>r[4]==a))%6,W0=360,H=500,e=document.createElement('canvas');e.width=W0;e.height=H;const g=e.getContext('2d');
+let n=v*97+13;const rnd=()=>(n=(n*16807)%2147483647)/2147483647;
+const box=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)},dot=(x,y,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const dm=(x,y,w,h,f)=>{g.fillStyle=f;g.beginPath();g.moveTo(x,y-h);g.lineTo(x+w,y);g.lineTo(x,y+h);g.lineTo(x-w,y);g.fill()};
+const flower=(x,y,r,f,m)=>{for(let i=0;i<8;i++)dot(x+Math.cos(i*.785)*r,y+Math.sin(i*.785)*r,r*.55,f);dot(x,y,r*.6,m)};
+box(0,12,W0,H-24,a);
+if(v<2){box(14,26,332,448,c);box(20,32,320,436,b);box(52,64,256,372,c);box(58,70,244,360,a);
+ for(let x=36;x<340;x+=32){flower(x,48,7,c,a);flower(x,452,7,c,a)}for(let y=80;y<430;y+=32){flower(36,y,7,c,a);flower(324,y,7,c,a)}
+ for(let y=92;y<420;y+=36)for(let x=80;x<300;x+=40)flower(x+(y%72?0:20)-10,y,3,b,c);
+ if(v){dm(180,250,100,150,c);dm(180,250,82,126,b);flower(180,250,34,c,a)}else{flower(180,250,62,b,c);flower(180,250,34,c,a);flower(180,250,12,a,b)}}
+else if(v==2){for(let i=0;i<26;i++){g.strokeStyle=i%2?b:c;g.globalAlpha=.25+rnd()*.6;g.lineWidth=4+rnd()*34;g.beginPath();g.moveTo(-20,rnd()*H);g.bezierCurveTo(100,rnd()*H,240,rnd()*H,380,rnd()*H);g.stroke()}g.globalAlpha=1}
+else if(v==3){for(let y=40;y<470;y+=46){g.strokeStyle=b;g.lineWidth=3;for(const d of [0,10]){g.beginPath();for(let x=0;x<=360;x+=45)g.lineTo(x,y+d+(x%90?18:-4));g.stroke()}}box(0,12,26,H,c);box(334,12,26,H,c)}
+else if(v==4){for(let y=12;y<488;y+=68)for(let x=0;x<360;x+=72){dm(x+36,y+34,36,34,b);dm(x+36,y+34,22,21,c);dm(x+36,y+34,8,8,a)}}
+else{let y=30;while(y<470){const h=8+rnd()*40;box(0,y,360,h,[b,c,a][rnd()*3|0]);y+=h+4}}
+for(let i=0;i<9000;i++){g.fillStyle=rnd()<.5?'rgba(255,255,255,.13)':'rgba(0,0,0,.14)';g.fillRect(rnd()*W0,12+rnd()*(H-24),1+rnd()*3,2)}
+g.clearRect(0,0,W0,12);g.clearRect(0,H-12,W0,12);g.fillStyle='#cfc4ab';for(let x=3;x<W0;x+=6){g.fillRect(x,0,2,13);g.fillRect(x,H-13,2,13)}
+return cache[k]=e}
+function rug(a,b,c){return `<img class="rug" alt="Rug design" src="${rugCanvas(a,b,c).toDataURL()}">`}
+function scene(i,wall,W0=1400,H=620){const k='s'+i+wall+W0;if(cache[k])return cache[k];const e=document.createElement('canvas');e.width=W0;e.height=H;const g=e.getContext('2d');
+const box=(x,y,w,h,f,r=0)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+const fy=H*.56,m=W0*(W0>900?.68:.5);box(0,0,W0,fy,wall);box(0,fy,W0,H-fy,'#b9977a');g.strokeStyle='#a68568';for(let y=fy;y<H;y+=26){g.beginPath();g.moveTo(0,y);g.lineTo(W0,y);g.stroke()}
+box(m-70,H*.08,140,H*.22,'#f3eee4');box(m-55,H*.11,110,H*.16,R[i][5]);
+const sw=Math.min(W0*.5,560),sx=m-sw/2;box(sx,fy-150,sw,110,'#d9d0c1',30);box(sx-26,fy-90,sw+52,88,'#cfc4b2',22);box(sx+40,fy-132,100,70,R[i][5],18);box(sx+sw-140,fy-132,100,70,R[i][4],18);
+for(const x of [sx,sx+sw-12])box(x,fy-4,12,26,'#5b4231');
+const src=rugCanvas(R[i][4],R[i][5],R[i][6]),top=fy+24,h=H-top-18;
+g.save();g.shadowColor='#0006';g.shadowBlur=18;
+for(let y=0;y<h;y++){const t=y/h,w=sw*(.95+.5*t);g.drawImage(src,t*(src.height-1),0,1,src.width,0,0,0,0);g.save();g.translate(m,top+y);g.rotate(-Math.PI/2);g.drawImage(src,y/h*(src.width-1),0,1,src.height,-.5,-w/2,1.5,w);g.restore()}g.restore();
+for(let j=0;j<9;j++){g.fillStyle=j%2?'#4f6b46':'#3f5a3b';g.beginPath();g.ellipse(sx-90+Math.sin(j*2)*30,fy-100-j*9,13,38,Math.sin(j*3)*.9,0,7);g.fill()}box(sx-118,fy-70,58,70,'#8a4b32',8);
+return cache[k]=e.toDataURL('image/jpeg',.85)}
+let si=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function slide(i){const t=document.querySelector('.track');if(!t)return;si=(i+3)%3;t.style.transform=`translateX(-${si*100}%)`;[...t.children].forEach((e,k)=>e.inert=k!=si);document.querySelectorAll('.dots [data-i]').forEach(d=>d.classList.toggle('on',d.dataset.i==si))}
+setInterval(()=>{if(!paused&&!document.querySelector('.slider:hover'))slide(si+1)},5000);
+const hero=[['Rugs tied by hand, one knot at a time','Handmade rugs from India for every room.','shop','Shop rugs',0],['Colour that warms a room','See our heritage, desert, monsoon and festive collections.','collections','View collections',1],['Your size, your colours','Tell us about your room and design a custom rug.','custom','Start a custom rug',3]];
+const home=()=>{si=0;return `<section class="slider"><div class="track">${hero.map(([t,p,l,x,i],k)=>`<div class="slide" style="background-image:url(${scene([0,8,3][k],['#cbbfae','#d8c3ae','#aebdc0'][k])})"${k?' inert':''}><div class="copy"><h1>${t}</h1><p>${p}</p><a class="btn" href="#${l}">${x}</a></div></div>`).join('')}</div><div class="dots">${[0,1,2].map(i=>`<button data-i="${i}" class="${i?'':'on'}" aria-label="Slide ${i+1}" onclick="slide(${i})">${i+1}</button>`).join('')}<button onclick="paused=!paused;this.textContent=paused?'Play':'Pause'">${paused?'Play':'Pause'}</button></div></section><h2>Shop by room</h2><div class="tiles">${rooms.map(x=>`<button onclick="go('${x}')"><img alt="" src="${scene([0,1,2,7,10][rooms.indexOf(x)],['#cbbfae','#b9c2b4','#d3c0bd','#b7c6cc','#d9cdb4'][rooms.indexOf(x)],700,520)}">${x}</button>`).join('')}</div><h2>New in</h2><div class="grid">${[11,6,7,8].map(i=>card(R[i],i)).join('')}</div><h2>How we make them</h2><div class="hero">${Object.entries(W).map(([k,v])=>`<div><h3>${k}</h3><p>${v}</p></div>`).join('')}</div><div class="band"><h2>Planning a hotel, office or home project?</h2><p>Share your sizes and timeline with us.</p><a class="btn" href="#trade">Trade enquiry</a></div>`};
+let bag=[];try{bag=JSON.parse(localStorage.getItem('bag'))||[]}catch(e){}
+const $=id=>document.getElementById(id),rs=n=>'₹'+n.toLocaleString('en-IN');
+const card=(r,i)=>`<div>${rug(r[4],r[5],r[6])}<h3><a href="#p${i}">${r[0]}</a></h3><p>${r[2]}, ${r[1].toLowerCase()}<br>${rs(r[3])} (5×8 ft)</p><button class="btn" onclick="add(${i})">Add to bag</button></div>`;
+const list=(room='',weave='')=>R.map((r,i)=>(!room||r[1]==room)&&(!weave||r[2]==weave)?card(r,i):'').join('')||'<p>No rugs match. Choose “All” in one filter.</p>';
+const opts=(label,a)=>`<option value="">${label}</option>`+a.map(x=>`<option>${x}</option>`).join('');
+const rooms=['Living room','Dining room','Bedroom','Kids room','Hallway'];
+const form=(extra,btn)=>`<form onsubmit="event.preventDefault();this.querySelector('p').textContent='This is a demo, so nothing was sent.'"><input required placeholder="Your name" aria-label="Your name"><input required type="tel" placeholder="Phone number" aria-label="Phone number">${extra}<button class="btn">${btn}</button><p role="status"></p></form>`;
+const P={
+home,
+shop:()=>`<h1>All rugs</h1><div class="filters"><select id="r" aria-label="Room" onchange="filter()">${opts('All rooms',rooms)}</select><select id="w" aria-label="Weave" onchange="filter()">${opts('All weaves',Object.keys(W))}</select></div><div class="grid" id="g">${list()}</div>`,
+craft:()=>`<h1>Four ways to make a rug</h1>${Object.entries(W).map(([k,v])=>`<h2>${k}</h2><p>${v}</p>`).join('')}`,
+custom:()=>`<h1>Custom rug</h1><p>Tell us the size, colours and room.</p>${form('<input placeholder="Size, for example 6×9 ft" aria-label="Size"><textarea rows="4" placeholder="Colours, pattern, room" aria-label="Details"></textarea>','Send request')}`,
+about:()=>`<h1>About us</h1><p>Gaanth means knot. This page is ready for your story: when you started, where your weavers work and what makes your rugs different.</p><div class="band"><h2>Care for your rug</h2><p>Vacuum gently, turn it every few months and blot spills at once.</p></div>`,
+contact:()=>`<h1>Contact us</h1>${form('<textarea rows="4" placeholder="Your message" aria-label="Message"></textarea>','Send message')}`,
+bag:()=>`<h1>Your bag</h1>${bag.length?bag.map((i,k)=>`<p>${R[i][0]}, ${rs(R[i][3])} <button onclick="del(${k})">Remove</button></p>`).join('')+`<h2>Total ${rs(bag.reduce((s,i)=>s+R[i][3],0))}</h2><p>Checkout is not connected in this demo.</p>`:'<p>Your bag is empty. <a href="#shop">Browse rugs</a></p>'}`};
+const sec=(t,a)=>`<h1>${t}</h1>`+a.map(([h,x])=>`<h2>${h}</h2><p>${x}</p>`).join('');
+const grid=a=>`<div class="grid">${a.map(i=>card(R[i],i)).join('')}</div>`;
+const faq=(t,a)=>`<h1>${t}</h1>`+a.map(([q,x])=>`<details><summary><h3 style="display:inline">${q}</h3></summary><p>${x}</p></details>`).join('');
+R.forEach((r,i)=>P['p'+i]=()=>`<p><a href="#shop">Back to all rugs</a></p><section class="hero">${rug(r[4],r[5],r[6])}<div><h1>${r[0]}</h1><p>${W[r[2]]}</p><p>Weave: ${r[2]}<br>Suggested room: ${r[1]}<br>Size: 5×8 ft (150×240 cm)<br>Price: ${rs(r[3])}</p><button class="btn" onclick="add(${i})">Add to bag</button> <a href="#custom">Ask for another size</a></div></section><h2>You may also like</h2>${grid([1,2,3].map(n=>(i+n)%R.length))}`);
+Object.assign(P,{
+collections:()=>`<h1>Collections</h1><h2>Heritage</h2><p>Deep indigo and madder red with strong borders. Works well with wooden furniture.</p>${grid([0,1,6])}<h2>Desert earth</h2><p>Sand, rust and olive for calm, warm rooms.</p>${grid([8,5,2])}<h2>Monsoon</h2><p>Cool blues and greys that make small rooms feel open.</p>${grid([3,9,11])}<h2>Festive</h2><p>Bright colour for children’s rooms, entrances and celebrations.</p>${grid([4,7,10])}`,
+wallart:()=>sec('Wall art',[['Woven tapestries','A rug-style piece for the wall. Good above a sofa or bed, where it also softens echo.'],['Hanging it safely','Stitch a cloth sleeve along the back, pass a wooden rod through it and support the rod at both ends.'],['Made to order','Send us your wall width and colours from the Custom page.']]),
+projects:()=>sec('Projects',[['Homes','Start with the largest room, then repeat one colour in smaller rugs elsewhere.'],['Hotels','Lobbies and corridors need dense, low pile rugs that handle luggage and footfall.'],['Offices','Flat weaves let chairs move easily and are simple to clean.'],['Shops and restaurants','Choose patterned, mid-tone designs that hide marks between cleanings.']])+'<a class="btn" href="#trade">Discuss a project</a>',
+journal:()=>faq('Journal',[['How big should a living room rug be?','Large enough for at least the front legs of every seat to rest on it. In many rooms that means 6×9 ft or 8×10 ft. Leave some bare floor around the edges.'],['Which rug works under a dining table?','Add about 2 ft to each side of the table so chairs stay on the rug when pulled out. Flat weaves are the easiest to keep clean.'],['Wool or silk?','Wool is springy, hard wearing and forgiving of daily use. Silk has a fine shine and suits low traffic rooms. Viscose looks similar to silk but is weak when wet.'],['How to choose a colour','Pick one colour already in the room, such as from cushions or curtains, and let the rug repeat it. Busy rooms benefit from a quiet rug.']]),
+sizes:()=>sec('Size guide',[['2×3 ft','Doorway or bedside.'],['3×5 ft','Small study or in front of a kitchen counter.'],['5×8 ft','Compact living room or under a coffee table.'],['6×9 ft','Medium living room or beneath the lower part of a queen bed.'],['8×10 ft','Large living room or a six seat dining table.'],['9×12 ft','Spacious rooms where all furniture sits on the rug.']]),
+care:()=>sec('Rug care',[['Every week','Vacuum without a rotating brush, and avoid pulling at the fringe.'],['Spills','Blot with a clean dry cloth. Do not rub or pour hot water.'],['Every six months','Turn the rug around so wear and sunlight are even.'],['Deep cleaning','Use a professional rug cleaner, especially for silk and viscose.'],['Storage','Roll, never fold, and keep it dry in a breathable cover.']]),
+faq:()=>faq('Questions',[['How can I tell if a rug is hand knotted?','Turn it over. The pattern shows clearly on the back, knots are slightly uneven and the fringe is part of the foundation.'],['Do new wool rugs shed?','Yes, some loose fibre is normal in the first months and reduces with vacuuming.'],['Do I need a rug pad?','On smooth floors, yes. It reduces slipping and wear.'],['Can I get a custom size?','Use the Custom page to describe what you need.']]),
+shipping:()=>sec('Shipping and returns',[['Delivery (sample policy)','Ready rugs are dispatched in 5 to 7 working days. Custom rugs take several weeks, confirmed with your order.'],['Returns (sample policy)','Unused ready rugs can be returned within 7 days. Custom rugs cannot be returned.'],['Damage','Photograph the package and rug and contact us within 48 hours.']]),
+visit:()=>sec('Visit us',[['Showroom','Add your showroom address here.'],['Opening hours','Add your days and timings here.'],['What to bring','Room measurements, a photo of the space and a fabric or paint sample.']]),
+trade:()=>'<h1>Trade enquiries</h1><p>For architects, interior designers and hotels.</p>'+form('<input placeholder="Company" aria-label="Company"><textarea rows="4" placeholder="Project, quantity, timeline" aria-label="Project details"></textarea>','Send enquiry'),
+privacy:()=>sec('Privacy (sample)',[['This demo','Your bag is saved only in this browser. The forms do not send or store anything.'],['Before launch','Replace this page with your real privacy policy, covering what you collect, why and how people can ask for deletion.']]),
+about:()=>sec('About us',[['Our name','Gaanth means knot, the smallest part of a hand knotted rug.'],['What we make','Rugs and wall pieces in four weaves, in ready and custom sizes.'],['How we work','You choose a design, we confirm size, colour and timeline, and weaving or dispatch begins.'],['Your story','Add your founding year, weaving locations, team and any certificates you actually hold.']])
+});
+function save(){$('n').textContent=bag.length;try{localStorage.setItem('bag',JSON.stringify(bag))}catch(e){}}
+function add(i){bag.push(i);save()}
+function del(k){bag.splice(k,1);save();show()}
+function filter(){$('g').innerHTML=list($('r').value,$('w').value)}
+function go(room){location.hash='shop';show();$('r').value=room;filter()}
+let last;
+function show(){document.querySelector('nav').classList.remove('open');const h=location.hash.slice(1),p=P[h]?h:'home';$('m').innerHTML=P[p]();document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(last!=p)scrollTo(0,0);last=p}
+addEventListener('hashchange',()=>{if(location.hash.slice(1)!=last)show()});
+save();show();
+</script>
+</body>
+</html>
