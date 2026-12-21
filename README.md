@@ -1,11 +1,13 @@
 # Gaanth Rugs
 
-React + Vite + Tailwind storefront. Demo data and demo payment.
+- `client/`: React + Vite + Tailwind storefront
+- `server/`: Express + MongoDB API (products, enquiries). The client does not call it yet.
+- `docs/`: built site served by GitHub Pages. Do not edit by hand.
 
-```bash
-corepack enable
-corepack pnpm install
-corepack pnpm dev
-```
+## Client (Node 22+)
+    cd client && corepack enable && corepack pnpm install && corepack pnpm dev
 
-`pnpm build` writes to `docs/`, which GitHub Pages serves. Old versions are in `legacy/`.
+`corepack pnpm build` writes to `docs/`.
+
+## Server (needs MongoDB; set MONGO_URL for Atlas)
+    cd server && npm install && npm start

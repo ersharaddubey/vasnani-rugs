@@ -26,7 +26,7 @@ app.post('/api/enquiries', async (req,res)=>{
   try { const {name,contact,message} = req.body; await Enquiry.create({name,contact,message}); res.status(201).json({ok:true}); }
   catch { res.status(400).json({ok:false}); }
 });
-app.use(express.static(new URL('../client/dist',import.meta.url).pathname));
+app.use(express.static(new URL('../docs',import.meta.url).pathname));
 
 await mongoose.connect(process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/gaanth');
 for (const p of seed) await Product.updateOne({name:p.name},{$setOnInsert:p},{upsert:true});
