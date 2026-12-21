@@ -84,7 +84,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-gray-300 uppercase">Phone & WhatsApp</h4>
-                  <p className="text-sm font-semibold">+1 (800) 555-GAANTH (6732)</p>
+                  <p className="text-sm font-semibold">Add your phone number</p>
                 </div>
               </div>
 
@@ -94,7 +94,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-gray-300 uppercase">Global Headquarters</h4>
-                  <p className="text-sm font-semibold">5th Avenue, Fashion District, New York, NY</p>
+                  <p className="text-sm font-semibold">Add your showroom address</p>
                 </div>
               </div>
 
