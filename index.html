@@ -5,33 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gaanth Rugs: handmade rugs from India</title>
 <meta name="claude:search" content="Multipage demo website for a handmade rug shop. Visitors browse sample rugs, filter by room and weave, add to a bag and try a custom rug form. Indigo and madder colours with patterned rug artwork.">
-<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Marcellus&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbfaf7;--fg:#22222a;--card:#fff;--line:#dcd8d0;--ind:#1f2a5a;--red:#a3322c;--gold:#d99a1e;--head:#1f2a5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15172a;--fg:#ecebf2;--card:#1f2238;--line:#383c5a;--head:#f0c267;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#15172a;--fg:#ecebf2;--card:#1f2238;--line:#383c5a;--head:#f0c267;color-scheme:dark}
+:root{--bg:#f8f6f2;--fg:#24222b;--card:#fff;--line:#ddd7cd;--head:#1b2450;--ind:#1b2450;--red:#9c2f2b;--gold:#cf9222;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121425;--fg:#e9e7ef;--card:#1b1e33;--line:#353955;--head:#f1cd83;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121425;--fg:#e9e7ef;--card:#1b1e33;--line:#353955;--head:#f1cd83;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Mukta,system-ui,sans-serif}
-h1,h2{font-family:'Yatra One',Georgia,serif;font-weight:400;color:var(--head);line-height:1.2}
-h1{font-size:clamp(2.1rem,6vw,3.8rem);margin:0 0 .4em}h3{margin:.6em 0 0}
-nav{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:12px 5%;border-bottom:1px solid var(--line)}
-nav b{font:1.5rem 'Yatra One',serif;color:var(--head);margin-right:auto}
-a{color:inherit}nav a{text-decoration:none}nav a[aria-current]{border-bottom:3px solid var(--red)}
-main{max-width:1100px;margin:auto;padding:28px 5%;min-height:60vh}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px;margin:20px 0 40px}
-.rug{aspect-ratio:3/4;border:12px solid var(--a);outline:4px dashed var(--gold);outline-offset:3px;background:conic-gradient(from 45deg,var(--b) 25%,var(--c) 0 50%,var(--b) 0 75%,var(--c) 0) 0 0/44px 44px;position:relative}
-.rug::after{content:"";position:absolute;inset:18%;background:var(--a);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:.92}
-.btn{display:inline-block;background:var(--red);color:#fff;border:0;padding:10px 20px;font:600 1rem Mukta,sans-serif;cursor:pointer;text-decoration:none}
-select,input,textarea{font:inherit;padding:9px;background:var(--card);color:var(--fg);border:1px solid var(--line)}
-form{display:grid;gap:12px;max-width:460px}.filters{display:flex;flex-wrap:wrap;gap:10px}
-.band{background:var(--ind);color:#fff;padding:24px;margin:32px 0}.band h2{color:#f0c267;margin-top:0}
-footer{border-top:1px solid var(--line);padding:24px 5%;text-align:center}
-:focus-visible{outline:3px solid var(--gold)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Mukta,system-ui,sans-serif}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;color:var(--head);line-height:1.25}
+h1{font-size:clamp(2rem,5vw,3.4rem);margin:.3em 0}h2{font-size:1.8rem;margin:56px 0 12px}h3{margin:14px 0 2px;font-size:1.2rem}a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{background:var(--ind);color:#fff;text-align:center;font-size:.85rem;padding:4px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px 5%}nav b{font:1.6rem 'Yatra One',serif;color:var(--head);margin-right:auto}
+nav a{text-decoration:none;border-bottom:2px solid transparent}nav a[aria-current],nav a:hover{border-color:var(--red)}#mb{display:none}
+@media(max-width:800px){#mb{display:block}nav a{display:none;width:100%}nav.open a{display:block}header{max-height:90vh;overflow:auto}}
+main{max-width:1180px;margin:auto;padding:28px 5% 60px;min-height:65vh}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:48px;align-items:center}
+.slider{overflow:hidden;background:var(--ind);color:#fff}.track{display:flex;transition:transform .6s}
+.slide{min-width:100%;padding:44px 8%}.slide h1{color:#fff}.slide .rug{max-width:270px;margin:auto}
+.dots{display:flex;gap:8px;justify-content:center;padding-bottom:16px}.dots button{background:none;border:1px solid #fff;color:#fff;min-width:34px;cursor:pointer}.dots .on{background:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:36px 26px;margin:22px 0}
+.grid>div{background:var(--card);border:1px solid var(--line);padding:18px}.rug{display:block;width:100%;height:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.tiles button{font:1.2rem Marcellus,serif;background:var(--card);color:var(--head);border:1px solid var(--line);border-bottom:4px solid var(--red);padding:26px;cursor:pointer}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;padding:11px 24px;font:600 1rem Mukta,sans-serif;text-decoration:none;cursor:pointer}
+button,select,input,textarea{font:inherit}select,input,textarea{padding:10px;background:var(--card);color:var(--fg);border:1px solid var(--line)}
+form{display:grid;gap:12px;max-width:480px}.filters{display:flex;flex-wrap:wrap;gap:12px}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer}
+.band{background:var(--ind);color:#fff;padding:36px;margin:56px 0 0}.band h2{color:#f1cd83;margin-top:0}
+footer{background:var(--ind);color:#fff;text-align:center;padding:36px 5%;line-height:2.2}
+:focus-visible{outline:3px solid var(--gold)}@media(prefers-reduced-motion:reduce){.track{transition:none}}
 </style>
 </head>
 <body>
-<nav><b>Gaanth Rugs</b><a href="#home">Home</a><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#wallart">Wall art</a><a href="#projects">Projects</a><a href="#journal">Journal</a><a href="#craft">Craft</a><a href="#custom">Custom</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#bag">Bag (<span id="n">0</span>)</a></nav>
+<header><div class="top">Sample store: prices and policies are placeholders</div><nav><b>Gaanth Rugs</b><button id="mb" onclick="this.parentNode.classList.toggle('open')">Menu</button><a href="#home">Home</a><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#wallart">Wall art</a><a href="#projects">Projects</a><a href="#journal">Journal</a><a href="#craft">Craft</a><a href="#custom">Custom</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#bag">Bag (<span id="n">0</span>)</a></nav></header>
 <main id="m"></main>
 <footer><p><a href="#sizes">Size guide</a> | <a href="#care">Rug care</a> | <a href="#faq">FAQ</a> | <a href="#shipping">Shipping and returns</a> | <a href="#visit">Visit us</a> | <a href="#trade">Trade enquiries</a> | <a href="#privacy">Privacy</a></p>Gaanth Rugs demo website. Products, prices and policies are samples.</footer>
 <script>
@@ -49,15 +55,29 @@ const R=[
 ['Phulkari','Hallway','Flat weave',8600,'#c2452d','#f0b429','#2e6b4f'],
 ['Chandni','Living room','Hand knotted',64000,'#8d8a86','#f4f1ea','#3d3b45']];
 const W={'Hand knotted':'Every knot is tied by hand on the warp. It takes the longest and lasts the longest.','Hand tufted':'Yarn is punched into a backing with a hand tool. Quicker to make, soft underfoot.','Hand loom':'Woven on a loom for an even, refined surface.','Flat weave':'No pile. Light, reversible and easy to move.'};
+function rug(a,b,c){let o=`<svg class="rug" viewBox="0 0 300 420" role="img" aria-label="Rug pattern">`;
+const box=(x,f)=>o+=`<rect x="${x}" y="${x+10}" width="${300-2*x}" height="${400-2*x}" fill="${f}"/>`,dm=(x,y,w,h,f)=>o+=`<path d="M${x} ${y-h}L${x+w} ${y}L${x} ${y+h}L${x-w} ${y}Z" fill="${f}"/>`;
+for(let x=12;x<292;x+=8)o+=`<path d="M${x} 0V420" stroke="#b9ad96" stroke-width="2"/>`;
+box(8,a);box(20,c);box(24,b);box(50,c);box(54,a);
+for(let x=48;x<=252;x+=34){dm(x,47,9,9,c);dm(x,373,9,9,c)}
+for(let y=81;y<=339;y+=32){dm(37,y,9,9,c);dm(263,y,9,9,c)}
+dm(150,210,86,128,b);dm(150,210,66,100,c);dm(150,210,46,70,a);dm(150,210,22,34,b);dm(150,210,8,12,c);
+for(const x of [80,220])for(const y of [100,320]){dm(x,y,17,22,b);dm(x,y,7,10,c)}
+return o+'</svg>'}
+let si=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function slide(i){const t=document.querySelector('.track');if(!t)return;si=(i+3)%3;t.style.transform=`translateX(-${si*100}%)`;[...t.children].forEach((e,k)=>e.inert=k!=si);document.querySelectorAll('.dots [data-i]').forEach(d=>d.classList.toggle('on',d.dataset.i==si))}
+setInterval(()=>{if(!paused&&!document.querySelector('.slider:hover'))slide(si+1)},5000);
+const hero=[['Rugs tied by hand, one knot at a time','Handmade rugs from India for every room.','shop','Shop rugs',0],['Colour that warms a room','See our heritage, desert, monsoon and festive collections.','collections','View collections',1],['Your size, your colours','Tell us about your room and design a custom rug.','custom','Start a custom rug',3]];
+const home=()=>{si=0;return `<section class="slider"><div class="track">${hero.map(([t,p,l,x,i],k)=>`<div class="slide"${k?' inert':''}><div class="hero"><div><h1>${t}</h1><p>${p}</p><a class="btn" href="#${l}">${x}</a></div>${rug(...R[i].slice(4))}</div></div>`).join('')}</div><div class="dots">${[0,1,2].map(i=>`<button data-i="${i}" class="${i?'':'on'}" aria-label="Slide ${i+1}" onclick="slide(${i})">${i+1}</button>`).join('')}<button onclick="paused=!paused;this.textContent=paused?'Play':'Pause'">${paused?'Play':'Pause'}</button></div></section><h2>Shop by room</h2><div class="tiles">${rooms.map(x=>`<button onclick="go('${x}')">${x}</button>`).join('')}</div><h2>New in</h2><div class="grid">${[11,6,7,8].map(i=>card(R[i],i)).join('')}</div><h2>How we make them</h2><div class="hero">${Object.entries(W).map(([k,v])=>`<div><h3>${k}</h3><p>${v}</p></div>`).join('')}</div><div class="band"><h2>Planning a hotel, office or home project?</h2><p>Share your sizes and timeline with us.</p><a class="btn" href="#trade">Trade enquiry</a></div>`};
 let bag=[];try{bag=JSON.parse(localStorage.getItem('bag'))||[]}catch(e){}
 const $=id=>document.getElementById(id),rs=n=>'₹'+n.toLocaleString('en-IN');
-const card=(r,i)=>`<div><div class="rug" style="--a:${r[4]};--b:${r[5]};--c:${r[6]}"></div><h3><a href="#p${i}">${r[0]}</a></h3><p>${r[2]}, ${r[1].toLowerCase()}<br>${rs(r[3])} (5×8 ft)</p><button class="btn" onclick="add(${i})">Add to bag</button></div>`;
+const card=(r,i)=>`<div>${rug(r[4],r[5],r[6])}<h3><a href="#p${i}">${r[0]}</a></h3><p>${r[2]}, ${r[1].toLowerCase()}<br>${rs(r[3])} (5×8 ft)</p><button class="btn" onclick="add(${i})">Add to bag</button></div>`;
 const list=(room='',weave='')=>R.map((r,i)=>(!room||r[1]==room)&&(!weave||r[2]==weave)?card(r,i):'').join('')||'<p>No rugs match. Choose “All” in one filter.</p>';
 const opts=(label,a)=>`<option value="">${label}</option>`+a.map(x=>`<option>${x}</option>`).join('');
 const rooms=['Living room','Dining room','Bedroom','Kids room','Hallway'];
 const form=(extra,btn)=>`<form onsubmit="event.preventDefault();this.querySelector('p').textContent='This is a demo, so nothing was sent.'"><input required placeholder="Your name" aria-label="Your name"><input required type="tel" placeholder="Phone number" aria-label="Phone number">${extra}<button class="btn">${btn}</button><p role="status"></p></form>`;
 const P={
-home:()=>`<section class="hero"><div><h1>Rugs tied by hand, one knot at a time</h1><p>Handmade rugs from India for living rooms, dining rooms and bedrooms.</p><a class="btn" href="#shop">Shop rugs</a></div><div class="rug" style="--a:#1f2a5a;--b:#a3322c;--c:#e9dfc8;max-width:330px;width:80%;margin:auto"></div></section><h2>Shop by room</h2><p>${rooms.map(x=>`<button class="btn" onclick="go('${x}')">${x}</button>`).join(' ')}</p><h2>New in</h2><div class="grid">${R.slice(0,3).map(card).join('')}</div><div class="band"><h2>Want your own size or colour?</h2><a class="btn" href="#custom">Design a custom rug</a></div>`,
+home,
 shop:()=>`<h1>All rugs</h1><div class="filters"><select id="r" aria-label="Room" onchange="filter()">${opts('All rooms',rooms)}</select><select id="w" aria-label="Weave" onchange="filter()">${opts('All weaves',Object.keys(W))}</select></div><div class="grid" id="g">${list()}</div>`,
 craft:()=>`<h1>Four ways to make a rug</h1>${Object.entries(W).map(([k,v])=>`<h2>${k}</h2><p>${v}</p>`).join('')}`,
 custom:()=>`<h1>Custom rug</h1><p>Tell us the size, colours and room.</p>${form('<input placeholder="Size, for example 6×9 ft" aria-label="Size"><textarea rows="4" placeholder="Colours, pattern, room" aria-label="Details"></textarea>','Send request')}`,
@@ -67,7 +87,7 @@ bag:()=>`<h1>Your bag</h1>${bag.length?bag.map((i,k)=>`<p>${R[i][0]}, ${rs(R[i][
 const sec=(t,a)=>`<h1>${t}</h1>`+a.map(([h,x])=>`<h2>${h}</h2><p>${x}</p>`).join('');
 const grid=a=>`<div class="grid">${a.map(i=>card(R[i],i)).join('')}</div>`;
 const faq=(t,a)=>`<h1>${t}</h1>`+a.map(([q,x])=>`<details><summary><h3 style="display:inline">${q}</h3></summary><p>${x}</p></details>`).join('');
-R.forEach((r,i)=>P['p'+i]=()=>`<p><a href="#shop">Back to all rugs</a></p><section class="hero"><div class="rug" style="--a:${r[4]};--b:${r[5]};--c:${r[6]};max-width:360px;width:85%;margin:auto"></div><div><h1>${r[0]}</h1><p>${W[r[2]]}</p><p>Weave: ${r[2]}<br>Suggested room: ${r[1]}<br>Size: 5×8 ft (150×240 cm)<br>Price: ${rs(r[3])}</p><button class="btn" onclick="add(${i})">Add to bag</button> <a href="#custom">Ask for another size</a></div></section><h2>You may also like</h2>${grid([1,2,3].map(n=>(i+n)%R.length))}`);
+R.forEach((r,i)=>P['p'+i]=()=>`<p><a href="#shop">Back to all rugs</a></p><section class="hero">${rug(r[4],r[5],r[6])}<div><h1>${r[0]}</h1><p>${W[r[2]]}</p><p>Weave: ${r[2]}<br>Suggested room: ${r[1]}<br>Size: 5×8 ft (150×240 cm)<br>Price: ${rs(r[3])}</p><button class="btn" onclick="add(${i})">Add to bag</button> <a href="#custom">Ask for another size</a></div></section><h2>You may also like</h2>${grid([1,2,3].map(n=>(i+n)%R.length))}`);
 Object.assign(P,{
 collections:()=>`<h1>Collections</h1><h2>Heritage</h2><p>Deep indigo and madder red with strong borders. Works well with wooden furniture.</p>${grid([0,1,6])}<h2>Desert earth</h2><p>Sand, rust and olive for calm, warm rooms.</p>${grid([8,5,2])}<h2>Monsoon</h2><p>Cool blues and greys that make small rooms feel open.</p>${grid([3,9,11])}<h2>Festive</h2><p>Bright colour for children’s rooms, entrances and celebrations.</p>${grid([4,7,10])}`,
 wallart:()=>sec('Wall art',[['Woven tapestries','A rug-style piece for the wall. Good above a sofa or bed, where it also softens echo.'],['Hanging it safely','Stitch a cloth sleeve along the back, pass a wooden rod through it and support the rod at both ends.'],['Made to order','Send us your wall width and colours from the Custom page.']]),
@@ -88,7 +108,7 @@ function del(k){bag.splice(k,1);save();show()}
 function filter(){$('g').innerHTML=list($('r').value,$('w').value)}
 function go(room){location.hash='shop';show();$('r').value=room;filter()}
 let last;
-function show(){const h=location.hash.slice(1),p=P[h]?h:'home';$('m').innerHTML=P[p]();document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(last!=p)scrollTo(0,0);last=p}
+function show(){document.querySelector('nav').classList.remove('open');const h=location.hash.slice(1),p=P[h]?h:'home';$('m').innerHTML=P[p]();document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(last!=p)scrollTo(0,0);last=p}
 addEventListener('hashchange',()=>{if(location.hash.slice(1)!=last)show()});
 save();show();
 </script>
