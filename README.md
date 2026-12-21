@@ -1,13 +1,51 @@
-# Gaanth Rugs
+# Vasnani Rugs
 
-- `client/`: React + Vite + Tailwind storefront
-- `server/`: Express + MongoDB API (products, enquiries). The client does not call it yet.
-- `docs/`: built site served by GitHub Pages. Do not edit by hand.
+Premium handcrafted carpets & rugs e-commerce website — React clone inspired by Carpet Planet design.
 
-## Client (Node 22+)
-    cd client && corepack enable && corepack pnpm install && corepack pnpm dev
+## Tech Stack
 
-`corepack pnpm build` writes to `docs/`.
+- React 19 + Vite
+- Pure CSS (no Tailwind dependency)
+- Fully responsive
 
-## Server (needs MongoDB; set MONGO_URL for Atlas)
-    cd server && npm install && npm start
+## Getting Started
+
+```bash
+cd vasnani-rugs
+npm install
+npm run dev
+```
+
+Open http://localhost:5173
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── AnnouncementBar.jsx
+│   ├── Header.jsx
+│   ├── Footer.jsx
+│   └── ProductCard.jsx
+├── pages/
+│   └── Home.jsx
+├── data/
+│   └── products.js
+├── App.jsx
+├── main.jsx
+└── index.css
+```
+
+## Features
+
+- Announcement bar with discounts
+- Sticky header with dropdowns
+- Hero image slider
+- Ready to Dispatch section
+- Shop by Room
+- Bestsellers, New Arrivals, Jute, Shaggy product grids
+- Showroom + Founder sections
+- Full footer + WhatsApp float
+- Mobile responsive
+
+Brand: **Vasnani Rugs**
