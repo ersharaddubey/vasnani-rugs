@@ -2,17 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Product from "../../components/home/Products/Product";
 import { paginationItems as items } from "../../constants";
-import scene0 from "../../assets/rugs/scene0.jpg";
-import scene1 from "../../assets/rugs/scene1.jpg";
-import scene2 from "../../assets/rugs/scene2.jpg";
-import room0 from "../../assets/rugs/room0.jpg";
-import room1 from "../../assets/rugs/room1.jpg";
-import room2 from "../../assets/rugs/room2.jpg";
-import room3 from "../../assets/rugs/room3.jpg";
-import room4 from "../../assets/rugs/room4.jpg";
+import { banners, photos } from "../../lib/photos";
 
-const slides = [[scene0, "The Holiday Edit", "/shop", "Shop now"], [scene1, "Colour for your walls and floors", "/offer", "View offers"], [scene2, "Made in your size", "/contact", "Start custom"]];
-const rooms = [["Living room", room0], ["Dining room", room1], ["Bedroom", room2], ["Kids room", room3], ["Hallway", room4]];
+const slides = [[banners[0], "The Holiday Edit", "/shop", "Shop now"], [banners[1], "Colour for every floor", "/offer", "View offers"], [banners[2], "Made in your size", "/contact", "Start custom"]];
+const rooms = [["Living room", photos[0]], ["Dining room", photos[5]], ["Bedroom", photos[3]], ["Kids room", photos[4]], ["Hallway", photos[1]]];
 const styles = [["Floral", 1], ["Abstract", 8], ["Geometric", 10], ["Stripes", 11], ["Medallion", 6]];
 const weaves = [["Hand knotted", "Each knot is tied by hand onto the warp."], ["Hand tufted", "Soft underfoot and quicker to make."], ["Hand loom", "A tight, refined loom weave."], ["Flat weave", "No pile, light and reversible."]];
 const faqs = [["Which size suits a living room?", "Keep at least the front legs of each seat on the rug."], ["Do wool rugs shed?", "Some loose fibre is normal in the first months."], ["Can I order a custom size?", "Yes, send your size and colours from the Custom page."]];
@@ -31,8 +24,8 @@ const Home = () => {
   const move = (d) => row.current.scrollBy({ left: d * 320, behavior: "smooth" });
   return (
     <div>
-      <section className="relative w-full min-h-[440px] aspect-[1400/620] bg-cover bg-[position:68%_bottom]" style={{ backgroundImage: `url(${img})` }}>
-        <div className="absolute inset-x-0 top-8 text-center">
+      <section className="relative w-full min-h-[440px] aspect-[1400/620] bg-cover bg-center bg-primary" style={{ backgroundImage: `url(${img})` }}>
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center bg-black/30">
           <h1 className="inline-block bg-white/95 px-8 py-3 font-titleFont text-2xl md:text-4xl text-primary">{title}</h1>
           <div><Link to={to} className="inline-block mt-3 bg-primary text-white px-8 py-3 text-sm uppercase tracking-widest">{label}</Link></div>
         </div>
@@ -55,7 +48,7 @@ const Home = () => {
         <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
           {rooms.map(([name, pic], k) => (
             <Link key={name} to={`/shop?cat=${encodeURIComponent(name)}`} className={`relative ${k < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
-              <img src={pic} alt={`${name} with a rug`} className="w-full aspect-[7/5] object-cover object-bottom" />
+              <img src={pic} alt={`${name} with a rug`} className="w-full aspect-[7/5] object-cover" />
               <span className="absolute left-3 top-3 bg-white px-4 py-2 uppercase text-xs tracking-wider">{name}</span>
             </Link>
           ))}
