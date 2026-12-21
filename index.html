@@ -34,6 +34,13 @@ details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer
 .band{background:var(--ind);color:#fff;padding:36px;margin:56px 0 0}.band h2{color:#f1cd83;margin-top:0}
 footer{background:var(--ind);color:#fff;text-align:center;padding:36px 5%;line-height:2.2}
 :focus-visible{outline:3px solid var(--gold)}@media(prefers-reduced-motion:reduce){.track{transition:none}}
+.slide{position:relative;aspect-ratio:1400/620;min-height:420px;background-size:cover;background-position:68% bottom;padding:0;color:var(--fg)}
+.copy{position:absolute;left:5%;top:8%;max-width:min(430px,88%);background:#fffffff0;color:#222;padding:20px 28px}.copy h1{color:#1b2450;font-size:clamp(1.5rem,3.2vw,2.6rem)}
+.slider{margin:-28px calc(50% - 50vw) 0;background:none}.dots{padding:12px}.dots button{color:var(--fg);border-color:var(--line)}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.tiles button{background:none;border:0;padding:0}.tiles img{display:block;width:100%;margin-bottom:8px}
+.grid>div{background:none;border:0;padding:0}.grid .rug{background:#eee9e0;padding:18px}.hero>.rug{max-width:380px;margin:auto}
+h2{text-align:center}body{overflow-x:hidden}.top{display:none}
+:root:not([data-theme=dark]){--bg:#fff}
 </style>
 </head>
 <body>
@@ -55,20 +62,42 @@ const R=[
 ['Phulkari','Hallway','Flat weave',8600,'#c2452d','#f0b429','#2e6b4f'],
 ['Chandni','Living room','Hand knotted',64000,'#8d8a86','#f4f1ea','#3d3b45']];
 const W={'Hand knotted':'Every knot is tied by hand on the warp. It takes the longest and lasts the longest.','Hand tufted':'Yarn is punched into a backing with a hand tool. Quicker to make, soft underfoot.','Hand loom':'Woven on a loom for an even, refined surface.','Flat weave':'No pile. Light, reversible and easy to move.'};
-function rug(a,b,c){let o=`<svg class="rug" viewBox="0 0 300 420" role="img" aria-label="Rug pattern">`;
-const box=(x,f)=>o+=`<rect x="${x}" y="${x+10}" width="${300-2*x}" height="${400-2*x}" fill="${f}"/>`,dm=(x,y,w,h,f)=>o+=`<path d="M${x} ${y-h}L${x+w} ${y}L${x} ${y+h}L${x-w} ${y}Z" fill="${f}"/>`;
-for(let x=12;x<292;x+=8)o+=`<path d="M${x} 0V420" stroke="#b9ad96" stroke-width="2"/>`;
-box(8,a);box(20,c);box(24,b);box(50,c);box(54,a);
-for(let x=48;x<=252;x+=34){dm(x,47,9,9,c);dm(x,373,9,9,c)}
-for(let y=81;y<=339;y+=32){dm(37,y,9,9,c);dm(263,y,9,9,c)}
-dm(150,210,86,128,b);dm(150,210,66,100,c);dm(150,210,46,70,a);dm(150,210,22,34,b);dm(150,210,8,12,c);
-for(const x of [80,220])for(const y of [100,320]){dm(x,y,17,22,b);dm(x,y,7,10,c)}
-return o+'</svg>'}
+const cache={};
+function rugCanvas(a,b,c){const k=a+b+c;if(cache[k])return cache[k];
+const v=Math.max(0,R.findIndex(r=>r[4]==a))%6,W0=360,H=500,e=document.createElement('canvas');e.width=W0;e.height=H;const g=e.getContext('2d');
+let n=v*97+13;const rnd=()=>(n=(n*16807)%2147483647)/2147483647;
+const box=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)},dot=(x,y,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const dm=(x,y,w,h,f)=>{g.fillStyle=f;g.beginPath();g.moveTo(x,y-h);g.lineTo(x+w,y);g.lineTo(x,y+h);g.lineTo(x-w,y);g.fill()};
+const flower=(x,y,r,f,m)=>{for(let i=0;i<8;i++)dot(x+Math.cos(i*.785)*r,y+Math.sin(i*.785)*r,r*.55,f);dot(x,y,r*.6,m)};
+box(0,12,W0,H-24,a);
+if(v<2){box(14,26,332,448,c);box(20,32,320,436,b);box(52,64,256,372,c);box(58,70,244,360,a);
+ for(let x=36;x<340;x+=32){flower(x,48,7,c,a);flower(x,452,7,c,a)}for(let y=80;y<430;y+=32){flower(36,y,7,c,a);flower(324,y,7,c,a)}
+ for(let y=92;y<420;y+=36)for(let x=80;x<300;x+=40)flower(x+(y%72?0:20)-10,y,3,b,c);
+ if(v){dm(180,250,100,150,c);dm(180,250,82,126,b);flower(180,250,34,c,a)}else{flower(180,250,62,b,c);flower(180,250,34,c,a);flower(180,250,12,a,b)}}
+else if(v==2){for(let i=0;i<26;i++){g.strokeStyle=i%2?b:c;g.globalAlpha=.25+rnd()*.6;g.lineWidth=4+rnd()*34;g.beginPath();g.moveTo(-20,rnd()*H);g.bezierCurveTo(100,rnd()*H,240,rnd()*H,380,rnd()*H);g.stroke()}g.globalAlpha=1}
+else if(v==3){for(let y=40;y<470;y+=46){g.strokeStyle=b;g.lineWidth=3;for(const d of [0,10]){g.beginPath();for(let x=0;x<=360;x+=45)g.lineTo(x,y+d+(x%90?18:-4));g.stroke()}}box(0,12,26,H,c);box(334,12,26,H,c)}
+else if(v==4){for(let y=12;y<488;y+=68)for(let x=0;x<360;x+=72){dm(x+36,y+34,36,34,b);dm(x+36,y+34,22,21,c);dm(x+36,y+34,8,8,a)}}
+else{let y=30;while(y<470){const h=8+rnd()*40;box(0,y,360,h,[b,c,a][rnd()*3|0]);y+=h+4}}
+for(let i=0;i<9000;i++){g.fillStyle=rnd()<.5?'rgba(255,255,255,.13)':'rgba(0,0,0,.14)';g.fillRect(rnd()*W0,12+rnd()*(H-24),1+rnd()*3,2)}
+g.clearRect(0,0,W0,12);g.clearRect(0,H-12,W0,12);g.fillStyle='#cfc4ab';for(let x=3;x<W0;x+=6){g.fillRect(x,0,2,13);g.fillRect(x,H-13,2,13)}
+return cache[k]=e}
+function rug(a,b,c){return `<img class="rug" alt="Rug design" src="${rugCanvas(a,b,c).toDataURL()}">`}
+function scene(i,wall,W0=1400,H=620){const k='s'+i+wall+W0;if(cache[k])return cache[k];const e=document.createElement('canvas');e.width=W0;e.height=H;const g=e.getContext('2d');
+const box=(x,y,w,h,f,r=0)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+const fy=H*.56,m=W0*(W0>900?.68:.5);box(0,0,W0,fy,wall);box(0,fy,W0,H-fy,'#b9977a');g.strokeStyle='#a68568';for(let y=fy;y<H;y+=26){g.beginPath();g.moveTo(0,y);g.lineTo(W0,y);g.stroke()}
+box(m-70,H*.08,140,H*.22,'#f3eee4');box(m-55,H*.11,110,H*.16,R[i][5]);
+const sw=Math.min(W0*.5,560),sx=m-sw/2;box(sx,fy-150,sw,110,'#d9d0c1',30);box(sx-26,fy-90,sw+52,88,'#cfc4b2',22);box(sx+40,fy-132,100,70,R[i][5],18);box(sx+sw-140,fy-132,100,70,R[i][4],18);
+for(const x of [sx,sx+sw-12])box(x,fy-4,12,26,'#5b4231');
+const src=rugCanvas(R[i][4],R[i][5],R[i][6]),top=fy+24,h=H-top-18;
+g.save();g.shadowColor='#0006';g.shadowBlur=18;
+for(let y=0;y<h;y++){const t=y/h,w=sw*(.95+.5*t);g.drawImage(src,t*(src.height-1),0,1,src.width,0,0,0,0);g.save();g.translate(m,top+y);g.rotate(-Math.PI/2);g.drawImage(src,y/h*(src.width-1),0,1,src.height,-.5,-w/2,1.5,w);g.restore()}g.restore();
+for(let j=0;j<9;j++){g.fillStyle=j%2?'#4f6b46':'#3f5a3b';g.beginPath();g.ellipse(sx-90+Math.sin(j*2)*30,fy-100-j*9,13,38,Math.sin(j*3)*.9,0,7);g.fill()}box(sx-118,fy-70,58,70,'#8a4b32',8);
+return cache[k]=e.toDataURL('image/jpeg',.85)}
 let si=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function slide(i){const t=document.querySelector('.track');if(!t)return;si=(i+3)%3;t.style.transform=`translateX(-${si*100}%)`;[...t.children].forEach((e,k)=>e.inert=k!=si);document.querySelectorAll('.dots [data-i]').forEach(d=>d.classList.toggle('on',d.dataset.i==si))}
 setInterval(()=>{if(!paused&&!document.querySelector('.slider:hover'))slide(si+1)},5000);
 const hero=[['Rugs tied by hand, one knot at a time','Handmade rugs from India for every room.','shop','Shop rugs',0],['Colour that warms a room','See our heritage, desert, monsoon and festive collections.','collections','View collections',1],['Your size, your colours','Tell us about your room and design a custom rug.','custom','Start a custom rug',3]];
-const home=()=>{si=0;return `<section class="slider"><div class="track">${hero.map(([t,p,l,x,i],k)=>`<div class="slide"${k?' inert':''}><div class="hero"><div><h1>${t}</h1><p>${p}</p><a class="btn" href="#${l}">${x}</a></div>${rug(...R[i].slice(4))}</div></div>`).join('')}</div><div class="dots">${[0,1,2].map(i=>`<button data-i="${i}" class="${i?'':'on'}" aria-label="Slide ${i+1}" onclick="slide(${i})">${i+1}</button>`).join('')}<button onclick="paused=!paused;this.textContent=paused?'Play':'Pause'">${paused?'Play':'Pause'}</button></div></section><h2>Shop by room</h2><div class="tiles">${rooms.map(x=>`<button onclick="go('${x}')">${x}</button>`).join('')}</div><h2>New in</h2><div class="grid">${[11,6,7,8].map(i=>card(R[i],i)).join('')}</div><h2>How we make them</h2><div class="hero">${Object.entries(W).map(([k,v])=>`<div><h3>${k}</h3><p>${v}</p></div>`).join('')}</div><div class="band"><h2>Planning a hotel, office or home project?</h2><p>Share your sizes and timeline with us.</p><a class="btn" href="#trade">Trade enquiry</a></div>`};
+const home=()=>{si=0;return `<section class="slider"><div class="track">${hero.map(([t,p,l,x,i],k)=>`<div class="slide" style="background-image:url(${scene([0,8,3][k],['#cbbfae','#d8c3ae','#aebdc0'][k])})"${k?' inert':''}><div class="copy"><h1>${t}</h1><p>${p}</p><a class="btn" href="#${l}">${x}</a></div></div>`).join('')}</div><div class="dots">${[0,1,2].map(i=>`<button data-i="${i}" class="${i?'':'on'}" aria-label="Slide ${i+1}" onclick="slide(${i})">${i+1}</button>`).join('')}<button onclick="paused=!paused;this.textContent=paused?'Play':'Pause'">${paused?'Play':'Pause'}</button></div></section><h2>Shop by room</h2><div class="tiles">${rooms.map(x=>`<button onclick="go('${x}')"><img alt="" src="${scene([0,1,2,7,10][rooms.indexOf(x)],['#cbbfae','#b9c2b4','#d3c0bd','#b7c6cc','#d9cdb4'][rooms.indexOf(x)],700,520)}">${x}</button>`).join('')}</div><h2>New in</h2><div class="grid">${[11,6,7,8].map(i=>card(R[i],i)).join('')}</div><h2>How we make them</h2><div class="hero">${Object.entries(W).map(([k,v])=>`<div><h3>${k}</h3><p>${v}</p></div>`).join('')}</div><div class="band"><h2>Planning a hotel, office or home project?</h2><p>Share your sizes and timeline with us.</p><a class="btn" href="#trade">Trade enquiry</a></div>`};
 let bag=[];try{bag=JSON.parse(localStorage.getItem('bag'))||[]}catch(e){}
 const $=id=>document.getElementById(id),rs=n=>'₹'+n.toLocaleString('en-IN');
 const card=(r,i)=>`<div>${rug(r[4],r[5],r[6])}<h3><a href="#p${i}">${r[0]}</a></h3><p>${r[2]}, ${r[1].toLowerCase()}<br>${rs(r[3])} (5×8 ft)</p><button class="btn" onclick="add(${i})">Add to bag</button></div>`;
