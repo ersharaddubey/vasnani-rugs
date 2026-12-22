@@ -11,14 +11,38 @@ export function Shop({path}) {
   const [q, setQ] = useState(params.get("q") || "");
   const [room, setRoom] = useState(params.get("room") || "All");
   const [sort, setSort] = useState("featured");
-  const badge = params.get("badge");
+  const [badge, setBadge] = useState(params.get("badge") || "");
+  const [weave, setWeave] = useState("All");
+  const [color, setColor] = useState("All");
   const list = useMemo(() => {
-    let a = products.filter(p => (room === "All" || p.category === room) && (!badge || p.badge === badge) && p.name.toLowerCase().includes(q.toLowerCase()));
+    let a = products.filter(p => {
+      const searchable = [p.name,p.category,p.weave,p.color,p.description].join(" ").toLowerCase();
+      return (room === "All" || p.category === room) && (weave === "All" || p.weave === weave) && (color === "All" || p.color === color) && (!badge || p.badge === badge) && searchable.includes(q.trim().toLowerCase());
+    });
     if (sort === "low") a.sort((x,y) => x.price-y.price);
     if (sort === "high") a.sort((x,y) => y.price-x.price);
     return a;
-  }, [q, room, sort, badge]);
-  return wrap("The collection", path === "/search" ? "Search rugs" : "Shop all rugs", <><div className="store-toolbar"><input aria-label="Search rugs" value={q} onChange={e=>setQ(e.target.value)} placeholder="Search rugs by name…"/><select aria-label="Filter by room" value={room} onChange={e=>setRoom(e.target.value)}>{["All",...new Set(products.map(p=>p.category))].map(x=><option key={x}>{x}</option>)}</select><select aria-label="Sort products" value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><p>{list.length} rugs found</p>{list.length ? <div className="products-grid">{list.map(p=><ProductCard key={p.id} product={p}/>)}</div> : <p>No rugs match your search. Try another name or room.</p>}</>);
+  }, [q, room, weave, color, sort, badge]);
+  const clearFilters = () => { setQ(""); setRoom("All"); setWeave("All"); setColor("All"); setSort("featured"); setBadge(""); };
+  return wrap("THE COLLECTION", path === "/search" ? "Search rugs" : "Rugs, chosen with intention", <>
+    <div className="catalog-intro"><p>Explore by room, weave, colour or name. Use the filters to narrow the edit and open any piece for its available specifications.</p><a href="/rug-buying-guide">Not sure where to begin? Read our buying guide ↗</a></div>
+    <div className="catalog-tools">
+      <form className="catalog-search" onSubmit={e=>e.preventDefault()}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input aria-label="Search rugs" value={q} onChange={e=>setQ(e.target.value)} placeholder="Try “blue”, “living room” or “hand knotted”"/>
+        {q && <button type="button" onClick={()=>setQ("")}>Clear</button>}
+      </form>
+      <div className="catalog-filters">
+        <label>Room<select aria-label="Filter by room" value={room} onChange={e=>setRoom(e.target.value)}>{["All",...new Set(products.map(p=>p.category))].map(x=><option key={x}>{x}</option>)}</select></label>
+        <label>Weave<select aria-label="Filter by weave" value={weave} onChange={e=>setWeave(e.target.value)}>{["All",...new Set(products.map(p=>p.weave))].map(x=><option key={x}>{x}</option>)}</select></label>
+        <label>Colour<select aria-label="Filter by colour" value={color} onChange={e=>setColor(e.target.value)}>{["All",...new Set(products.map(p=>p.color))].map(x=><option key={x}>{x}</option>)}</select></label>
+        <label>Sort<select aria-label="Sort products" value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+        <button type="button" className="catalog-reset" onClick={clearFilters}>Reset filters ↺</button>
+      </div>
+    </div>
+    <div className="catalog-results"><p><strong>{list.length}</strong> {list.length===1?"rug":"rugs"} found</p><span>Showing catalogue items matching your selection</span></div>
+    {list.length ? <div className="products-grid">{list.map(p=><ProductCard key={p.id} product={p}/>)}</div> : <div className="catalog-empty"><h2>No rugs found</h2><p>Try a broader search or clear one of the filters.</p><button type="button" className="btn-outline" onClick={clearFilters}>Clear all filters</button></div>}
+  </>);
 }
 
 export function ProductDetail({path}) {
@@ -26,7 +50,23 @@ export function ProductDetail({path}) {
   const [qty,setQty]=useState(1);
   if(!p) return wrap("Collection","Product not found",<a className="btn-outline" href="/shop">Return to shop</a>);
   const add=()=>{const cart=JSON.parse(localStorage.getItem("vasnani-cart")||"[]");const found=cart.find(x=>x.id===p.id);if(found)found.qty+=qty;else cart.push({id:p.id,qty});localStorage.setItem("vasnani-cart",JSON.stringify(cart));window.location.href="/cart";};
-  return wrap(p.weave,p.name,<div className="product-detail"><img src={p.image} alt={p.name}/><div><p className="eyebrow">{p.category} · {p.color}</p><h2>{p.name}</h2><p className="detail-price">{money(p.price)}</p><p>{p.description}</p><p><b>Weave:</b> {p.weave} · <b>Size:</b> {p.size}</p><label>Quantity <input type="number" min="1" value={qty} onChange={e=>setQty(Math.max(1,Number(e.target.value)||1))}/></label><button className="btn-primary" onClick={add}>Add to Cart</button><a className="btn-outline" href="/contact">Ask about this rug</a></div></div>);
+  return wrap("THE VASNANI COLLECTION",p.name,<>
+    <nav className="product-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/shop">Shop</a><span>/</span><span>{p.name}</span></nav>
+    <div className="product-detail product-detail-premium">
+      <div className="product-detail-visual"><img src={p.image} alt={p.name}/>{p.badge&&<span className="badge badge-bestseller">{p.badge}</span>}<p>Catalogue image · Refer to the product team for current photographs and availability.</p></div>
+      <div className="product-detail-panel">
+        <p className="eyebrow">{p.category} / {p.color}</p><h2>{p.name}</h2><p className="detail-price">{money(p.price)}</p>
+        {p.originalPrice>p.price&&<p className="product-original-price">Reference price <s>{money(p.originalPrice)}</s></p>}
+        <p className="product-description">{p.description}</p>
+        <div className="product-spec-grid"><div><span>WEAVE</span><b>{p.weave}</b></div><div><span>SIZE</span><b>{p.size}</b></div><div><span>COLOUR</span><b>{p.color}</b></div><div><span>ROOM</span><b>{p.category}</b></div></div>
+        <p className="product-spec-note">Fibre composition, pile height, backing and care details are not listed in the current catalogue. Please confirm these specifications before purchase.</p>
+        <label className="product-quantity">Quantity <input type="number" min="1" value={qty} onChange={e=>setQty(Math.max(1,Number(e.target.value)||1))}/></label>
+        <button className="btn-primary" onClick={add}>Add to Cart</button><a className="btn-outline" href={"/contact?subject="+encodeURIComponent("Enquiry about "+p.name)}>Ask about this rug</a>
+        <div className="product-service-notes"><p><b>Need a different size?</b> <a href="/custom-rugs">Discuss a custom requirement ↗</a></p><p><b>Choosing for a room?</b> <a href="/rug-placement">Read placement advice ↗</a></p></div>
+      </div>
+    </div>
+    <section className="product-detail-more"><div><span>PRODUCT CARE</span><h3>Check before you clean</h3><p>Cleaning advice depends on the exact fibre, dyes and backing. Ask for the product-specific care instructions.</p><a href="/care-instructions">Read the care guide ↗</a></div><div><span>MORE TO EXPLORE</span><h3>Compare materials & weaves</h3><p>Understand how construction and fibre affect appearance, maintenance and everyday use.</p><a href="/weaving-techniques">Explore weaving techniques ↗</a></div></section>
+  </>);
 }
 
 export function Collections() { return wrap("Find your fit","Collections",<div className="rooms-grid">{rooms.map(r=><a className="room-card" href={`/shop?room=${encodeURIComponent(r.name)}`} key={r.name}><img src={r.image} alt={r.name}/><div className="room-info"><h3>{r.name}</h3><span>{r.count} designs</span></div></a>)}</div>); }

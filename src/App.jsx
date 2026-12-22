@@ -4,7 +4,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import { Shop, ProductDetail, Collections, About, Contact, Cart, Checkout, Legal, SizeGuide, CareInstructions, ShippingReturns, FAQs } from "./pages/StorePages";
-import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap } from "./pages/AdditionalPages";
+import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap, RugMaterials, WeavingTechniques, RugBuyingGuide, RugPlacement, RugStyles, RugGlossary, Sustainability, InteriorDesignGuide } from "./pages/AdditionalPages";
 
 function RouteView() {
   const [path, setPath] = useState(window.location.pathname);
@@ -13,7 +13,30 @@ function RouteView() {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
-  useEffect(() => { window.scrollTo(0, 0); }, [path]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const pages = {
+      "/": ["Vasnani Rugs | Thoughtful Rugs for Considered Spaces", "Explore rugs, collections and practical guides to materials, weaving, room placement and care from Vasnani Rugs."],
+      "/shop": ["Shop Rugs | Vasnani Rugs", "Explore rugs by room, weave, colour and design. Compare available catalogue details and find a rug for your space."],
+      "/rug-buying-guide": ["Rug Buying Guide | Vasnani Rugs", "A seven-step guide to choosing rug size, material, construction, colour and product specifications."],
+      "/rug-materials": ["Rug Materials Guide | Vasnani Rugs", "Compare wool, cotton, silk, viscose, natural fibres and synthetic rug materials."],
+      "/weaving-techniques": ["Rug Weaving Techniques | Vasnani Rugs", "Understand hand-knotted, hand-tufted, hand-loomed and flat-woven rug construction."],
+      "/rug-placement": ["Rug Placement Guide | Vasnani Rugs", "Plan rug placement for living rooms, dining rooms, bedrooms, hallways and home offices."],
+      "/rug-styles": ["Rug Styles & Patterns | Vasnani Rugs", "Explore traditional, geometric, abstract, minimal, tribal and natural rug design styles."],
+      "/rug-glossary": ["Rug Glossary | Vasnani Rugs", "A clear reference to pile, warp, weft, knot density, backing and other rug terms."],
+      "/sustainability": ["Rug Longevity & Responsible Buying | Vasnani Rugs", "Learn what to ask about materials, product life, repair, care and environmental claims."],
+      "/interior-design-guide": ["Rug Specification Guide | Vasnani Rugs", "A practical rug specification checklist for designers, architects and project teams."]
+    };
+    const pageMeta = pages[path] || ["Vasnani Rugs | Rugs for Your Space", "Explore the Vasnani Rugs collection, product information and customer guides."];
+    document.title = pageMeta[0];
+    let meta = document.querySelector('meta[name="description"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      document.head.appendChild(meta);
+    }
+    meta.content = pageMeta[1];
+  }, [path]);
   const ctx = { path };
   if (path.startsWith("/product/")) return <ProductDetail {...ctx} />;
   if (path === "/shop" || path === "/search") return <Shop {...ctx} />;
@@ -27,6 +50,14 @@ function RouteView() {
   if (path === "/shipping-returns") return <ShippingReturns />;
   if (path === "/faqs") return <FAQs />;
   if (path === "/locations") return <Locations />;
+  if (path === "/rug-materials") return <RugMaterials />;
+  if (path === "/weaving-techniques") return <WeavingTechniques />;
+  if (path === "/rug-buying-guide") return <RugBuyingGuide />;
+  if (path === "/rug-placement") return <RugPlacement />;
+  if (path === "/rug-styles") return <RugStyles />;
+  if (path === "/rug-glossary") return <RugGlossary />;
+  if (path === "/sustainability") return <Sustainability />;
+  if (path === "/interior-design-guide") return <InteriorDesignGuide />;
   if (path === "/custom-rugs") return <CustomRugs />;
   if (path === "/wholesale") return <Wholesale />;
   if (path === "/gallery") return <Gallery />;
