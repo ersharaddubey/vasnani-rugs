@@ -40,9 +40,9 @@ const ProductDetails = () => {
             <ProductsOnSale />
           </div>
 
-          <div className="xl:col-span-2 flex items-center justify-center bg-gray-50 rounded-xl p-6 border border-gray-100">
+          <div className="xl:col-span-2 flex items-center justify-center aspect-[4/5] min-h-[360px] max-h-[620px] bg-[#f7f5ef] rounded-xl p-4 sm:p-6 border border-[#e8e3da] overflow-hidden">
             <img
-              className="max-h-96 object-contain rounded-lg shadow-xs hover:scale-105 transition-transform duration-500"
+              className="w-full h-full max-h-[560px] object-contain rounded-lg hover:scale-[1.02] transition-transform duration-500"
               src={productInfo.img}
               alt={productInfo.productName}
             />
