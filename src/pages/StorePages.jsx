@@ -10,7 +10,8 @@ export function Shop({path}) {
   const params = new URLSearchParams(window.location.search);
   const [q, setQ] = useState(params.get("q") || "");
   const [room, setRoom] = useState(params.get("room") || "All");
-  const [sort, setSort] = useState("featured");\n  const badge = params.get("badge");
+  const [sort, setSort] = useState("featured");
+  const badge = params.get("badge");
   const list = useMemo(() => {
     let a = products.filter(p => (room === "All" || p.category === room) && (!badge || p.badge === badge) && p.name.toLowerCase().includes(q.toLowerCase()));
     if (sort === "low") a.sort((x,y) => x.price-y.price);
