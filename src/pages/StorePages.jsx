@@ -12,13 +12,37 @@ export function Shop({path}) {
   const [room, setRoom] = useState(params.get("room") || "All");
   const [sort, setSort] = useState("featured");
   const badge = params.get("badge");
+  const [weave, setWeave] = useState("All");
+  const [color, setColor] = useState("All");
   const list = useMemo(() => {
-    let a = products.filter(p => (room === "All" || p.category === room) && (!badge || p.badge === badge) && p.name.toLowerCase().includes(q.toLowerCase()));
+    let a = products.filter(p => {
+      const searchable = [p.name,p.category,p.weave,p.color,p.description].join(" ").toLowerCase();
+      return (room === "All" || p.category === room) && (weave === "All" || p.weave === weave) && (color === "All" || p.color === color) && (!badge || p.badge === badge) && searchable.includes(q.trim().toLowerCase());
+    });
     if (sort === "low") a.sort((x,y) => x.price-y.price);
     if (sort === "high") a.sort((x,y) => y.price-x.price);
     return a;
-  }, [q, room, sort, badge]);
-  return wrap("The collection", path === "/search" ? "Search rugs" : "Shop all rugs", <><div className="store-toolbar"><input aria-label="Search rugs" value={q} onChange={e=>setQ(e.target.value)} placeholder="Search rugs by name…"/><select aria-label="Filter by room" value={room} onChange={e=>setRoom(e.target.value)}>{["All",...new Set(products.map(p=>p.category))].map(x=><option key={x}>{x}</option>)}</select><select aria-label="Sort products" value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><p>{list.length} rugs found</p>{list.length ? <div className="products-grid">{list.map(p=><ProductCard key={p.id} product={p}/>)}</div> : <p>No rugs match your search. Try another name or room.</p>}</>);
+  }, [q, room, weave, color, sort, badge]);
+  const clearFilters = () => { setQ(""); setRoom("All"); setWeave("All"); setColor("All"); setSort("featured"); };
+  return wrap("THE COLLECTION", path === "/search" ? "Search rugs" : "Rugs, chosen with intention", <>
+    <div className="catalog-intro"><p>Explore by room, weave, colour or name. Use the filters to narrow the edit and open any piece for its available specifications.</p><a href="/rug-buying-guide">Not sure where to begin? Read our buying guide ↗</a></div>
+    <div className="catalog-tools">
+      <form className="catalog-search" onSubmit={e=>e.preventDefault()}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input aria-label="Search rugs" value={q} onChange={e=>setQ(e.target.value)} placeholder="Try “blue”, “living room” or “hand knotted”"/>
+        {q && <button type="button" onClick={()=>setQ("")}>Clear</button>}
+      </form>
+      <div className="catalog-filters">
+        <label>Room<select aria-label="Filter by room" value={room} onChange={e=>setRoom(e.target.value)}>{["All",...new Set(products.map(p=>p.category))].map(x=><option key={x}>{x}</option>)}</select></label>
+        <label>Weave<select aria-label="Filter by weave" value={weave} onChange={e=>setWeave(e.target.value)}>{["All",...new Set(products.map(p=>p.weave))].map(x=><option key={x}>{x}</option>)}</select></label>
+        <label>Colour<select aria-label="Filter by colour" value={color} onChange={e=>setColor(e.target.value)}>{["All",...new Set(products.map(p=>p.color))].map(x=><option key={x}>{x}</option>)}</select></label>
+        <label>Sort<select aria-label="Sort products" value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+        <button type="button" className="catalog-reset" onClick={clearFilters}>Reset filters ↺</button>
+      </div>
+    </div>
+    <div className="catalog-results"><p><strong>{list.length}</strong> {list.length===1?"rug":"rugs"} found</p><span>Showing catalogue items matching your selection</span></div>
+    {list.length ? <div className="products-grid">{list.map(p=><ProductCard key={p.id} product={p}/>)}</div> : <div className="catalog-empty"><h2>No rugs found</h2><p>Try a broader search or clear one of the filters.</p><button type="button" className="btn-outline" onClick={clearFilters}>Clear all filters</button></div>}
+  </>);
 }
 
 export function ProductDetail({path}) {
