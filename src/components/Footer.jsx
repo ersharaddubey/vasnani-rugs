@@ -57,6 +57,28 @@ export default function Footer() {
         <p>Tell us about your room, your ideas or the details you have in mind. We’ll help you take it from there.</p>
         <a href="/contact">Talk to our team <span aria-hidden="true">↗</span></a>
       </div>
+      <div className="footer-social-decks" aria-label="Connect with Vasnani Rugs">
+        <div className="footer-social-row">
+          <span className="footer-social-label">// Portfolio Decks:</span>
+          <nav aria-label="Portfolio platforms">
+            <a href="https://in.pinterest.com/somyalaya/" target="_blank" rel="noreferrer">Pinterest <span aria-hidden="true">↗</span></a>
+            <a href="https://www.instagram.com/somyalaya" target="_blank" rel="noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+            <a href="https://www.houzz.in/pro/webuser-961441707/somyalaya" target="_blank" rel="noreferrer">Houzz <span aria-hidden="true">↗</span></a>
+            <a href="https://linkedin.com/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://www.facebook.com/profile.php?id=61592061051042" target="_blank" rel="noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+        <div className="footer-social-row">
+          <span className="footer-social-label">// Conversations:</span>
+          <nav aria-label="Conversation platforms">
+            <a href="/contact">WhatsApp <span aria-hidden="true">↗</span></a>
+            <a href="https://telegram.org/" target="_blank" rel="noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+            <a href="https://x.com/" target="_blank" rel="noreferrer">X <span aria-hidden="true">↗</span></a>
+            <a href="https://www.reddit.com/" target="_blank" rel="noreferrer">Reddit <span aria-hidden="true">↗</span></a>
+            <a href="https://www.threads.net/" target="_blank" rel="noreferrer">Threads <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </div>
       <div className="footer-editorial-bottom">
         <p>© {new Date().getFullYear()} Vasnani Rugs. All rights reserved.</p>
         <span>Made for spaces that feel like yours.</span>
