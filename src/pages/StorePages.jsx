@@ -16,7 +16,7 @@ export function Shop({path}) {
     if (sort === "low") a.sort((x,y) => x.price-y.price);
     if (sort === "high") a.sort((x,y) => y.price-x.price);
     return a;
-  }, [q, room, sort]);
+  }, [q, room, sort, badge]);
   return wrap("The collection", path === "/search" ? "Search rugs" : "Shop all rugs", <><div className="store-toolbar"><input aria-label="Search rugs" value={q} onChange={e=>setQ(e.target.value)} placeholder="Search rugs by name…"/><select aria-label="Filter by room" value={room} onChange={e=>setRoom(e.target.value)}>{["All",...new Set(products.map(p=>p.category))].map(x=><option key={x}>{x}</option>)}</select><select aria-label="Sort products" value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><p>{list.length} rugs found</p>{list.length ? <div className="products-grid">{list.map(p=><ProductCard key={p.id} product={p}/>)}</div> : <p>No rugs match your search. Try another name or room.</p>}</>);
 }
 
