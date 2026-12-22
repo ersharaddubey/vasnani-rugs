@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import { Shop, ProductDetail, Collections, About, Contact, Cart, Checkout, Legal, SizeGuide, CareInstructions, ShippingReturns, FAQs } from "./pages/StorePages";
+import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap } from "./pages/AdditionalPages";
 
 function RouteView() {
   const [path, setPath] = useState(window.location.pathname);
@@ -25,6 +26,19 @@ function RouteView() {
   if (path === "/care-instructions") return <CareInstructions />;
   if (path === "/shipping-returns") return <ShippingReturns />;
   if (path === "/faqs") return <FAQs />;
+  if (path === "/locations") return <Locations />;
+  if (path === "/custom-rugs") return <CustomRugs />;
+  if (path === "/wholesale") return <Wholesale />;
+  if (path === "/gallery") return <Gallery />;
+  if (path === "/projects") return <Projects />;
+  if (path === "/testimonials") return <Testimonials />;
+  if (path === "/careers") return <Careers />;
+  if (path === "/team") return <Team />;
+  if (path === "/infrastructure") return <Infrastructure />;
+  if (path === "/journal") return <Blog />;
+  if (path === "/order-tracking") return <OrderTracking />;
+  if (path === "/payments") return <Payments />;
+  if (path === "/sitemap") return <Sitemap />;
   if (path === "/privacy" || path === "/terms") return <Legal {...ctx} />;
   return <Home />;
 }
