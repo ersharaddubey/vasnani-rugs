@@ -1286,18 +1286,27 @@ button {
 }
 .product-card:hover{transform:translateY(-3px);border-color:#d8cbb9;box-shadow:0 14px 32px rgba(30,25,18,.09)}
 .product-image-wrap{
-  display:grid;
-  place-items:center;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
   aspect-ratio:4/5;
-  padding:14px;
-  background:linear-gradient(145deg,#f5f2ed,#ebe6de);
+  min-height:0;
+  padding:clamp(10px,1.5vw,18px);
+  overflow:hidden;
+  background:#f3f0ea;
+  border-bottom:1px solid var(--color-border);
 }
 .product-image-wrap img{
+  display:block;
   width:100%;
   height:100%;
+  max-width:100%;
+  max-height:100%;
   object-fit:contain;
   object-position:center;
-  mix-blend-mode:multiply;
+  mix-blend-mode:normal;
   transition:transform .35s ease;
 }
 .product-card:hover .product-image-wrap img{transform:scale(1.035)}
