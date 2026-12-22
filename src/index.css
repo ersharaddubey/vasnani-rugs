@@ -3,7 +3,7 @@
 @theme inline {
   --color-brand: var(--color-accent);
   --color-brand-light: var(--color-accent-light);
-  --color-gold: var(--color-gold);
+  --color-rug-gold: var(--color-gold);
   --color-ink: var(--color-primary);
   --color-paper: var(--color-bg);
   --font-editorial: var(--font-display);
