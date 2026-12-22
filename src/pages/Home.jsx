@@ -64,29 +64,29 @@ export default function Home() {
         <div className="trust-item">
           <span className="trust-icon">✦</span>
           <div>
-            <strong>100% Handcrafted</strong>
-            <span>In India</span>
+            <strong>Explore the collection</strong>
+            <span>Rugs for different spaces</span>
           </div>
         </div>
         <div className="trust-item">
           <span className="trust-icon">◆</span>
           <div>
-            <strong>Premium Materials</strong>
-            <span>Wool · Silk · Cotton</span>
+            <strong>Product information</strong>
+            <span>Sizes, colours and weave details</span>
           </div>
         </div>
         <div className="trust-item">
           <span className="trust-icon">◇</span>
           <div>
-            <strong>Free Shipping</strong>
-            <span>Orders above ₹25,000</span>
+            <strong>Personal assistance</strong>
+            <span>Get help with your selection</span>
           </div>
         </div>
         <div className="trust-item">
           <span className="trust-icon">○</span>
           <div>
-            <strong>Custom Sizes</strong>
-            <span>Made to order</span>
+            <strong>Custom enquiries</strong>
+            <span>Discuss your requirements</span>
           </div>
         </div>
       </section>
@@ -199,24 +199,12 @@ export default function Home() {
           <p className="eyebrow">Visit Us</p>
           <h2>Experience the Texture</h2>
           <p>
-            Visit our showroom to feel the quality of hand-knotted wool,
-            see the colours in natural light, and find the perfect piece
-            for your home with the help of our experts.
+            Explore our rug collection and contact the team to discuss product details,
+            custom requirements or arranging a visit. We will confirm the relevant
+            information with you before you make plans.
           </p>
-          <div className="showroom-details">
-            <div>
-              <strong>Showroom</strong>
-              <span>By appointment</span>
-            </div>
-            <div>
-              <strong>WhatsApp</strong>
-              <span>+91 98XXX XXXXX</span>
-            </div>
-            <div>
-              <strong>Email</strong>
-              <span>hello@vasnanirugs.com</span>
-            </div>
-          </div>
+          <a className="btn-outline" href="/locations">Location information</a>
+          <a className="btn-primary showroom-contact-cta" href="/contact">Contact our team</a>
         </div>
       </section>
     </main>
