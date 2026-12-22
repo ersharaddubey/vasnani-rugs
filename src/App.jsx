@@ -8,9 +8,9 @@ import { Shop, ProductDetail, Collections, About, Contact, Cart, Checkout, Legal
 import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap, RugMaterials, WeavingTechniques, RugBuyingGuide, RugPlacement, RugStyles, RugGlossary, Sustainability, InteriorDesignGuide } from "./pages/AdditionalPages";
 
 function RouteView() {
-  const [path, setPath] = useState(window.location.pathname);
+  const getRoutePath = () => window.location.pathname.replace(/^\\/vasnani-rugs(?=\\/|$)/, "") || "/";\n  const [path, setPath] = useState(getRoutePath);
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname);
+    const onPop = () => setPath(getRoutePath());
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
