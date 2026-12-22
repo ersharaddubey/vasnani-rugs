@@ -53,16 +53,21 @@ export function ProductDetail({path}) {
   return wrap("THE VASNANI COLLECTION",p.name,<>
     <nav className="product-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/shop">Shop</a><span>/</span><span>{p.name}</span></nav>
     <div className="product-detail product-detail-premium">
-      <div className="product-detail-visual"><img src={p.image} alt={p.name}/>{p.badge&&<span className="badge badge-bestseller">{p.badge}</span>}<p>Catalogue image · Refer to the product team for current photographs and availability.</p></div>
+      <div className="product-detail-visual"><img src={p.image} alt={p.name}/>{p.badge&&<span className="badge badge-bestseller">{p.badge}</span>}<p>Catalogue image · Refer to the product team for current photographs and availability.</p>
+        <div className="product-visualizer-cta"><a href="/shop">See this rug in your room ↗</a><span> · Visualizer coming soon — request a mockup from our team</span></div>
+      </div>
       <div className="product-detail-panel">
         <p className="eyebrow">{p.category} / {p.color}</p><h2>{p.name}</h2><p className="detail-price">{money(p.price)}</p>
         {p.originalPrice>p.price&&<p className="product-original-price">Reference price <s>{money(p.originalPrice)}</s></p>}
         <p className="product-description">{p.description}</p>
+        {p.artisan && <div className="product-artisan-block"><strong>Handcrafted by {p.artisan.name}</strong><span>{p.artisan.village} · Approx. {p.artisan.days} days of weaving</span></div>}
         <div className="product-spec-grid"><div><span>WEAVE</span><b>{p.weave}</b></div><div><span>SIZE</span><b>{p.size}</b></div><div><span>COLOUR</span><b>{p.color}</b></div><div><span>ROOM</span><b>{p.category}</b></div></div>
         <p className="product-spec-note">Fibre composition, pile height, backing and care details are not listed in the current catalogue. Please confirm these specifications before purchase.</p>
         <label className="product-quantity">Quantity <input type="number" min="1" value={qty} onChange={e=>setQty(Math.max(1,Number(e.target.value)||1))}/></label>
-        <button className="btn-primary" onClick={add}>Add to Cart</button><a className="btn-outline" href={"/contact?subject="+encodeURIComponent("Enquiry about "+p.name)}>Ask about this rug</a>
-        <div className="product-service-notes"><p><b>Need a different size?</b> <a href="/custom-rugs">Discuss a custom requirement ↗</a></p><p><b>Choosing for a room?</b> <a href="/rug-placement">Read placement advice ↗</a></p></div>
+        <button className="btn-primary" onClick={add}>Add to Cart</button>
+        {p.sampleAvailable && <a className="btn-outline" href={"/contact?subject="+encodeURIComponent("Sample request for "+p.name)}>Request colour sample</a>}
+        <a className="btn-outline" href={"/contact?subject="+encodeURIComponent("Enquiry about "+p.name)}>Ask about this rug</a>
+        <div className="product-service-notes"><p><b>Need a different size?</b> <a href="/custom-rugs">Discuss a custom requirement ↗</a></p><p><b>Choosing for a room?</b> <a href="/rug-placement">Read placement advice ↗</a></p><p><b>Authenticity</b> Every handmade rug ships with a certificate of authenticity.</p></div>
       </div>
     </div>
     <section className="product-detail-more"><div><span>PRODUCT CARE</span><h3>Check before you clean</h3><p>Cleaning advice depends on the exact fibre, dyes and backing. Ask for the product-specific care instructions.</p><a href="/care-instructions">Read the care guide ↗</a></div><div><span>MORE TO EXPLORE</span><h3>Compare materials & weaves</h3><p>Understand how construction and fibre affect appearance, maintenance and everyday use.</p><a href="/weaving-techniques">Explore weaving techniques ↗</a></div></section>
