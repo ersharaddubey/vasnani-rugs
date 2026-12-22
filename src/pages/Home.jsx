@@ -207,6 +207,32 @@ export default function Home() {
           <a className="btn-primary showroom-contact-cta" href="/contact">Contact our team</a>
         </div>
       </section>
+
+      <section className="section home-discovery-section" id="design-library">
+        <div className="section-header"><p className="eyebrow">A considered choice</p><h2>Find the right rug for your life</h2><p className="section-intro">A beautiful rug begins with the right balance of size, fibre, construction and the way you use your space.</p></div>
+        <div className="home-discovery-grid">
+          <a className="home-discovery-card" href="/rug-buying-guide"><span>01 / THE STARTING POINT</span><h3>The complete buying guide</h3><p>Work through the details that matter before choosing a rug.</p><b>Make a confident choice ↗</b></a>
+          <a className="home-discovery-card" href="/rug-materials"><span>02 / THE MATERIAL</span><h3>Understand every fibre</h3><p>Compare wool, cotton, silk, natural fibres and practical alternatives.</p><b>Explore materials ↗</b></a>
+          <a className="home-discovery-card" href="/rug-placement"><span>03 / THE ROOM</span><h3>Get the proportions right</h3><p>Plan placement around furniture, movement and the feeling you want.</p><b>Find your layout ↗</b></a>
+        </div>
+      </section>
+      <section className="home-craft-story">
+        <div className="home-craft-copy"><p className="eyebrow">Made with intention</p><h2>Every weave has its own character.</h2><p>From the rhythm of a hand knot to the clean structure of a flat weave, construction shapes how a rug looks, feels and lives with you.</p><a className="btn-outline" href="/weaving-techniques">Discover the techniques</a></div>
+        <div className="home-craft-steps">
+          <a href="/weaving-techniques"><span>01</span><b>Hand knotted</b><small>Patiently tied, richly detailed.</small></a>
+          <a href="/weaving-techniques"><span>02</span><b>Hand tufted</b><small>Comfort with expressive texture.</small></a>
+          <a href="/weaving-techniques"><span>03</span><b>Hand loom</b><small>Structured, refined character.</small></a>
+          <a href="/weaving-techniques"><span>04</span><b>Flat weave</b><small>Light, versatile and reversible.</small></a>
+        </div>
+      </section>
+      <section className="section home-journal-section">
+        <div className="section-header"><p className="eyebrow">Notes for thoughtful spaces</p><h2>From the rug journal</h2></div>
+        <div className="home-journal-grid">
+          <a href="/rug-styles"><span>STYLE NOTES / 01</span><h3>Patterns that shape a room</h3><p>Explore traditional, geometric, abstract and understated designs.</p><b>Explore styles ↗</b></a>
+          <a href="/care-instructions"><span>CARE NOTES / 02</span><h3>Keep the beauty going</h3><p>Simple care habits to help protect texture, colour and finish.</p><b>Read care advice ↗</b></a>
+          <a href="/interior-design-guide"><span>DESIGN NOTES / 03</span><h3>Specify with confidence</h3><p>A practical checklist for designers, architects and project teams.</p><b>Open design guide ↗</b></a>
+        </div>
+      </section>
     </main>
   );
 }
