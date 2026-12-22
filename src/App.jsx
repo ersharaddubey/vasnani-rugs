@@ -3,6 +3,7 @@ import AnnouncementBar from "./components/AnnouncementBar";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import { Portfolio, Conversations, RugResources } from "./pages/CommunityPages";
 import { Shop, ProductDetail, Collections, About, Contact, Cart, Checkout, Legal, SizeGuide, CareInstructions, ShippingReturns, FAQs } from "./pages/StorePages";
 import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap, RugMaterials, WeavingTechniques, RugBuyingGuide, RugPlacement, RugStyles, RugGlossary, Sustainability, InteriorDesignGuide } from "./pages/AdditionalPages";
 
@@ -70,6 +71,9 @@ function RouteView() {
   if (path === "/order-tracking") return <OrderTracking />;
   if (path === "/payments") return <Payments />;
   if (path === "/sitemap") return <Sitemap />;
+  if (path === "/portfolio") return <Portfolio />;
+  if (path === "/conversations") return <Conversations />;
+  if (path === "/rug-resources") return <RugResources />;
   if (path === "/privacy" || path === "/terms") return <Legal {...ctx} />;
   return <Home />;
 }

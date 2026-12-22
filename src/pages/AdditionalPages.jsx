@@ -13,7 +13,7 @@ const ContactLink = () => <p>For verified details, availability and assistance, 
 export function Locations() {
   return <Page title="Our locations" intro="Planning a visit or looking to connect with our team? Please confirm location and appointment details with us first.">
     <div className="feature-panel"><span className="feature-number">01</span><div><h2>Showroom and office enquiries</h2><p>We will confirm the appropriate address, visitor hours and appointment availability directly before you travel.</p><a className="text-link" href="/contact">Request location details ↗</a></div></div>
-    <Section title="Connect online"><p>Explore the group's online presence at <a href="https://somyalaya.com/" target="_blank" rel="noreferrer">Somyalaya.com</a> and <a href="https://somyalaya.in/" target="_blank" rel="noreferrer">Somyalaya.in</a>. Addresses and phone numbers are not displayed here until verified.</p></Section>
+    <Section title="Explore our online portfolio"><p>Browse our visual work, project inspiration and design notes in the <a href="/portfolio">Vasnani portfolio directory</a>. For direct assistance, use our <a href="/conversations">conversation desk</a>.</p></Section>
   </Page>;
 }
 export function CustomRugs() {
@@ -90,7 +90,7 @@ export function Payments() {
 
 const GuideCards = ({ items }) => <div className="guide-card-grid">{items.map(([tag,title,body,href])=><a className="guide-card" href={href} key={title}><span>{tag}</span><h3>{title}</h3><p>{body}</p><b>Explore guide ↗</b></a>)}</div>;
 const SourceNote = () => <p className="guide-disclaimer">These are general buying and care guidelines. Fibre performance and cleaning instructions vary by the exact rug, dyes, backing and finish. Always use the product specification and supplier care label as the final reference.</p>;
-const ResearchLinks = () => <div className="research-links"><span>FURTHER READING</span><a href="https://www.jonathany.com/pages/rug-guide" target="_blank" rel="noreferrer">Rug construction, materials & care — Jonathan Y ↗</a><a href="https://www.thecompanystore.com/rug-buying-guide.html" target="_blank" rel="noreferrer">Rug buying and material guide — The Company Store ↗</a><a href="https://www.greenfront.com/rug-guide/materials-constructions/" target="_blank" rel="noreferrer">Materials and construction — Green Front ↗</a></div>;
+const ResearchLinks = () => <div className="research-links"><span>FURTHER READING</span><a href="/rug-resources">Explore our complete rug resource library ↗</a><a href="/rug-buying-guide">Read the buying guide ↗</a><a href="/weaving-techniques">Compare weaving techniques ↗</a></div>;
 
 export function RugMaterials() {
   const rows=[
