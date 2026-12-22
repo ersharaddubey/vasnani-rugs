@@ -26,7 +26,8 @@ export default function Header() {
     : products.filter(p => p.badge === "Bestseller").slice(0,3);
   const submitSearch = (event) => {
     event.preventDefault();
-    window.history.pushState({}, "", `/vasnani-rugs/search?q=${encodeURIComponent(query.trim())}`);\n    window.dispatchEvent(new PopStateEvent("popstate"));
+    window.history.pushState({}, "", `/vasnani-rugs/search?q=${encodeURIComponent(query.trim())}`);
+    window.dispatchEvent(new PopStateEvent("popstate"));
   };
   return (
     <header className={`header ${scrolled ? "scrolled" : ""} ${searchOpen ? "search-is-open" : ""}`} id="top">
