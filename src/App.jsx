@@ -8,9 +8,10 @@ import { Shop, ProductDetail, Collections, About, Contact, Cart, Checkout, Legal
 import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap, RugMaterials, WeavingTechniques, RugBuyingGuide, RugPlacement, RugStyles, RugGlossary, Sustainability, InteriorDesignGuide } from "./pages/AdditionalPages";
 
 function RouteView() {
-  const [path, setPath] = useState(window.location.pathname);
+  const getRoutePath = () => window.location.pathname.replace(/^\/vasnani-rugs(?=\/|$)/, "") || "/";
+  const [path, setPath] = useState(getRoutePath);
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname);
+    const onPop = () => setPath(getRoutePath());
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
@@ -79,5 +80,19 @@ function RouteView() {
 }
 
 export default function App() {
+  useEffect(() => {
+    const onInternalNavigation = (event) => {
+      const anchor = event.target.closest?.("a[href]");
+      if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin || !url.pathname.startsWith("/") || url.pathname.startsWith("/vasnani-rugs/") || url.pathname === "/vasnani-rugs") return;
+      event.preventDefault();
+      const nextPath = url.pathname === "/" ? "/vasnani-rugs/" : "/vasnani-rugs" + url.pathname;
+      window.history.pushState({}, "", nextPath + url.search + url.hash);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    };
+    document.addEventListener("click", onInternalNavigation);
+    return () => document.removeEventListener("click", onInternalNavigation);
+  }, []);
   return <div className="app"><AnnouncementBar /><Header /><RouteView /><Footer /></div>;
 }
