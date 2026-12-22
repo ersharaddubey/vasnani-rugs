@@ -4,9 +4,11 @@ export default function AnnouncementBar() {
       <div className="announcement-inner">
         <span>✦ Free shipping on orders above ₹25,000</span>
         <span className="divider">|</span>
-        <span>Handcrafted in India · Premium Wool & Silk</span>
+        <span>Authenticity certificate with every handmade rug</span>
         <span className="divider">|</span>
-        <span>Custom sizes available</span>
+        <span>Custom sizes & colours available</span>
+        <span className="divider">|</span>
+        <span>30-day try-at-home returns</span>
       </div>
     </div>
   );
