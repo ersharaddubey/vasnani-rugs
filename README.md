@@ -1,17 +1,19 @@
 # Vasnani Rugs
 
-Premium handcrafted carpets & rugs e-commerce website — React clone inspired by Carpet Planet design.
+Premium handcrafted carpets & rugs e-commerce website — elegant React + Vite design.
+
+**Brand: Vasnani Rugs**
 
 ## Tech Stack
 
 - React 19 + Vite
-- Pure CSS (no Tailwind dependency)
+- Pure CSS (no Tailwind)
 - Fully responsive
+- Public-domain product photography (The Met)
 
 ## Getting Started
 
 ```bash
-cd vasnani-rugs
 npm install
 npm run dev
 ```
@@ -38,14 +40,22 @@ src/
 
 ## Features
 
-- Announcement bar with discounts
-- Sticky header with dropdowns
-- Hero image slider
-- Ready to Dispatch section
-- Shop by Room
-- Bestsellers, New Arrivals, Jute, Shaggy product grids
-- Showroom + Founder sections
-- Full footer + WhatsApp float
+- Announcement bar with free-shipping message
+- Sticky header with dropdown navigation
+- Full-screen hero image slider
+- Shop by Room section
+- Bestsellers, New Arrivals, Sale & All Rugs grids
+- Craft / weave technique section
+- Brand story band
+- Showroom / contact section
+- Full footer + WhatsApp floating button
 - Mobile responsive
 
-Brand: **Vasnani Rugs**
+## Build & Deploy
+
+```bash
+npm run build
+```
+
+Static files are output to `dist/`.  
+GitHub Pages demo: https://ersharaddubey.github.io/vasnani-rugs/

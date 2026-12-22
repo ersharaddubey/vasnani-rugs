@@ -1,0 +1,224 @@
+import { useState, useEffect } from "react";
+import ProductCard from "../components/ProductCard";
+import { products, rooms, weaves, banners } from "../data/products";
+
+export default function Home() {
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setTimeout(() => setSlide((s) => (s + 1) % banners.length), 5500);
+    return () => clearTimeout(t);
+  }, [slide, paused]);
+
+  const bestsellers = products.filter((p) => p.badge === "Bestseller");
+  const newArrivals = products.filter((p) => p.badge === "New" || p.badge === "Premium");
+  const saleItems = products.filter((p) => p.badge === "Sale");
+
+  const heroTitles = [
+    { title: "Timeless Handcrafted Rugs", subtitle: "Woven with generations of skill", cta: "Shop Collection" },
+    { title: "Colour for Every Floor", subtitle: "From soft neutrals to bold statements", cta: "Explore Colours" },
+    { title: "Made to Your Measure", subtitle: "Custom sizes & colours available", cta: "Start Custom" },
+  ];
+
+  return (
+    <main>
+      {/* HERO */}
+      <section
+        className="hero"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        {banners.map((src, i) => (
+          <div
+            key={i}
+            className={`hero-slide ${i === slide ? "active" : ""}`}
+            style={{ backgroundImage: `url(${src})` }}
+          />
+        ))}
+        <div className="hero-overlay">
+          <div className="hero-content">
+            <p className="hero-eyebrow">Vasnani Rugs</p>
+            <h1>{heroTitles[slide].title}</h1>
+            <p className="hero-sub">{heroTitles[slide].subtitle}</p>
+            <a href="#shop" className="btn-primary">
+              {heroTitles[slide].cta}
+            </a>
+          </div>
+        </div>
+        <div className="hero-dots">
+          {banners.map((_, i) => (
+            <button
+              key={i}
+              className={i === slide ? "active" : ""}
+              onClick={() => setSlide(i)}
+              aria-label={`Slide ${i + 1}`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* TRUST BAR */}
+      <section className="trust-bar">
+        <div className="trust-item">
+          <span className="trust-icon">✦</span>
+          <div>
+            <strong>100% Handcrafted</strong>
+            <span>In India</span>
+          </div>
+        </div>
+        <div className="trust-item">
+          <span className="trust-icon">◆</span>
+          <div>
+            <strong>Premium Materials</strong>
+            <span>Wool · Silk · Cotton</span>
+          </div>
+        </div>
+        <div className="trust-item">
+          <span className="trust-icon">◇</span>
+          <div>
+            <strong>Free Shipping</strong>
+            <span>Orders above ₹25,000</span>
+          </div>
+        </div>
+        <div className="trust-item">
+          <span className="trust-icon">○</span>
+          <div>
+            <strong>Custom Sizes</strong>
+            <span>Made to order</span>
+          </div>
+        </div>
+      </section>
+
+      {/* SHOP BY ROOM */}
+      <section className="section rooms-section" id="rooms">
+        <div className="section-header">
+          <p className="eyebrow">Explore</p>
+          <h2>Shop by Room</h2>
+        </div>
+        <div className="rooms-grid">
+          {rooms.map((room) => (
+            <a key={room.name} href="#shop" className="room-card">
+              <img src={room.image} alt={room.name} loading="lazy" />
+              <div className="room-info">
+                <h3>{room.name}</h3>
+                <span>{room.count} designs</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* BESTSELLERS */}
+      <section className="section" id="bestsellers">
+        <div className="section-header">
+          <p className="eyebrow">Most Loved</p>
+          <h2>Bestsellers</h2>
+        </div>
+        <div className="products-grid">
+          {bestsellers.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+      </section>
+
+      {/* STORY BAND */}
+      <section className="story-band" id="about">
+        <div className="story-content">
+          <p className="eyebrow">Our Story</p>
+          <h2>Some rugs cover the floor.<br />Ours tell a story.</h2>
+          <p>
+            Vasnani Rugs is rooted in the rich weaving traditions of India.
+            Every carpet is handcrafted by skilled artisans who have perfected
+            their craft over generations. We believe a rug is more than décor —
+            it is the foundation of a home.
+          </p>
+          <a href="#craft" className="btn-outline">Discover the Craft</a>
+        </div>
+      </section>
+
+      {/* NEW ARRIVALS */}
+      <section className="section" id="new">
+        <div className="section-header">
+          <p className="eyebrow">Just In</p>
+          <h2>New Arrivals</h2>
+        </div>
+        <div className="products-grid">
+          {newArrivals.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+      </section>
+
+      {/* THE CRAFT */}
+      <section className="section craft-section" id="craft">
+        <div className="section-header">
+          <p className="eyebrow">Technique</p>
+          <h2>The Craft Behind Every Rug</h2>
+        </div>
+        <div className="craft-grid">
+          {weaves.map((w) => (
+            <div key={w.name} className="craft-card">
+              <h3>{w.name}</h3>
+              <p>{w.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SALE */}
+      <section className="section" id="sale">
+        <div className="section-header">
+          <p className="eyebrow">Limited Time</p>
+          <h2>On Sale</h2>
+        </div>
+        <div className="products-grid">
+          {saleItems.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+      </section>
+
+      {/* ALL PRODUCTS */}
+      <section className="section" id="shop">
+        <div className="section-header">
+          <p className="eyebrow">Collection</p>
+          <h2>All Rugs</h2>
+        </div>
+        <div className="products-grid">
+          {products.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+      </section>
+
+      {/* SHOWROOM */}
+      <section className="showroom-section" id="showroom">
+        <div className="showroom-content">
+          <p className="eyebrow">Visit Us</p>
+          <h2>Experience the Texture</h2>
+          <p>
+            Visit our showroom to feel the quality of hand-knotted wool,
+            see the colours in natural light, and find the perfect piece
+            for your home with the help of our experts.
+          </p>
+          <div className="showroom-details">
+            <div>
+              <strong>Showroom</strong>
+              <span>By appointment</span>
+            </div>
+            <div>
+              <strong>WhatsApp</strong>
+              <span>+91 98XXX XXXXX</span>
+            </div>
+            <div>
+              <strong>Email</strong>
+              <span>hello@vasnanirugs.com</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
