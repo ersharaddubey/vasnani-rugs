@@ -1,40 +1,66 @@
 const groups = [
-  { title: "Shop", links: [["All rugs","/shop"],["Bestsellers","/shop?badge=Bestseller"],["New arrivals","/shop?badge=New"],["Sale","/shop?badge=Sale"],["Collections","/collections"],["Custom rugs","/custom-rugs"],["Rug gallery","/gallery"]] },
-  { title: "Rug guides", links: [["Buying guide","/rug-buying-guide"],["Materials","/rug-materials"],["Weaving techniques","/weaving-techniques"],["Size & placement","/rug-placement"],["Styles & patterns","/rug-styles"],["Rug glossary","/rug-glossary"],["Sustainability","/sustainability"],["Interior design guide","/interior-design-guide"]] },
-  { title: "Customer care", links: [["FAQs","/faqs"],["Size guide","/size-guide"],["Care instructions","/care-instructions"],["Shipping & returns","/shipping-returns"],["Order tracking","/order-tracking"],["Payment information","/payments"],["Contact us","/contact"]] },
-  { title: "About & information", links: [["Our story","/about"],["Our team","/team"],["Craft & infrastructure","/infrastructure"],["Projects","/projects"],["Customer stories","/testimonials"],["Careers","/careers"],["Locations","/locations"],["Journal","/journal"],["Trade & wholesale","/wholesale"],["Privacy policy","/privacy"],["Terms & conditions","/terms"],["Sitemap","/sitemap"]] }
+  {
+    number: "01",
+    title: "Shop the collection",
+    links: [["All rugs","/shop"],["Bestsellers","/shop?badge=Bestseller"],["New arrivals","/shop?badge=New"],["Sale","/shop?badge=Sale"],["Collections","/collections"],["Custom rugs","/custom-rugs"],["Rug gallery","/gallery"]]
+  },
+  {
+    number: "02",
+    title: "The rug journal",
+    links: [["Buying guide","/rug-buying-guide"],["Materials","/rug-materials"],["Weaving techniques","/weaving-techniques"],["Size & placement","/rug-placement"],["Styles & patterns","/rug-styles"],["Rug glossary","/rug-glossary"],["Sustainability","/sustainability"],["Interior design guide","/interior-design-guide"]]
+  },
+  {
+    number: "03",
+    title: "Here to help",
+    links: [["FAQs","/faqs"],["Size guide","/size-guide"],["Care instructions","/care-instructions"],["Shipping & returns","/shipping-returns"],["Order tracking","/order-tracking"],["Payment information","/payments"],["Contact us","/contact"]]
+  },
+  {
+    number: "04",
+    title: "Our world",
+    links: [["Our story","/about"],["Our team","/team"],["Craft & infrastructure","/infrastructure"],["Projects","/projects"],["Customer stories","/testimonials"],["Careers","/careers"],["Locations","/locations"],["Journal","/journal"],["Trade & wholesale","/wholesale"],["Privacy policy","/privacy"],["Terms & conditions","/terms"],["Sitemap","/sitemap"]]
+  }
 ];
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer-top">
-        <div className="footer-brand">
-          <a href="/" className="logo" aria-label="Vasnani Rugs home">
+    <footer className="footer footer-editorial">
+      <div className="footer-editorial-top">
+        <div className="footer-brand-panel">
+          <a href="/" className="logo footer-editorial-logo" aria-label="Vasnani Rugs home">
             <span className="logo-main">Vasnani</span><span className="logo-sub">Rugs</span>
           </a>
-          <p>Thoughtfully selected rugs for the spaces you call home. Explore the collection, compare styles and speak with our team about your requirements.</p>
-          <a className="footer-contact-link" href="/contact">Have a question? Get in touch <span aria-hidden="true">↗</span></a>
+          <span className="footer-brand-rule" aria-hidden="true" />
+          <p>Considered design.<br />Timeless comfort.<br />A rug for the way you live.</p>
+          <a className="footer-brand-link" href="/about">Discover our story <span aria-hidden="true">↗</span></a>
+          <span className="footer-brand-mark" aria-hidden="true">V<span>R</span></span>
         </div>
-        <nav className="footer-links" aria-label="Footer navigation">
-          {groups.map(group => (
-            <div className="footer-link-group" key={group.title}>
-              <h2>{group.title}</h2>
-              {group.links.map(([label, href]) => <a key={href + label} href={href}>{label}</a>)}
+        <div className="footer-editorial-content">
+          <div className="footer-editorial-heading">
+            <div>
+              <span className="footer-eyebrow">THE VASNANI DIRECTORY</span>
+              <h2>Find your <em>way</em> around.</h2>
             </div>
-          ))}
-        </nav>
-        <div className="footer-help">
-          <span className="footer-kicker">Need a hand?</span>
-          <h2>Find the right rug for your space.</h2>
-          <p>Ask about dimensions, materials, availability or a custom requirement.</p>
-          <a className="footer-cta" href="/contact">Talk to our team <span aria-hidden="true">→</span></a>
+            <p>From choosing the right weave to caring for the one you love, everything is a little closer here.</p>
+          </div>
+          <nav className="footer-editorial-links" aria-label="All website links">
+            {groups.map(group => (
+              <section className="footer-editorial-group" key={group.number}>
+                <h3><span>{group.number}</span>{group.title}</h3>
+                <ul>{group.links.map(([label, href]) => <li key={href + label}><a href={href}>{label}<span aria-hidden="true">↗</span></a></li>)}</ul>
+              </section>
+            ))}
+          </nav>
         </div>
       </div>
-      <div className="footer-bottom">
+      <div className="footer-contact-band">
+        <div><span className="footer-eyebrow">A LITTLE HELP GOES A LONG WAY</span><h2>Not sure where to start?</h2></div>
+        <p>Tell us about your room, your ideas or the details you have in mind. We’ll help you take it from there.</p>
+        <a href="/contact">Talk to our team <span aria-hidden="true">↗</span></a>
+      </div>
+      <div className="footer-editorial-bottom">
         <p>© {new Date().getFullYear()} Vasnani Rugs. All rights reserved.</p>
-        <div><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/sitemap">Sitemap</a></div>
-        <a className="back-top" href="#top" onClick={e => { e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); }}>Back to top ↑</a>
+        <span>Made for spaces that feel like yours.</span>
+        <a href="#top" onClick={e => { e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); }}>Back to top ↑</a>
       </div>
     </footer>
   );
