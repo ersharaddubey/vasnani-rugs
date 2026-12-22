@@ -4,7 +4,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import { Shop, ProductDetail, Collections, About, Contact, Cart, Checkout, Legal, SizeGuide, CareInstructions, ShippingReturns, FAQs } from "./pages/StorePages";
-import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap } from "./pages/AdditionalPages";
+import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap, RugMaterials, WeavingTechniques, RugBuyingGuide, RugPlacement, RugStyles, RugGlossary, Sustainability, InteriorDesignGuide } from "./pages/AdditionalPages";
 
 function RouteView() {
   const [path, setPath] = useState(window.location.pathname);
@@ -27,6 +27,14 @@ function RouteView() {
   if (path === "/shipping-returns") return <ShippingReturns />;
   if (path === "/faqs") return <FAQs />;
   if (path === "/locations") return <Locations />;
+  if (path === "/rug-materials") return <RugMaterials />;
+  if (path === "/weaving-techniques") return <WeavingTechniques />;
+  if (path === "/rug-buying-guide") return <RugBuyingGuide />;
+  if (path === "/rug-placement") return <RugPlacement />;
+  if (path === "/rug-styles") return <RugStyles />;
+  if (path === "/rug-glossary") return <RugGlossary />;
+  if (path === "/sustainability") return <Sustainability />;
+  if (path === "/interior-design-guide") return <InteriorDesignGuide />;
   if (path === "/custom-rugs") return <CustomRugs />;
   if (path === "/wholesale") return <Wholesale />;
   if (path === "/gallery") return <Gallery />;
