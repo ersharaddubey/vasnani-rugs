@@ -40,12 +40,14 @@ const ProductDetails = () => {
             <ProductsOnSale />
           </div>
 
-          <div className="xl:col-span-2 flex items-center justify-center bg-gray-50 rounded-xl p-6 border border-gray-100">
-            <img
-              className="max-h-96 object-contain rounded-lg shadow-xs hover:scale-105 transition-transform duration-500"
-              src={productInfo.img}
-              alt={productInfo.productName}
-            />
+          <div className="xl:col-span-2 w-full flex items-center justify-center rounded-xl border border-[#e8e2d8] bg-[#f5f2ed] p-3 sm:p-5">
+            <div className="flex w-full max-w-[560px] aspect-[4/5] items-center justify-center overflow-hidden rounded-lg bg-white/40 p-2">
+              <img
+                className="h-full w-full object-contain object-center transition-transform duration-500 hover:scale-[1.02]"
+                src={productInfo.img}
+                alt={productInfo.productName}
+              />
+            </div>
           </div>
 
           <div className="md:col-span-2 xl:col-span-3 flex flex-col justify-center">
