@@ -42,7 +42,7 @@ export default function Home() {
             <p className="hero-eyebrow">Vasnani Rugs</p>
             <h1>{heroTitles[slide].title}</h1>
             <p className="hero-sub">{heroTitles[slide].subtitle}</p>
-            <a href="#shop" className="btn-primary">
+            <a href="/shop" className="btn-primary">
               {heroTitles[slide].cta}
             </a>
           </div>
@@ -99,7 +99,7 @@ export default function Home() {
         </div>
         <div className="rooms-grid">
           {rooms.map((room) => (
-            <a key={room.name} href="#shop" className="room-card">
+            <a key={room.name} href={`/shop?room=${encodeURIComponent(room.name)}`} className="room-card">
               <img src={room.image} alt={room.name} loading="lazy" />
               <div className="room-info">
                 <h3>{room.name}</h3>
@@ -134,7 +134,7 @@ export default function Home() {
             their craft over generations. We believe a rug is more than décor —
             it is the foundation of a home.
           </p>
-          <a href="#craft" className="btn-outline">Discover the Craft</a>
+          <a href="/about" className="btn-outline">Discover the Craft</a>
         </div>
       </section>
 
