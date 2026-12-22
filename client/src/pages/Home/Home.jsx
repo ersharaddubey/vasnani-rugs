@@ -38,8 +38,10 @@ const Home = () => {
         <h2 className={h2}>Explore by style</h2>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           {styles.map(([name, k]) => (
-            <Link key={name} to={`/product/${items[k].productName.toLowerCase().split(" ").join("")}`} className="text-center">
-              <img src={items[k].img} alt="" className="w-full aspect-[3/4] object-cover" />
+            <Link key={name} to={`/product/${items[k].productName.toLowerCase().split(" ").join("")}`} className="text-center group">
+              <span className="block w-full aspect-[4/5] overflow-hidden rounded-xl border border-[#e8e3da] bg-[#f7f5ef] p-3 sm:p-4">
+                <img src={items[k].img} alt={`${name} rug`} loading="lazy" className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
+              </span>
               <span className="block mt-2 uppercase text-sm tracking-wider">{name}</span>
             </Link>
           ))}

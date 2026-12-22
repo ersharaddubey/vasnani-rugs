@@ -12,8 +12,8 @@ const Product = (props) => {
   };
   return (
     <article className="w-full group text-center">
-      <Link to={to} state={{ item: props }} className="block overflow-hidden bg-gray-100 aspect-[3/4]">
-        <img src={img} alt={productName} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+      <Link to={to} state={{ item: props }} className="relative block w-full aspect-[4/5] overflow-hidden rounded-xl border border-[#e8e3da] bg-[#f7f5ef] p-3 sm:p-4">
+        <img src={img} alt={productName} loading="lazy" className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
       </Link>
       <h3 className="mt-3 font-titleFont text-lg text-primary">{productName}</h3>
       <p className="text-sm text-secondary">₹{Number(price).toLocaleString("en-IN")}</p>

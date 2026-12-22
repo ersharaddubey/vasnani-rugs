@@ -30,8 +30,8 @@ const ItemCard = ({ item }) => {
           <FiTrash2 className="text-lg" />
         </button>
         
-        <div className="w-20 h-20 bg-gray-50 rounded-lg border border-gray-100 flex-shrink-0 overflow-hidden flex items-center justify-center">
-          <img className="w-full h-full object-cover" src={item.img || item.image} alt={item.productName || item.name} />
+        <div className="w-20 h-20 bg-[#f7f5ef] rounded-lg border border-[#e8e3da] flex-shrink-0 overflow-hidden flex items-center justify-center p-1">
+          <img className="w-full h-full object-contain" src={item.img || item.image} alt={item.productName || item.name} />
         </div>
 
         <div>
