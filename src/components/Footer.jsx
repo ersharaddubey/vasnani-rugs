@@ -1,13 +1,41 @@
+const groups = [
+  { title: "Shop", links: [["All rugs","/shop"],["Bestsellers","/shop?badge=Bestseller"],["New arrivals","/shop?badge=New"],["Sale","/shop?badge=Sale"],["Collections","/collections"],["Custom rugs","/custom-rugs"],["Rug gallery","/gallery"]] },
+  { title: "Customer care", links: [["FAQs","/faqs"],["Size guide","/size-guide"],["Care instructions","/care-instructions"],["Shipping & returns","/shipping-returns"],["Order tracking","/order-tracking"],["Payment information","/payments"],["Contact us","/contact"]] },
+  { title: "About Vasnani", links: [["Our story","/about"],["Our team","/team"],["Craft & infrastructure","/infrastructure"],["Projects","/projects"],["Customer stories","/testimonials"],["Careers","/careers"],["Locations","/locations"],["Journal","/journal"],["Trade & wholesale","/wholesale"]] },
+  { title: "Information", links: [["Privacy policy","/privacy"],["Terms & conditions","/terms"],["Sitemap","/sitemap"]] }
+];
+
 export default function Footer() {
-  const groups = [
-    { title: "Shop", links: [["All Rugs","/shop"],["Bestsellers","/shop?badge=Bestseller"],["New Arrivals","/shop?badge=New"],["Sale","/shop?badge=Sale"],["Collections","/collections"],["Custom Rugs","/custom-rugs"],["Gallery","/gallery"]] },
-    { title: "Customer Care", links: [["FAQs","/faqs"],["Size Guide","/size-guide"],["Care Instructions","/care-instructions"],["Shipping & Returns","/shipping-returns"],["Order Tracking","/order-tracking"],["Payments","/payments"],["Contact","/contact"]] },
-    { title: "Company", links: [["Our Story","/about"],["Our Team","/team"],["Craft & Infrastructure","/infrastructure"],["Projects","/projects"],["Customer Stories","/testimonials"],["Careers","/careers"],["Our Locations","/locations"],["Journal","/journal"],["Trade & Wholesale","/wholesale"]] },
-    { title: "Legal", links: [["Privacy Policy","/privacy"],["Terms & Conditions","/terms"],["Sitemap","/sitemap"]] }
-  ];
-  return <footer className="footer"><div className="footer-top">
-    <div className="footer-brand"><a href="/" className="logo"><span className="logo-main">Vasnani</span><span className="logo-sub">Rugs</span></a><p>Premium rugs and carpets. Explore collections, learn about craftsmanship and enquire about the right rug for your space.</p><div className="socials"><a href="/contact" aria-label="Instagram contact">IG</a><a href="/contact" aria-label="Facebook contact">FB</a><a href="/contact" aria-label="Pinterest contact">PI</a></div></div>
-    <div className="footer-links">{groups.map(group=><div key={group.title}><h4>{group.title}</h4>{group.links.map(([label,href])=><a key={href+label} href={href}>{label}</a>)}</div>)}</div>
-    <div className="footer-newsletter"><h4>Need assistance?</h4><p>Ask us about product details, custom requirements and availability.</p><a className="btn-outline" href="/contact">Contact our team</a></div>
-  </div><div className="footer-bottom"><p>© {new Date().getFullYear()} Vasnani Rugs. All rights reserved.</p><p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/sitemap">Sitemap</a></p></div></footer>;
+  return (
+    <footer className="footer">
+      <div className="footer-top">
+        <div className="footer-brand">
+          <a href="/" className="logo" aria-label="Vasnani Rugs home">
+            <span className="logo-main">Vasnani</span><span className="logo-sub">Rugs</span>
+          </a>
+          <p>Thoughtfully selected rugs for the spaces you call home. Explore the collection, compare styles and speak with our team about your requirements.</p>
+          <a className="footer-contact-link" href="/contact">Have a question? Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+        <nav className="footer-links" aria-label="Footer navigation">
+          {groups.map(group => (
+            <div className="footer-link-group" key={group.title}>
+              <h2>{group.title}</h2>
+              {group.links.map(([label, href]) => <a key={href + label} href={href}>{label}</a>)}
+            </div>
+          ))}
+        </nav>
+        <div className="footer-help">
+          <span className="footer-kicker">Need a hand?</span>
+          <h2>Find the right rug for your space.</h2>
+          <p>Ask about dimensions, materials, availability or a custom requirement.</p>
+          <a className="footer-cta" href="/contact">Talk to our team <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <p>© {new Date().getFullYear()} Vasnani Rugs. All rights reserved.</p>
+        <div><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/sitemap">Sitemap</a></div>
+        <a className="back-top" href="#top" onClick={e => { e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); }}>Back to top ↑</a>
+      </div>
+    </footer>
+  );
 }
