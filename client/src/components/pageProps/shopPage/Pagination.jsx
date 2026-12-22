@@ -98,7 +98,7 @@ const Pagination = ({ items, itemsPerPage, isGridView }) => {
                 className="w-full bg-white border border-gray-200 rounded-xl p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-6 hover:shadow-md transition-shadow duration-300 relative overflow-hidden group"
               >
                 {/* Product Image */}
-                <div className="w-full sm:w-48 h-48 flex-shrink-0 bg-gray-50 rounded-lg overflow-hidden relative border border-gray-100 flex items-center justify-center">
+                <div className="w-full sm:w-48 aspect-[4/5] sm:aspect-square flex-shrink-0 bg-[#f5f2ed] rounded-lg overflow-hidden relative border border-[#e8e2d8] p-3 flex items-center justify-center">
                   {item.badge && (
                     <span className="absolute top-3 left-3 bg-primeColor text-white text-xs font-semibold px-2.5 py-1 rounded-full z-10">
                       New Arrival
@@ -107,7 +107,7 @@ const Pagination = ({ items, itemsPerPage, isGridView }) => {
                   <img
                     src={item.img}
                     alt={item.productName}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-500"
                   />
                 </div>
 
