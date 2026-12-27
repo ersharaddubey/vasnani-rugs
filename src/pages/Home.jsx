@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { getSiteContent } from "../lib/siteContent";
+
 const img = (n) => `${import.meta.env.BASE_URL}home/${n}.jpg`;
 
 const features = [
@@ -37,18 +40,24 @@ const rooms = [
 ];
 
 export default function Home() {
+  const [c, setC] = useState(() => getSiteContent());
+  useEffect(() => {
+    const sync = () => setC(getSiteContent());
+    window.addEventListener("site-content-change", sync);
+    return () => window.removeEventListener("site-content-change", sync);
+  }, []);
+  const h = c.home;
+
   return (
     <main className="vh">
       <section className="vh-hero">
         <div className="vh-wrap vh-hero-grid">
           <div>
-            <h1>Handmade rugs for rooms you actually live in</h1>
-            <p>
-              Vasanani Rugs brings handcrafted carpets — knotted, tufted and flatwoven — sized and specified for Indian homes, villas and considered commercial spaces. Measure once, choose fibre with intent, and let the textile settle the room.
-            </p>
+            <h1>{h.heroTitle}</h1>
+            <p>{h.heroText}</p>
             <div className="vh-buttons">
-              <a className="vh-btn green" href="/shop">Shop rugs</a>
-              <a className="vh-btn outline" href="/custom-rugs">Custom enquiry</a>
+              <a className="vh-btn green" href="/shop">{h.heroCtaPrimary || "Shop rugs"}</a>
+              <a className="vh-btn outline" href="/custom-rugs">{h.heroCtaSecondary || "Custom enquiry"}</a>
             </div>
           </div>
           <img src={img("hero")} alt="Artisans washing a handmade rug" />
@@ -56,8 +65,8 @@ export default function Home() {
       </section>
 
       <div className="vh-title">
-        <h2>Explore the collection</h2>
-        <p>From modern fields to classical structure — filter by room, weave and material in the shop.</p>
+        <h2>{h.collectionTitle}</h2>
+        <p>{h.collectionSub}</p>
       </div>
 
       {features.map(([title, image, href, text], i) => (
@@ -75,8 +84,8 @@ export default function Home() {
       ))}
 
       <div className="vh-title deals">
-        <h2>Shop by room</h2>
-        <p>Placement starts with how you use the space — not only the photograph of the rug.</p>
+        <h2>{h.roomsTitle}</h2>
+        <p>{h.roomsSub}</p>
       </div>
       <div className="vh-wrap vh-rooms">
         {rooms.map(([title, image, href, text]) => (
@@ -89,10 +98,8 @@ export default function Home() {
       </div>
 
       <section className="vh-wrap" style={{ padding: "40px 0 80px", textAlign: "center" }}>
-        <h2 style={{ fontFamily: "Playfair Display, Georgia, serif", fontSize: "clamp(1.5rem,3vw,2rem)", marginBottom: 12 }}>Not sure where to start?</h2>
-        <p style={{ color: "#71695e", maxWidth: 520, margin: "0 auto 24px" }}>
-          Read the buying guide, compare materials, or send a photo of your room — we will suggest sizes and constructions that fit.
-        </p>
+        <h2 style={{ fontFamily: "Playfair Display, Georgia, serif", fontSize: "clamp(1.5rem,3vw,2rem)", marginBottom: 12 }}>{h.helpTitle}</h2>
+        <p style={{ color: "#71695e", maxWidth: 520, margin: "0 auto 24px" }}>{h.helpText}</p>
         <div className="vh-buttons" style={{ justifyContent: "center" }}>
           <a className="vh-btn green" href="/rug-buying-guide">Buying guide</a>
           <a className="vh-btn outline" href="/contact">Talk to us</a>
