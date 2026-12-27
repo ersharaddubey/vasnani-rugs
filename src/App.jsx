@@ -10,6 +10,7 @@ import Shop from "./pages/ShopPage";
 import { Checkout, PaymentStatus } from "./pages/PaymentPages";
 import { BASE, navigate } from "./lib/store";
 import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap, RugMaterials, WeavingTechniques, RugBuyingGuide, RugPlacement, RugStyles, RugGlossary, Sustainability, InteriorDesignGuide } from "./pages/AdditionalPages";
+import AdminPage from "./pages/AdminPage";
 
 function RouteView() {
   const getRoutePath = () => window.location.pathname.slice(BASE.length).replace(/\/+$/, "") || "/";
@@ -33,7 +34,8 @@ function RouteView() {
       "/rug-styles": ["Rug Styles & Patterns | Vasanani Rugs", "Explore traditional, geometric, abstract, minimal, tribal and natural rug design styles."],
       "/rug-glossary": ["Rug Glossary | Vasanani Rugs", "A clear reference to pile, warp, weft, knot density, backing and other rug terms."],
       "/sustainability": ["Rug Longevity & Responsible Buying | Vasanani Rugs", "Learn what to ask about materials, product life, repair, care and environmental claims."],
-      "/interior-design-guide": ["Rug Specification Guide | Vasanani Rugs", "A practical rug specification checklist for designers, architects and project teams."]
+      "/interior-design-guide": ["Rug Specification Guide | Vasanani Rugs", "A practical rug specification checklist for designers, architects and project teams."],
+      "/admin": ["Admin | Vasanani Rugs", "Product catalogue admin for Vasanani Rugs."]
     };
     const pageMeta = pages[path] || ["Vasanani Rugs | Rugs for Your Space", "Explore the Vasanani Rugs collection, product information and customer guides."];
     document.title = pageMeta[0];
@@ -84,13 +86,13 @@ function RouteView() {
   if (path === "/conversations") return <Conversations />;
   if (path === "/rug-resources") return <RugResources />;
   if (path === "/privacy" || path === "/terms") return <Legal {...ctx} />;
+  if (path === "/admin") return <AdminPage />;
   if (path === "/") return <Home />;
   return <main className="store-page"><div className="store-heading"><h1>Page not found</h1></div><p><a href="/">Back to home</a></p></main>;
 }
 
 export default function App() {
   useEffect(() => {
-    // Prefix root links with the deploy base so new-tab and copied links work too.
     const fix = () => BASE && document.querySelectorAll('a[href^="/"]').forEach((a) => {
       const href = a.getAttribute("href");
       if (!href.startsWith(BASE + "/")) a.setAttribute("href", BASE + href);
