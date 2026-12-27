@@ -1,14 +1,18 @@
+import { useEffect, useState } from "react";
+import { getSiteContent } from "../lib/siteContent";
+
 export default function AnnouncementBar() {
+  const [text, setText] = useState(() => getSiteContent().announcement);
+  useEffect(() => {
+    const sync = () => setText(getSiteContent().announcement);
+    window.addEventListener("site-content-change", sync);
+    return () => window.removeEventListener("site-content-change", sync);
+  }, []);
+  if (!text) return null;
   return (
     <div className="announcement">
       <div className="announcement-inner">
-        <span>✦ Free shipping on orders above ₹25,000</span>
-        <span className="divider">|</span>
-        <span>Authenticity certificate with every handmade rug</span>
-        <span className="divider">|</span>
-        <span>Custom sizes & colours available</span>
-        <span className="divider">|</span>
-        <span>30-day try-at-home returns</span>
+        <span>{text}</span>
       </div>
     </div>
   );
