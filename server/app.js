@@ -37,23 +37,23 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
     const [name, email, phone, address, pincode] = ['name', 'email', 'phone', 'address', 'pincode'].map((k) => clean(customer?.[k]));
     if (name.length < 2 || name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 100 || !/^[6-9]\d{9}$/.test(phone) || address.length < 10 || address.length > 250 || !/^[1-9]\d{5}$/.test(pincode))
       return res.status(400).json({ error: 'Please check your name, email, mobile, address and PIN code.' });
-    if (!Array.isArray(items) || !items.length || items.length > products.length) return res.status(400).json({ error: 'Invalid cart.' });
-    // Prices always come from the server catalogue, never from the browser.
-    let amount = 0;
+    if (!Array.isArray(items) || !items.length || items.length > products.length) return res.status(400).json({ error: 'Your cart is empty or invalid.' });
     const lines = [];
-    for (const item of items) {
-      const p = products.find((x) => x.id === item?.id);
-      if (!p || !Number.isInteger(item.qty) || item.qty < 1 || item.qty > (p.unique ? 1 : 10))
-        return res.status(400).json({ error: p?.unique ? `${p.name} is a unique piece: quantity must be 1.` : 'Invalid item or quantity (maximum 10).' });
-      amount += p.price * item.qty;
-      lines.push(`${p.id}x${item.qty}`);
+    let amount = 0;
+    for (const row of items) {
+      const product = products.find((p) => p.id === Number(row?.id));
+      const qty = Number(row?.qty);
+      if (!product || !Number.isInteger(qty) || qty < 1 || qty > 10 || (product.unique && qty !== 1)) return res.status(400).json({ error: 'A cart item is invalid.' });
+      amount += product.price * qty;
+      lines.push(`${product.id}x${qty}`);
     }
-    if (amount < 25000) amount += Number(env.SHIPPING_FEE) || 0;
+    const ship = Math.max(0, Number(env.SHIPPING_FEE) || 0);
+    if (amount < 25000) amount += ship;
     const orderId = `VR_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
     try {
       const r = await cashfree('/orders', { method: 'POST', body: JSON.stringify({
         order_id: orderId, order_amount: amount, order_currency: 'INR',
-        customer_details: { customer_id: `C_${phone}`, customer_name: name, customer_email: email, customer_phone: phone },
+        customer_details: { customer_id: `cust_${phone}`, customer_name: name, customer_email: email, customer_phone: phone },
         order_meta: { return_url: `${site}/payment-status?order_id={order_id}` },
         order_tags: { items: lines.join(','), address, pincode },
       }) });
@@ -90,5 +90,22 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
     try { await saveEnquiry({ name: name.slice(0, 100), contact: contact.slice(0, 100), message: message.slice(0, 1000) }); res.status(201).json({ ok: true }); }
     catch { res.status(500).json({ error: 'Could not save the enquiry.' }); }
   });
+
+  const cloudReady = !!(env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET);
+  app.get('/api/upload/status', (_req, res) => {
+    res.json({ configured: cloudReady, cloudName: cloudReady ? env.CLOUDINARY_CLOUD_NAME : null });
+  });
+  app.post('/api/upload/signature', limit, (req, res) => {
+    if (!cloudReady) {
+      return res.status(503).json({ error: 'Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET on the server.' });
+    }
+    const folder = clean(req.body?.folder) || 'vasnani-rugs/products';
+    const timestamp = Math.round(Date.now() / 1000);
+    const params = { folder, timestamp };
+    const toSign = Object.keys(params).sort().map((k) => `${k}=${params[k]}`).join('&') + env.CLOUDINARY_API_SECRET;
+    const signature = crypto.createHash('sha1').update(toSign).digest('hex');
+    res.json({ cloudName: env.CLOUDINARY_CLOUD_NAME, apiKey: env.CLOUDINARY_API_KEY, timestamp, folder, signature });
+  });
+
   return app;
 }
