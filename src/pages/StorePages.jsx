@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { products, rooms, weaves } from "../data/products";
 
+import { getSiteContent } from "../lib/siteContent";
 import { API, money, readCart, writeCart, cartRows } from "../lib/store";
 const wrap = (eyebrow, title, children) => <main className="store-page"><div className="store-heading"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1></div>{children}</main>;
 const Info = ({title, children}) => <section className="info-section"><h2>{title}</h2>{children}</section>;
@@ -54,11 +55,21 @@ export function About() {
 
 export function Contact() {
  const [status,setStatus]=useState("");
+ const info=getSiteContent().contact;
+ const phones=[info.phone1,info.phone2].filter(Boolean);
+ const digits=n=>n.replace(/\D/g,"");
  const subject=new URLSearchParams(window.location.search).get("subject")||"";
  const send=async e=>{e.preventDefault();const form=e.currentTarget;const f=Object.fromEntries(new FormData(form));setStatus("Sending…");
   try{const r=await fetch(`${API}/api/enquiries`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:f.name,contact:[f.email,f.phone].filter(Boolean).join(" / "),message:f.message})});if(!r.ok)throw new Error();form.reset();setStatus("Thank you. Your enquiry has been received.");}
-  catch{setStatus("Your enquiry could not be sent. Please try again later or contact us directly.");}};
- return wrap("We are here to help","Contact Vasanani Rugs",<div className="text-page"><p>Have a question about a rug, size or custom requirement? Send an enquiry and our team can follow up.</p><form className="contact-form" onSubmit={send}><label>Name<input required name="name" autoComplete="name"/></label><label>Email<input required type="email" name="email" autoComplete="email"/></label><label>Phone (optional)<input name="phone" type="tel" autoComplete="tel"/></label><label>How can we help?<textarea required name="message" rows="5" maxLength="1000" defaultValue={subject}/></label><button className="btn-primary">Submit enquiry</button>{status&&<p role="status">{status}</p>}</form></div>);
+  catch{setStatus("Your enquiry could not be sent. Please call, WhatsApp or email us using the details above.");}};
+ return wrap("We are here to help","Contact Vasanani Rugs",<div className="text-page"><p>{info.intro}</p>
+  <Info title="Reach us directly">
+   {phones.map(n=><p key={n}>{n}: <a href={`tel:+${digits(n)}`}>Call</a> or <a href={`https://wa.me/${digits(n)}`} target="_blank" rel="noreferrer">WhatsApp</a></p>)}
+   <p>Email: <a href={`mailto:${info.email}`}>{info.email}</a></p>
+  </Info>
+  <Info title="Help us answer faster"><ul><li>Room type and the space available, in feet or centimetres.</li><li>Colours, style or the rug name you have in mind.</li><li>Your budget range and when you need it.</li><li>For an existing order, your order ID.</li></ul><p>You can share room photos with us on WhatsApp.</p></Info>
+  <Info title="Quick answers"><p><a href="/size-guide">Size guide</a>, <a href="/shipping-returns">shipping and returns</a>, <a href="/care-instructions">rug care</a> and <a href="/faqs">FAQs</a>.</p></Info>
+  <h2>Send an enquiry</h2><form className="contact-form" onSubmit={send}><label>Name<input required name="name" autoComplete="name"/></label><label>Email<input required type="email" name="email" autoComplete="email"/></label><label>Phone (optional)<input name="phone" type="tel" autoComplete="tel"/></label><label>How can we help?<textarea required name="message" rows="5" maxLength="1000" defaultValue={subject}/></label><button className="btn-primary">Submit enquiry</button>{status&&<p role="status">{status}</p>}</form></div>);
 }
 
 export function Cart() {
