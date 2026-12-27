@@ -75,6 +75,7 @@ export default function AdminPage() {
   const [uploadPct, setUploadPct] = useState(0);
   const [cloudOk, setCloudOk] = useState(null);
   const [content, setContent] = useState(() => getSiteContent());
+  const [find, setFind] = useState("");
   const [mediaUrl, setMediaUrl] = useState("");
   const fileRef = useRef(null);
   const mediaRef = useRef(null);
@@ -144,6 +145,30 @@ export default function AdminPage() {
   const doResetContent = () => {
     if (!confirm("Reset all text content to defaults?")) return;
     resetSiteContent(); setContent(getSiteContent()); flash("Content reset to defaults.");
+  };
+
+  const shown = list.filter((p) => [p.name, p.weave, p.category, p.material, p.badge].join(" ").toLowerCase().includes(find.trim().toLowerCase()));
+  const exportBackup = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([JSON.stringify({ products: list, content }, null, 2)], { type: "application/json" }));
+    link.download = "vasanani-backup.json";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+  const importBackup = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const ok = Array.isArray(data.products) && data.products.every((p) => Number.isInteger(p?.id) && typeof p.name === "string" && typeof p.size === "string" && Number.isFinite(p.price));
+      if (!ok || !data.content) throw new Error();
+      if (!confirm("Replace products and text with this backup?")) return;
+      saveProducts(data.products); saveSiteContent(data.content);
+      setList([...products]); setContent(getSiteContent()); flash("Backup restored.");
+    } catch {
+      flash("This is not a valid backup file.", true);
+    }
   };
 
   const onPickFile = async (e, target = "product") => {
@@ -222,6 +247,8 @@ export default function AdminPage() {
         {section === "dashboard" && (
           <div className="admin-dash">
             <div className="admin-stat"><span>Products</span><b>{list.length}</b></div>
+            <div className="admin-stat"><span>Ready to ship</span><b>{list.filter((p) => p.ready).length}</b></div>
+            <div className="admin-stat"><span>On sale</span><b>{list.filter((p) => p.badge === "Sale").length}</b></div>
             <div className="admin-stat"><span>Cloudinary</span><b>{cloudOk ? "On" : "Off"}</b></div>
             <div className="admin-stat"><span>API</span><b>{API ? "Set" : "Missing"}</b></div>
             <div className="admin-dash-actions">
@@ -271,12 +298,12 @@ export default function AdminPage() {
                     </label>
                     <label>Weave
                       <select value={form.weave} onChange={(e) => setField("weave", e.target.value)}>
-                        {["Hand Knotted","Hand Tufted","Flatweave","Handloom"].map((x) => <option key={x}>{x}</option>)}
+                        {["Hand Knotted","Hand Tufted","Flat Weave","Hand Loom"].map((x) => <option key={x}>{x}</option>)}
                       </select>
                     </label>
                     <label>Material
                       <select value={form.material} onChange={(e) => setField("material", e.target.value)}>
-                        {["Wool","Wool & Silk","Cotton","Jute","Viscose"].map((x) => <option key={x}>{x}</option>)}
+                        {["Wool","Wool and silk","Silk","Cotton","Jute","Viscose"].map((x) => <option key={x}>{x}</option>)}
                       </select>
                     </label>
                     <label>Size<input value={form.size} onChange={(e) => setField("size", e.target.value)} /></label>
@@ -302,13 +329,18 @@ export default function AdminPage() {
                 <h2>All products</h2>
                 <button type="button" className="admin-btn" onClick={doResetProducts}>Reset defaults</button>
               </div>
+              <div className="admin-tools">
+                <input type="search" aria-label="Search products" placeholder="Search by name, weave, room or badge" value={find} onChange={(e) => setFind(e.target.value)} />
+                <button type="button" className="admin-btn" onClick={exportBackup}>Download backup</button>
+                <label className="admin-btn">Restore backup<input type="file" accept="application/json" hidden onChange={importBackup} /></label>
+              </div>
               <div className="admin-table-wrap">
                 <table className="admin-table">
                   <thead>
                     <tr><th></th><th>Name</th><th>Price</th><th>Weave</th><th>Room</th><th></th></tr>
                   </thead>
                   <tbody>
-                    {list.map((p) => (
+                    {shown.map((p) => (
                       <tr key={p.id}>
                         <td><img className="admin-thumb" src={p.image} alt="" /></td>
                         <td><b>{p.name}</b><div className="admin-sub">#{p.id}{p.badge ? ` · ${p.badge}` : ""}</div></td>

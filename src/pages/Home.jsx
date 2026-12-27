@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import ProductCard from "../components/ProductCard";
+import { products } from "../data/products";
 import { getSiteContent } from "../lib/siteContent";
 
 const img = (n) => `${import.meta.env.BASE_URL}home/${n}.jpg`;
@@ -47,6 +49,15 @@ export default function Home() {
     return () => window.removeEventListener("site-content-change", sync);
   }, []);
   const h = c.home;
+  const shelf = (title, badge) => {
+    const items = products.filter((p) => p.badge === badge).slice(0, 4);
+    return items.length > 0 && (
+      <section className="vh-wrap vh-shelf">
+        <div className="vh-shelf-head"><h2>{title}</h2><a href={`/shop?badge=${badge}`}>View all</a></div>
+        <div className="vh-shelf-grid">{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+      </section>
+    );
+  };
 
   return (
     <main className="vh">
@@ -63,6 +74,16 @@ export default function Home() {
           <img src={img("hero")} alt="Artisans washing a handmade rug" />
         </div>
       </section>
+
+      <ul className="vh-wrap vh-trust">
+        <li><b>Handmade</b>Knotted, tufted and flatwoven</li>
+        <li><b>Custom sizes</b>Made on request</li>
+        <li><b>Free shipping</b>On orders above ₹25,000</li>
+        <li><b>Expert help</b>Call or WhatsApp us</li>
+      </ul>
+
+      {shelf("New arrivals", "New")}
+      {shelf("Best sellers", "Bestseller")}
 
       <div className="vh-title">
         <h2>{h.collectionTitle}</h2>
@@ -96,6 +117,15 @@ export default function Home() {
           </a>
         ))}
       </div>
+
+      <section className="vh-wrap vh-pro">
+        <h2>For designers, architects and projects</h2>
+        <div>
+          <a href="/custom-rugs"><h3>Custom sizing</h3><p>Share your dimensions, photos and preferred style for a written quote.</p></a>
+          <a href="/wholesale"><h3>Trade and wholesale</h3><p>Send quantities, drawings and timelines for your project.</p></a>
+          <a href="/interior-design-guide"><h3>Specification guide</h3><p>A practical rug checklist for designers and project teams.</p></a>
+        </div>
+      </section>
 
       <section className="vh-wrap" style={{ padding: "40px 0 80px", textAlign: "center" }}>
         <h2 style={{ fontSize: "clamp(1.5rem,3vw,2rem)", marginBottom: 12 }}>{h.helpTitle}</h2>
