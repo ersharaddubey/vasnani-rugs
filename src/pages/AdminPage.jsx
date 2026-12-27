@@ -1,9 +1,22 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { products, photos, saveProducts, resetProducts } from "../data/products";
-import { money } from "../lib/store";
+import { money, API } from "../lib/store";
+import { uploadToCloudinary } from "../lib/cloudinaryUpload";
+import { getSiteContent, saveSiteContent, resetSiteContent } from "../lib/siteContent";
 
 const ADMIN_KEY = "vasnani-admin-session";
 const ADMIN_PASS = "vasanani2026";
+
+const NAV = [
+  { id: "dashboard", label: "Dashboard", icon: "▣" },
+  { id: "products", label: "Products", icon: "▦" },
+  { id: "home", label: "Home page", icon: "⌂" },
+  { id: "announcement", label: "Announcement", icon: "☰" },
+  { id: "about", label: "About", icon: "※" },
+  { id: "contact", label: "Contact", icon: "☎" },
+  { id: "media", label: "Media / upload", icon: "▤" },
+  { id: "settings", label: "Settings", icon: "⚙" },
+];
 
 const emptyForm = () => ({
   id: "", name: "", price: "", originalPrice: "", category: "Living Room",
@@ -52,10 +65,19 @@ export default function AdminPage() {
   });
   const [pass, setPass] = useState("");
   const [err, setErr] = useState("");
+  const [section, setSection] = useState("dashboard");
   const [list, setList] = useState(() => [...products]);
   const [form, setForm] = useState(emptyForm);
   const [editing, setEditing] = useState(false);
   const [msg, setMsg] = useState("");
+  const [msgError, setMsgError] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploadPct, setUploadPct] = useState(0);
+  const [cloudOk, setCloudOk] = useState(null);
+  const [content, setContent] = useState(() => getSiteContent());
+  const [mediaUrl, setMediaUrl] = useState("");
+  const fileRef = useRef(null);
+  const mediaRef = useRef(null);
 
   useEffect(() => { document.title = "Admin | Vasanani Rugs"; }, []);
   useEffect(() => {
@@ -63,7 +85,15 @@ export default function AdminPage() {
     window.addEventListener("products-change", sync);
     return () => window.removeEventListener("products-change", sync);
   }, []);
+  useEffect(() => {
+    if (!API) { setCloudOk(false); return; }
+    fetch(`${API}/api/upload/status`)
+      .then((r) => r.json())
+      .then((d) => setCloudOk(!!d.configured))
+      .catch(() => setCloudOk(false));
+  }, []);
 
+  const flash = (text, isError = false) => { setMsg(text); setMsgError(isError); };
   const login = (e) => {
     e.preventDefault();
     if (pass === ADMIN_PASS) {
@@ -76,155 +106,305 @@ export default function AdminPage() {
     setAuthed(false); setPass("");
   };
   const setField = (key, value) => setForm((f) => ({ ...f, [key]: value }));
+  const setHome = (key, value) => setContent((c) => ({ ...c, home: { ...c.home, [key]: value } }));
+  const setContact = (key, value) => setContent((c) => ({ ...c, contact: { ...c.contact, [key]: value } }));
+  const setAbout = (key, value) => setContent((c) => ({ ...c, about: { ...c.about, [key]: value } }));
+
   const startAdd = () => {
     const nextId = list.reduce((m, p) => Math.max(m, p.id), 0) + 1;
-    setForm({ ...emptyForm(), id: nextId }); setEditing(true); setMsg("");
+    setForm({ ...emptyForm(), id: nextId }); setEditing(true); flash(""); setSection("products");
   };
   const startEdit = (p) => {
-    setForm(fromProduct(p)); setEditing(true); setMsg("");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    setForm(fromProduct(p)); setEditing(true); flash(""); setSection("products");
   };
   const cancelEdit = () => { setEditing(false); setForm(emptyForm()); };
   const saveForm = (e) => {
     e.preventDefault();
-    if (!String(form.name).trim()) { setMsg("Name is required."); return; }
+    if (!String(form.name).trim()) return flash("Name is required.", true);
+    if (!String(form.image).trim()) return flash("Image is required.", true);
     const item = toProduct(form);
     const exists = list.some((p) => p.id === item.id);
     const next = exists ? list.map((p) => (p.id === item.id ? item : p)) : [...list, item];
     saveProducts(next); setList([...products]); setEditing(false); setForm(emptyForm());
-    setMsg(exists ? "Updated " + item.name : "Added " + item.name);
+    flash(exists ? "Product saved." : "Product added.");
   };
   const remove = (id) => {
     const p = list.find((x) => x.id === id);
     if (!p || !confirm("Delete " + p.name + "?")) return;
     saveProducts(list.filter((x) => x.id !== id)); setList([...products]);
-    setMsg("Deleted " + p.name); if (form.id === id) cancelEdit();
+    flash("Deleted " + p.name + "."); if (form.id === id) cancelEdit();
   };
-  const doReset = () => {
+  const doResetProducts = () => {
     if (!confirm("Reset all products to the built-in catalogue?")) return;
-    resetProducts();
+    resetProducts(); setList([...products]); flash("Products reset.");
+  };
+  const saveContent = () => {
+    saveSiteContent(content); flash("Site content saved. Open the storefront to see changes.");
+  };
+  const doResetContent = () => {
+    if (!confirm("Reset all text content to defaults?")) return;
+    resetSiteContent(); setContent(getSiteContent()); flash("Content reset to defaults.");
+  };
+
+  const onPickFile = async (e, target = "product") => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (!file.type.startsWith("image/")) return flash("Choose an image file.", true);
+    if (file.size > 8 * 1024 * 1024) return flash("Image must be under 8 MB.", true);
+    setUploading(true); setUploadPct(0); flash("Uploading…");
+    try {
+      const url = await uploadToCloudinary(file, setUploadPct);
+      if (target === "product") setField("image", url);
+      else setMediaUrl(url);
+      flash("Upload complete. Save the product or copy the URL.");
+    } catch (err) {
+      flash(err.message || "Upload failed.", true);
+    } finally {
+      setUploading(false); setUploadPct(0);
+    }
   };
 
   if (!authed) {
     return (
-      <main className="store-page admin-page">
-        <div className="store-heading">
-          <p className="eyebrow">VASANANI - ADMIN</p>
-          <h1>Sign in</h1>
-          <p>Manage the product catalogue for this demo storefront.</p>
-        </div>
-        <form className="admin-login" onSubmit={login}>
+      <main className="admin-root admin-login-only">
+        <form className="admin-login-card" onSubmit={login}>
+          <p className="admin-eyebrow">VASANANI</p>
+          <h1>Admin panel</h1>
+          <p className="admin-muted">Manage products, homepage copy, contact details and images.</p>
           <label>Password
             <input type="password" value={pass} onChange={(e) => setPass(e.target.value)} autoFocus autoComplete="current-password" />
           </label>
-          {err && <p className="admin-msg error">{err}</p>}
-          <button type="submit" className="btn-primary">Enter admin</button>
-          <p className="admin-hint">Demo password: <code>vasanani2026</code></p>
+          {err && <p className="admin-toast error">{err}</p>}
+          <button type="submit" className="admin-btn primary block">Sign in</button>
         </form>
       </main>
     );
   }
 
   return (
-    <main className="store-page admin-page">
-      <div className="store-heading admin-heading">
-        <div>
-          <p className="eyebrow">VASANANI - ADMIN</p>
-          <h1>Product catalogue</h1>
-          <p>{list.length} rugs - changes save in this browser (localStorage).</p>
+    <div className="admin-root">
+      <aside className="admin-sidebar">
+        <div className="admin-brand">
+          <strong>Vasanani</strong>
+          <span>Admin</span>
         </div>
-        <div className="admin-actions">
-          <button type="button" className="btn-primary" onClick={startAdd}>Add product</button>
-          <button type="button" className="btn-outline" onClick={doReset}>Reset defaults</button>
-          <button type="button" className="btn-outline" onClick={logout}>Sign out</button>
+        <nav className="admin-nav">
+          {NAV.map((item) => (
+            <button key={item.id} type="button" className={section === item.id ? "active" : ""} onClick={() => setSection(item.id)}>
+              <span className="admin-nav-icon">{item.icon}</span>
+              {item.label}
+            </button>
+          ))}
+        </nav>
+        <div className="admin-sidebar-foot">
+          <a href="/">← View website</a>
+          <button type="button" onClick={logout}>Log out</button>
         </div>
-      </div>
-      {msg && <p className="admin-msg">{msg}</p>}
-      {editing && (
-        <form className="admin-form" onSubmit={saveForm}>
-          <h2>{list.some((p) => p.id === Number(form.id)) ? "Edit product" : "New product"}</h2>
-          <div className="admin-grid">
-            <label>ID<input value={form.id} readOnly /></label>
-            <label>Name<input value={form.name} onChange={(e) => setField("name", e.target.value)} required /></label>
-            <label>Price (INR)<input type="number" min="0" value={form.price} onChange={(e) => setField("price", e.target.value)} /></label>
-            <label>Original price<input type="number" min="0" value={form.originalPrice} onChange={(e) => setField("originalPrice", e.target.value)} /></label>
-            <label>Category
-              <select value={form.category} onChange={(e) => setField("category", e.target.value)}>
-                {["Living Room", "Bedroom", "Dining Room", "Hallway", "Bathroom", "Stairs"].map((c) => <option key={c}>{c}</option>)}
-              </select>
-            </label>
-            <label>Weave
-              <select value={form.weave} onChange={(e) => setField("weave", e.target.value)}>
-                {["Hand Knotted", "Hand Tufted", "Hand Loom", "Flat Weave"].map((w) => <option key={w}>{w}</option>)}
-              </select>
-            </label>
-            <label>Size<input value={form.size} onChange={(e) => setField("size", e.target.value)} /></label>
-            <label>Colour<input value={form.color} onChange={(e) => setField("color", e.target.value)} /></label>
-            <label>Badge
-              <select value={form.badge || ""} onChange={(e) => setField("badge", e.target.value)}>
-                <option value="">None</option>
-                <option>Bestseller</option>
-                <option>New</option>
-                <option>Sale</option>
-              </select>
-            </label>
-            <label>Material<input value={form.material} onChange={(e) => setField("material", e.target.value)} /></label>
-            <label>Style
-              <select value={form.style} onChange={(e) => setField("style", e.target.value)}>
-                {["Traditional", "Modern", "Transitional"].map((s) => <option key={s}>{s}</option>)}
-              </select>
-            </label>
-            <label>Shape
-              <select value={form.shape} onChange={(e) => setField("shape", e.target.value)}>
-                {["Rectangle", "Runner", "Round", "Square"].map((s) => <option key={s}>{s}</option>)}
-              </select>
-            </label>
-            <label>Image
-              <select value={form.image} onChange={(e) => setField("image", e.target.value)}>
-                {photos.map((url, i) => <option key={url} value={url}>Photo {i + 1}</option>)}
-              </select>
-            </label>
-            <label className="admin-span2">Description
-              <textarea rows={3} value={form.description} onChange={(e) => setField("description", e.target.value)} />
-            </label>
-            <label>Artisan name<input value={form.artisanName} onChange={(e) => setField("artisanName", e.target.value)} /></label>
-            <label>Artisan village<input value={form.artisanVillage} onChange={(e) => setField("artisanVillage", e.target.value)} /></label>
-            <label>Weaving days<input type="number" min="1" value={form.artisanDays} onChange={(e) => setField("artisanDays", e.target.value)} /></label>
-            <label className="admin-check"><input type="checkbox" checked={form.ready} onChange={(e) => setField("ready", e.target.checked)} /> Ready / in stock</label>
-            <label className="admin-check"><input type="checkbox" checked={form.sampleAvailable} onChange={(e) => setField("sampleAvailable", e.target.checked)} /> Sample available</label>
+      </aside>
+
+      <div className="admin-main">
+        <header className="admin-topbar">
+          <div>
+            <h1>{NAV.find((n) => n.id === section)?.label || "Admin"}</h1>
+            <p className="admin-muted">
+              {cloudOk === true ? "Cloudinary connected" : cloudOk === false ? "Upload API offline — paste image URLs" : "Checking upload…"}
+              {" · "}{list.length} products
+            </p>
           </div>
-          <div className="admin-form-actions">
-            <button type="submit" className="btn-primary">Save product</button>
-            <button type="button" className="btn-outline" onClick={cancelEdit}>Cancel</button>
+          {section === "products" && (
+            <button type="button" className="admin-btn primary" onClick={startAdd}>+ Add product</button>
+          )}
+        </header>
+
+        {msg && <p className={`admin-toast ${msgError ? "error" : ""}`}>{msg}</p>}
+
+        {section === "dashboard" && (
+          <div className="admin-dash">
+            <div className="admin-stat"><span>Products</span><b>{list.length}</b></div>
+            <div className="admin-stat"><span>Cloudinary</span><b>{cloudOk ? "On" : "Off"}</b></div>
+            <div className="admin-stat"><span>API</span><b>{API ? "Set" : "Missing"}</b></div>
+            <div className="admin-dash-actions">
+              <button type="button" className="admin-btn primary" onClick={() => setSection("products")}>Manage products</button>
+              <button type="button" className="admin-btn" onClick={() => setSection("home")}>Edit home page</button>
+              <button type="button" className="admin-btn" onClick={() => setSection("media")}>Upload image</button>
+            </div>
+            <p className="admin-note">
+              Changes save in this browser (localStorage). Product images uploaded to Cloudinary get a permanent URL.
+              Set <code>VITE_API_URL</code> and Cloudinary env vars on the API server for uploads.
+            </p>
           </div>
-        </form>
-      )}
-      <div className="admin-table-wrap">
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th></th><th>Name</th><th>Category</th><th>Weave</th><th>Price</th><th>Badge</th><th>Stock</th><th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {list.map((p) => (
-              <tr key={p.id}>
-                <td><img src={p.image} alt="" width={48} height={48} style={{ objectFit: "cover", borderRadius: 4 }} /></td>
-                <td><b>{p.name}</b><div className="admin-sub">#{p.id}</div></td>
-                <td>{p.category}</td>
-                <td>{p.weave}</td>
-                <td>{money(p.price)}</td>
-                <td>{p.badge || "-"}</td>
-                <td>{p.ready ? "Ready" : "Made to order"}</td>
-                <td className="admin-row-actions">
-                  <button type="button" onClick={() => startEdit(p)}>Edit</button>
-                  <button type="button" className="danger" onClick={() => remove(p.id)}>Delete</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        )}
+
+        {section === "products" && (
+          <div className="admin-section">
+            {editing && (
+              <form className="admin-card admin-product-form" onSubmit={saveForm}>
+                <div className="admin-card-head">
+                  <h2>{list.some((p) => p.id === Number(form.id)) ? "Edit product" : "New product"}</h2>
+                  <button type="button" className="admin-btn" onClick={cancelEdit}>Cancel</button>
+                </div>
+                <div className="admin-product-grid">
+                  <div className="admin-image-col">
+                    <div className="admin-preview">{form.image ? <img src={form.image} alt="" /> : <span>No image</span>}</div>
+                    <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => onPickFile(e, "product")} />
+                    <button type="button" className="admin-btn primary block" disabled={uploading || cloudOk === false} onClick={() => fileRef.current?.click()}>
+                      {uploading ? `Uploading ${uploadPct}%` : "Upload image"}
+                    </button>
+                    {uploading && <div className="admin-bar"><i style={{ width: uploadPct + "%" }} /></div>}
+                    <label>Image URL<input value={form.image} onChange={(e) => setField("image", e.target.value)} /></label>
+                  </div>
+                  <div className="admin-fields">
+                    <label>Name *<input value={form.name} onChange={(e) => setField("name", e.target.value)} required /></label>
+                    <label>Price ₹ *<input type="number" min="0" value={form.price} onChange={(e) => setField("price", e.target.value)} required /></label>
+                    <label>Original ₹<input type="number" min="0" value={form.originalPrice} onChange={(e) => setField("originalPrice", e.target.value)} /></label>
+                    <label>Badge
+                      <select value={form.badge} onChange={(e) => setField("badge", e.target.value)}>
+                        <option value="">None</option>
+                        <option>Bestseller</option><option>New</option><option>Sale</option><option>Premium</option>
+                      </select>
+                    </label>
+                    <label>Category
+                      <select value={form.category} onChange={(e) => setField("category", e.target.value)}>
+                        {["Living Room","Dining Room","Bedroom","Hallway","Kids Room"].map((x) => <option key={x}>{x}</option>)}
+                      </select>
+                    </label>
+                    <label>Weave
+                      <select value={form.weave} onChange={(e) => setField("weave", e.target.value)}>
+                        {["Hand Knotted","Hand Tufted","Flatweave","Handloom"].map((x) => <option key={x}>{x}</option>)}
+                      </select>
+                    </label>
+                    <label>Material
+                      <select value={form.material} onChange={(e) => setField("material", e.target.value)}>
+                        {["Wool","Wool & Silk","Cotton","Jute","Viscose"].map((x) => <option key={x}>{x}</option>)}
+                      </select>
+                    </label>
+                    <label>Size<input value={form.size} onChange={(e) => setField("size", e.target.value)} /></label>
+                    <label>Color<input value={form.color} onChange={(e) => setField("color", e.target.value)} /></label>
+                    <label>Style
+                      <select value={form.style} onChange={(e) => setField("style", e.target.value)}>
+                        {["Traditional","Modern","Transitional","Tribal","Contemporary"].map((x) => <option key={x}>{x}</option>)}
+                      </select>
+                    </label>
+                    <label className="span2">Description<textarea rows={3} value={form.description} onChange={(e) => setField("description", e.target.value)} /></label>
+                    <label className="check"><input type="checkbox" checked={form.ready} onChange={(e) => setField("ready", e.target.checked)} /> Ready to ship</label>
+                  </div>
+                </div>
+                <div className="admin-form-actions">
+                  <button type="submit" className="admin-btn primary" disabled={uploading}>Save product</button>
+                  <button type="button" className="admin-btn" onClick={cancelEdit}>Cancel</button>
+                </div>
+              </form>
+            )}
+
+            <div className="admin-card">
+              <div className="admin-card-head">
+                <h2>All products</h2>
+                <button type="button" className="admin-btn" onClick={doResetProducts}>Reset defaults</button>
+              </div>
+              <div className="admin-table-wrap">
+                <table className="admin-table">
+                  <thead>
+                    <tr><th></th><th>Name</th><th>Price</th><th>Weave</th><th>Room</th><th></th></tr>
+                  </thead>
+                  <tbody>
+                    {list.map((p) => (
+                      <tr key={p.id}>
+                        <td><img className="admin-thumb" src={p.image} alt="" /></td>
+                        <td><b>{p.name}</b><div className="admin-sub">#{p.id}{p.badge ? ` · ${p.badge}` : ""}</div></td>
+                        <td>{money(p.price)}</td>
+                        <td>{p.weave}</td>
+                        <td>{p.category}</td>
+                        <td className="admin-row-btns">
+                          <button type="button" onClick={() => startEdit(p)}>Edit</button>
+                          <button type="button" className="danger" onClick={() => remove(p.id)}>Delete</button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {section === "home" && (
+          <div className="admin-card admin-fields-stack">
+            <p className="admin-note">These fields update the homepage text in this browser.</p>
+            <label>Hero title<textarea rows={2} value={content.home.heroTitle} onChange={(e) => setHome("heroTitle", e.target.value)} /></label>
+            <label>Hero paragraph<textarea rows={4} value={content.home.heroText} onChange={(e) => setHome("heroText", e.target.value)} /></label>
+            <div className="admin-two">
+              <label>Primary button<input value={content.home.heroCtaPrimary} onChange={(e) => setHome("heroCtaPrimary", e.target.value)} /></label>
+              <label>Secondary button<input value={content.home.heroCtaSecondary} onChange={(e) => setHome("heroCtaSecondary", e.target.value)} /></label>
+            </div>
+            <label>Collection heading<input value={content.home.collectionTitle} onChange={(e) => setHome("collectionTitle", e.target.value)} /></label>
+            <label>Collection subtext<textarea rows={2} value={content.home.collectionSub} onChange={(e) => setHome("collectionSub", e.target.value)} /></label>
+            <label>Rooms heading<input value={content.home.roomsTitle} onChange={(e) => setHome("roomsTitle", e.target.value)} /></label>
+            <label>Rooms subtext<textarea rows={2} value={content.home.roomsSub} onChange={(e) => setHome("roomsSub", e.target.value)} /></label>
+            <label>Help title<input value={content.home.helpTitle} onChange={(e) => setHome("helpTitle", e.target.value)} /></label>
+            <label>Help text<textarea rows={2} value={content.home.helpText} onChange={(e) => setHome("helpText", e.target.value)} /></label>
+            <div className="admin-form-actions">
+              <button type="button" className="admin-btn primary" onClick={saveContent}>Save home content</button>
+            </div>
+          </div>
+        )}
+
+        {section === "announcement" && (
+          <div className="admin-card admin-fields-stack">
+            <label>Top announcement bar
+              <textarea rows={3} value={content.announcement} onChange={(e) => setContent((c) => ({ ...c, announcement: e.target.value }))} />
+            </label>
+            <button type="button" className="admin-btn primary" onClick={saveContent}>Save announcement</button>
+          </div>
+        )}
+
+        {section === "about" && (
+          <div className="admin-card admin-fields-stack">
+            <label>About title<input value={content.about.title} onChange={(e) => setAbout("title", e.target.value)} /></label>
+            <label>About body<textarea rows={6} value={content.about.body} onChange={(e) => setAbout("body", e.target.value)} /></label>
+            <button type="button" className="admin-btn primary" onClick={saveContent}>Save about</button>
+          </div>
+        )}
+
+        {section === "contact" && (
+          <div className="admin-card admin-fields-stack">
+            <label>Phone 1<input value={content.contact.phone1} onChange={(e) => setContact("phone1", e.target.value)} /></label>
+            <label>Phone 2<input value={content.contact.phone2} onChange={(e) => setContact("phone2", e.target.value)} /></label>
+            <label>Email<input value={content.contact.email} onChange={(e) => setContact("email", e.target.value)} /></label>
+            <label>Contact page intro<textarea rows={3} value={content.contact.intro} onChange={(e) => setContact("intro", e.target.value)} /></label>
+            <button type="button" className="admin-btn primary" onClick={saveContent}>Save contact</button>
+          </div>
+        )}
+
+        {section === "media" && (
+          <div className="admin-card admin-fields-stack">
+            <p className="admin-note">Upload any image to Cloudinary and copy the URL into a product or page field.</p>
+            <input ref={mediaRef} type="file" accept="image/*" hidden onChange={(e) => onPickFile(e, "media")} />
+            <button type="button" className="admin-btn primary" disabled={uploading || cloudOk === false} onClick={() => mediaRef.current?.click()}>
+              {uploading ? `Uploading ${uploadPct}%` : "Choose image to upload"}
+            </button>
+            {uploading && <div className="admin-bar"><i style={{ width: uploadPct + "%" }} /></div>}
+            {mediaUrl && (
+              <div className="admin-media-result">
+                <img src={mediaUrl} alt="Uploaded" />
+                <label>Cloudinary URL
+                  <input readOnly value={mediaUrl} onFocus={(e) => e.target.select()} />
+                </label>
+                <button type="button" className="admin-btn" onClick={() => { navigator.clipboard?.writeText(mediaUrl); flash("URL copied."); }}>Copy URL</button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {section === "settings" && (
+          <div className="admin-card admin-fields-stack">
+            <p className="admin-note">API base: <code>{API || "(not set — uploads disabled)"}</code></p>
+            <button type="button" className="admin-btn" onClick={doResetContent}>Reset all text content</button>
+            <button type="button" className="admin-btn" onClick={doResetProducts}>Reset product catalogue</button>
+            <button type="button" className="admin-btn danger" onClick={logout}>Log out</button>
+          </div>
+        )}
       </div>
-    </main>
+    </div>
   );
 }
