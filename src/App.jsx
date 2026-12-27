@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import AnnouncementBar from "./components/AnnouncementBar";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -107,5 +108,5 @@ export default function App() {
     document.addEventListener("click", onClick);
     return () => { observer.disconnect(); document.removeEventListener("click", onClick); };
   }, []);
-  return <div className="app"><Header /><RouteView /><Footer /></div>;
+  return <div className="app"><AnnouncementBar /><Header /><RouteView /><Footer /></div>;
 }
