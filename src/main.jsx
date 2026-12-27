@@ -5,6 +5,7 @@ import './enhancements.css'
 import './admin.css'
 import './site.css'
 import './design-polish.css'
+import './theme.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(

@@ -4,12 +4,16 @@ export async function uploadToCloudinary(file, onProgress) {
   if (!API) {
     throw new Error("VITE_API_URL is not set. Host the API server and point the site to it.");
   }
+  // Upload key code mein nahi rakhi jaati; server ke ADMIN_KEY se match hoti hai.
+  const key = sessionStorage.getItem("vasnani-upload-key") || window.prompt("Upload key (server ADMIN_KEY):") || "";
   const sigRes = await fetch(`${API}/api/upload/signature`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "x-admin-key": key },
     body: JSON.stringify({ folder: "vasnani-rugs/products" }),
   });
   const sig = await sigRes.json();
+  if (sigRes.ok) sessionStorage.setItem("vasnani-upload-key", key);
+  else sessionStorage.removeItem("vasnani-upload-key");
   if (!sigRes.ok) throw new Error(sig.error || "Could not get upload signature.");
 
   const body = new FormData();

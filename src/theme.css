@@ -1,0 +1,33 @@
+/* Poori website ka theme: colours, fonts, radius sirf yahin se badlein. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-paper: #ffffff;
+  --color-paper-deep: #eceef3;
+  --color-primary: #171a2b;
+  --color-ink: #171a2b;
+  --color-secondary: #474c63;
+  --color-muted: #646a80;
+  --color-border: #dde0e8;
+  --color-accent: #2b3a8c;        /* indigo dye */
+  --color-accent-light: #4355b5;
+  --color-gold: #b4532f;          /* madder */
+
+  --radius: 8px;
+  --radius-card: 10px;
+  --shadow-sm: 0 2px 10px rgb(23 26 43 / 0.05);
+  --shadow-md: 0 10px 28px rgb(23 26 43 / 0.08);
+  --shadow-lg: 0 20px 60px rgb(23 26 43 / 0.14);
+}
+
+body, .vh, .sp, .pp, .admin-app { font-family: var(--font-body); background-color: var(--color-bg); color: var(--color-ink); }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.015em; }
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.cart-count { margin-left: 4px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

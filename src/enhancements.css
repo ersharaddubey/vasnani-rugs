@@ -12,7 +12,7 @@
   align-items: center;
   padding: 0.85rem 1.5rem;
   border: 1px solid rgba(255, 255, 255, 0.7);
-  color: #fff;
+  color: var(--color-surface);
   font-size: 0.8rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -20,7 +20,7 @@
 }
 .btn-outline-light:hover {
   background: rgba(255, 255, 255, 0.12);
-  border-color: #fff;
+  border-color: var(--color-surface);
 }
 .hero-nav {
   position: absolute;
@@ -31,7 +31,7 @@
   height: 44px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.35);
-  color: #fff;
+  color: var(--color-surface);
   font-size: 1.6rem;
   line-height: 1;
   display: flex;
@@ -99,8 +99,8 @@
 
 /* Visualizer promo */
 .visualizer-promo {
-  background: linear-gradient(135deg, #1a1a1a 0%, #2c241c 100%);
-  color: #f5f0e8;
+  background: linear-gradient(135deg, var(--color-ink) 0%, var(--color-ink) 100%);
+  color: var(--color-bg);
   padding: 4rem 1.5rem;
 }
 .visualizer-promo-inner {
@@ -116,10 +116,10 @@
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   margin: 0.5rem 0 1rem;
-  color: #fff;
+  color: var(--color-surface);
 }
 .visualizer-copy p {
-  color: #c8c0b4;
+  color: var(--color-border);
   max-width: 28rem;
   margin-bottom: 1.5rem;
 }
@@ -130,7 +130,7 @@
 }
 .visualizer-actions .btn-outline {
   border-color: rgba(255, 255, 255, 0.4);
-  color: #fff;
+  color: var(--color-surface);
 }
 .visualizer-frame {
   border: 1px dashed rgba(255, 255, 255, 0.25);
@@ -147,12 +147,12 @@
   color: var(--color-gold);
   margin-bottom: 0.75rem;
 }
-.visualizer-frame p { color: #9a9187; font-size: 0.9rem; }
+.visualizer-frame p { color: var(--color-muted); font-size: 0.9rem; }
 
 /* Artisan band */
 .artisan-band {
   padding: 4.5rem 1.5rem;
-  background: #f3efe8;
+  background: var(--color-bg);
 }
 .artisan-band-header {
   max-width: 700px;
@@ -181,7 +181,7 @@
   height: 56px;
   border-radius: 50%;
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -231,19 +231,19 @@
   border-right: none;
 }
 .bespoke-card {
-  background: #1a1a1a;
-  color: #f5f0e8;
+  background: var(--color-ink);
+  color: var(--color-bg);
 }
 .bespoke-card .eyebrow { color: var(--color-gold); }
 .bespoke-card h3 {
   font-family: var(--font-display);
-  color: #fff;
+  color: var(--color-surface);
   margin: 0.4rem 0 0.75rem;
 }
-.bespoke-card p { color: #c8c0b4; margin-bottom: 1.25rem; }
+.bespoke-card p { color: var(--color-border); margin-bottom: 1.25rem; }
 .bespoke-card .btn-outline {
   border-color: rgba(255, 255, 255, 0.45);
-  color: #fff;
+  color: var(--color-surface);
 }
 .sample-card h3 {
   font-family: var(--font-display);
@@ -275,8 +275,8 @@
 }
 .btn-sample:hover { border-bottom-color: var(--color-accent); }
 .badge-unique {
-  background: #2c241c;
-  color: #f5f0e8;
+  background: var(--color-ink);
+  color: var(--color-bg);
   top: auto;
   bottom: 10px;
 }
@@ -285,7 +285,7 @@
 .product-artisan-block {
   margin: 1.25rem 0;
   padding: 1rem;
-  background: #f3efe8;
+  background: var(--color-bg);
   border-left: 3px solid var(--color-accent);
 }
 .product-artisan-block strong { display: block; margin-bottom: 0.25rem; }
@@ -324,25 +324,25 @@
 .admin-login { max-width: 360px; display: grid; gap: 0.75rem; margin-top: 1.5rem; }
 .admin-login label, .admin-form label { display: grid; gap: 0.35rem; font-size: 0.9rem; font-weight: 500; }
 .admin-login input, .admin-form input, .admin-form select, .admin-form textarea {
-  border: 1px solid #d6d0c8; border-radius: 6px; padding: 0.55rem 0.7rem; font: inherit; background: #fff;
+  border: 1px solid var(--color-border); border-radius: 6px; padding: 0.55rem 0.7rem; font: inherit; background: var(--color-surface);
 }
-.admin-hint { font-size: 0.85rem; color: #6b6560; margin: 0; }
-.admin-hint code { background: #f0ebe4; padding: 0.1rem 0.35rem; border-radius: 4px; }
-.admin-msg { padding: 0.65rem 0.9rem; border-radius: 6px; background: #eef7ee; color: #1f5a2a; margin: 1rem 0; }
-.admin-msg.error { background: #fdeeee; color: #8b1e1e; }
-.admin-form { margin: 1.5rem 0 2rem; padding: 1.25rem; border: 1px solid #e5dfd6; border-radius: 10px; background: #faf8f5; }
+.admin-hint { font-size: 0.85rem; color: var(--color-muted); margin: 0; }
+.admin-hint code { background: var(--color-paper-deep); padding: 0.1rem 0.35rem; border-radius: 4px; }
+.admin-msg { padding: 0.65rem 0.9rem; border-radius: 6px; background: var(--color-bg); color: #1f5a2a; margin: 1rem 0; }
+.admin-msg.error { background: var(--color-bg); color: var(--color-accent); }
+.admin-form { margin: 1.5rem 0 2rem; padding: 1.25rem; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg); }
 .admin-form h2 { margin: 0 0 1rem; font-size: 1.15rem; }
 .admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.85rem; }
 .admin-span2 { grid-column: 1 / -1; }
 .admin-check { display: flex !important; align-items: center; gap: 0.5rem; flex-direction: row !important; margin-top: 1.4rem; }
 .admin-form-actions { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
-.admin-table-wrap { overflow-x: auto; border: 1px solid #e5dfd6; border-radius: 10px; }
+.admin-table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: 10px; }
 .admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.admin-table th, .admin-table td { padding: 0.65rem 0.75rem; text-align: left; border-bottom: 1px solid #efeae3; vertical-align: middle; }
-.admin-table th { background: #f5f1eb; font-weight: 600; white-space: nowrap; }
+.admin-table th, .admin-table td { padding: 0.65rem 0.75rem; text-align: left; border-bottom: 1px solid var(--color-paper-deep); vertical-align: middle; }
+.admin-table th { background: var(--color-bg); font-weight: 600; white-space: nowrap; }
 .admin-table tr:last-child td { border-bottom: none; }
-.admin-sub { font-size: 0.75rem; color: #8a847c; }
+.admin-sub { font-size: 0.75rem; color: var(--color-muted); }
 .admin-row-actions { white-space: nowrap; }
-.admin-row-actions button { margin-right: 0.35rem; padding: 0.3rem 0.55rem; border-radius: 4px; border: 1px solid #d6d0c8; background: #fff; cursor: pointer; font: inherit; font-size: 0.8rem; }
-.admin-row-actions button.danger { color: #8b1e1e; border-color: #e8c4c4; }
-.admin-row-actions button:hover { background: #f5f1eb; }
+.admin-row-actions button { margin-right: 0.35rem; padding: 0.3rem 0.55rem; border-radius: 4px; border: 1px solid var(--color-border); background: var(--color-surface); cursor: pointer; font: inherit; font-size: 0.8rem; }
+.admin-row-actions button.danger { color: var(--color-accent); border-color: var(--color-border); }
+.admin-row-actions button:hover { background: var(--color-bg); }

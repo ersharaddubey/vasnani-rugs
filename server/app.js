@@ -18,7 +18,7 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '10kb', verify: (req, res, buf) => { req.rawBody = buf.toString('utf8'); } }));
   app.use('/api', (req, res, next) => {
-    if (site) res.set({ 'Access-Control-Allow-Origin': new URL(site).origin, 'Access-Control-Allow-Headers': 'Content-Type', Vary: 'Origin' });
+    if (site) res.set({ 'Access-Control-Allow-Origin': new URL(site).origin, 'Access-Control-Allow-Headers': 'Content-Type, x-admin-key', Vary: 'Origin' });
     return req.method === 'OPTIONS' ? res.sendStatus(204) : next();
   });
   const hits = new Map();
@@ -96,10 +96,13 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
     res.json({ configured: cloudReady, cloudName: cloudReady ? env.CLOUDINARY_CLOUD_NAME : null });
   });
   app.post('/api/upload/signature', limit, (req, res) => {
+    const given = Buffer.from(req.get('x-admin-key') || '');
+    const key = Buffer.from(env.ADMIN_KEY || '');
+    if (!key.length || given.length !== key.length || !crypto.timingSafeEqual(given, key)) return res.status(401).json({ error: 'Upload not allowed. Check ADMIN_KEY on the server.' });
     if (!cloudReady) {
       return res.status(503).json({ error: 'Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET on the server.' });
     }
-    const folder = clean(req.body?.folder) || 'vasnani-rugs/products';
+    const folder = 'vasnani-rugs/products';
     const timestamp = Math.round(Date.now() / 1000);
     const params = { folder, timestamp };
     const toSign = Object.keys(params).sort().map((k) => `${k}=${params[k]}`).join('&') + env.CLOUDINARY_API_SECRET;

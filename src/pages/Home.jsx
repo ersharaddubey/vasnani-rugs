@@ -98,8 +98,8 @@ export default function Home() {
       </div>
 
       <section className="vh-wrap" style={{ padding: "40px 0 80px", textAlign: "center" }}>
-        <h2 style={{ fontFamily: "Playfair Display, Georgia, serif", fontSize: "clamp(1.5rem,3vw,2rem)", marginBottom: 12 }}>{h.helpTitle}</h2>
-        <p style={{ color: "#71695e", maxWidth: 520, margin: "0 auto 24px" }}>{h.helpText}</p>
+        <h2 style={{ fontSize: "clamp(1.5rem,3vw,2rem)", marginBottom: 12 }}>{h.helpTitle}</h2>
+        <p style={{ color: "var(--color-muted)", maxWidth: 520, margin: "0 auto 24px" }}>{h.helpText}</p>
         <div className="vh-buttons" style={{ justifyContent: "center" }}>
           <a className="vh-btn green" href="/rug-buying-guide">Buying guide</a>
           <a className="vh-btn outline" href="/contact">Talk to us</a>

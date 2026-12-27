@@ -102,7 +102,7 @@ export default function AdminPage() {
     } else setErr("Incorrect password.");
   };
   const logout = () => {
-    try { sessionStorage.removeItem(ADMIN_KEY); } catch {}
+    try { sessionStorage.removeItem(ADMIN_KEY); sessionStorage.removeItem("vasnani-upload-key"); } catch {}
     setAuthed(false); setPass("");
   };
   const setField = (key, value) => setForm((f) => ({ ...f, [key]: value }));

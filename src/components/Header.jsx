@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { navigate } from "../lib/store";
+import { navigate, readCart } from "../lib/store";
 import { products } from "../data/products";
 
 export default function Header() {
@@ -7,6 +7,14 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const countCart = () => readCart().reduce((n, i) => n + i.qty, 0);
+  const [count, setCount] = useState(countCart);
+  useEffect(() => {
+    const sync = () => setCount(countCart());
+    window.addEventListener("cart-change", sync);
+    window.addEventListener("storage", sync);
+    return () => { window.removeEventListener("cart-change", sync); window.removeEventListener("storage", sync); };
+  }, []);
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", fn);
@@ -50,7 +58,7 @@ export default function Header() {
           <button className={`header-search-trigger ${searchOpen ? "active" : ""}`} type="button" onClick={() => setSearchOpen(v => !v)} aria-label={searchOpen ? "Close search" : "Search rugs"} aria-expanded={searchOpen}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Search</span>
           </button>
-          <a className="icon-btn cart-btn" href="/cart" aria-label="Shopping cart"><span aria-hidden="true">Bag</span></a>
+          <a className="icon-btn cart-btn" href="/cart" aria-label={`Shopping cart, ${count} items`}><span aria-hidden="true">Bag</span>{count > 0 && <span className="cart-count">{count}</span>}</a>
           <button className={`menu-toggle ${menuOpen ? "is-open" : ""}`} type="button" onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
             <span/><span/><span/>
           </button>
