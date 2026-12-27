@@ -316,3 +316,33 @@
   .artisan-grid { grid-template-columns: 1fr; }
   .hero-nav { display: none; }
 }
+
+/* ── Admin panel ── */
+.admin-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.admin-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: flex-end; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.admin-login { max-width: 360px; display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+.admin-login label, .admin-form label { display: grid; gap: 0.35rem; font-size: 0.9rem; font-weight: 500; }
+.admin-login input, .admin-form input, .admin-form select, .admin-form textarea {
+  border: 1px solid #d6d0c8; border-radius: 6px; padding: 0.55rem 0.7rem; font: inherit; background: #fff;
+}
+.admin-hint { font-size: 0.85rem; color: #6b6560; margin: 0; }
+.admin-hint code { background: #f0ebe4; padding: 0.1rem 0.35rem; border-radius: 4px; }
+.admin-msg { padding: 0.65rem 0.9rem; border-radius: 6px; background: #eef7ee; color: #1f5a2a; margin: 1rem 0; }
+.admin-msg.error { background: #fdeeee; color: #8b1e1e; }
+.admin-form { margin: 1.5rem 0 2rem; padding: 1.25rem; border: 1px solid #e5dfd6; border-radius: 10px; background: #faf8f5; }
+.admin-form h2 { margin: 0 0 1rem; font-size: 1.15rem; }
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.85rem; }
+.admin-span2 { grid-column: 1 / -1; }
+.admin-check { display: flex !important; align-items: center; gap: 0.5rem; flex-direction: row !important; margin-top: 1.4rem; }
+.admin-form-actions { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
+.admin-table-wrap { overflow-x: auto; border: 1px solid #e5dfd6; border-radius: 10px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.admin-table th, .admin-table td { padding: 0.65rem 0.75rem; text-align: left; border-bottom: 1px solid #efeae3; vertical-align: middle; }
+.admin-table th { background: #f5f1eb; font-weight: 600; white-space: nowrap; }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-sub { font-size: 0.75rem; color: #8a847c; }
+.admin-row-actions { white-space: nowrap; }
+.admin-row-actions button { margin-right: 0.35rem; padding: 0.3rem 0.55rem; border-radius: 4px; border: 1px solid #d6d0c8; background: #fff; cursor: pointer; font: inherit; font-size: 0.8rem; }
+.admin-row-actions button.danger { color: #8b1e1e; border-color: #e8c4c4; }
+.admin-row-actions button:hover { background: #f5f1eb; }
