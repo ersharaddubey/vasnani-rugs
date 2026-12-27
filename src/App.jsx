@@ -21,18 +21,18 @@ function RouteView() {
     const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
     const pages = {
-      "/": ["Vasnani Rugs | Thoughtful Rugs for Considered Spaces", "Explore rugs, collections and practical guides to materials, weaving, room placement and care from Vasnani Rugs."],
-      "/shop": ["Shop Rugs | Vasnani Rugs", "Explore rugs by room, weave, colour and design. Compare available catalogue details and find a rug for your space."],
-      "/rug-buying-guide": ["Rug Buying Guide | Vasnani Rugs", "A seven-step guide to choosing rug size, material, construction, colour and product specifications."],
-      "/rug-materials": ["Rug Materials Guide | Vasnani Rugs", "Compare wool, cotton, silk, viscose, natural fibres and synthetic rug materials."],
-      "/weaving-techniques": ["Rug Weaving Techniques | Vasnani Rugs", "Understand hand-knotted, hand-tufted, hand-loomed and flat-woven rug construction."],
-      "/rug-placement": ["Rug Placement Guide | Vasnani Rugs", "Plan rug placement for living rooms, dining rooms, bedrooms, hallways and home offices."],
-      "/rug-styles": ["Rug Styles & Patterns | Vasnani Rugs", "Explore traditional, geometric, abstract, minimal, tribal and natural rug design styles."],
-      "/rug-glossary": ["Rug Glossary | Vasnani Rugs", "A clear reference to pile, warp, weft, knot density, backing and other rug terms."],
-      "/sustainability": ["Rug Longevity & Responsible Buying | Vasnani Rugs", "Learn what to ask about materials, product life, repair, care and environmental claims."],
-      "/interior-design-guide": ["Rug Specification Guide | Vasnani Rugs", "A practical rug specification checklist for designers, architects and project teams."]
+      "/": ["Vasanani Rugs | Thoughtful Rugs for Considered Spaces", "Explore rugs, collections and practical guides to materials, weaving, room placement and care from Vasanani Rugs."],
+      "/shop": ["Shop Rugs | Vasanani Rugs", "Explore rugs by room, weave, colour and design. Compare available catalogue details and find a rug for your space."],
+      "/rug-buying-guide": ["Rug Buying Guide | Vasanani Rugs", "A seven-step guide to choosing rug size, material, construction, colour and product specifications."],
+      "/rug-materials": ["Rug Materials Guide | Vasanani Rugs", "Compare wool, cotton, silk, viscose, natural fibres and synthetic rug materials."],
+      "/weaving-techniques": ["Rug Weaving Techniques | Vasanani Rugs", "Understand hand-knotted, hand-tufted, hand-loomed and flat-woven rug construction."],
+      "/rug-placement": ["Rug Placement Guide | Vasanani Rugs", "Plan rug placement for living rooms, dining rooms, bedrooms, hallways and home offices."],
+      "/rug-styles": ["Rug Styles & Patterns | Vasanani Rugs", "Explore traditional, geometric, abstract, minimal, tribal and natural rug design styles."],
+      "/rug-glossary": ["Rug Glossary | Vasanani Rugs", "A clear reference to pile, warp, weft, knot density, backing and other rug terms."],
+      "/sustainability": ["Rug Longevity & Responsible Buying | Vasanani Rugs", "Learn what to ask about materials, product life, repair, care and environmental claims."],
+      "/interior-design-guide": ["Rug Specification Guide | Vasanani Rugs", "A practical rug specification checklist for designers, architects and project teams."]
     };
-    const pageMeta = pages[path] || ["Vasnani Rugs | Rugs for Your Space", "Explore the Vasnani Rugs collection, product information and customer guides."];
+    const pageMeta = pages[path] || ["Vasanani Rugs | Rugs for Your Space", "Explore the Vasanani Rugs collection, product information and customer guides."];
     document.title = pageMeta[0];
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {

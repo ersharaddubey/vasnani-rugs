@@ -2,7 +2,7 @@ import { navigate } from "../lib/store";
 import { useState } from "react";
 import { products, rooms, weaves } from "../data/products";
 
-const Page = ({ eyebrow = "Vasnani Rugs", title, intro, children }) => (
+const Page = ({ eyebrow = "Vasanani Rugs", title, intro, children }) => (
   <main className="store-page">
     <header className="store-heading"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{intro && <p className="page-intro">{intro}</p>}</header>
     {children}
@@ -14,7 +14,7 @@ const ContactLink = () => <p>For verified details, availability and assistance, 
 export function Locations() {
   return <Page title="Our locations" intro="Planning a visit or looking to connect with our team? Please confirm location and appointment details with us first.">
     <div className="feature-panel"><span className="feature-number">01</span><div><h2>Showroom and office enquiries</h2><p>We will confirm the appropriate address, visitor hours and appointment availability directly before you travel.</p><a className="text-link" href="/contact">Request location details ↗</a></div></div>
-    <Section title="Explore our online portfolio"><p>Browse our visual work, project inspiration and design notes in the <a href="/portfolio">Vasnani portfolio directory</a>. For direct assistance, use our <a href="/conversations">conversation desk</a>.</p></Section>
+    <Section title="Explore our online portfolio"><p>Browse our visual work, project inspiration and design notes in the <a href="/portfolio">Vasanani portfolio directory</a>. For direct assistance, use our <a href="/conversations">conversation desk</a>.</p></Section>
   </Page>;
 }
 export function CustomRugs() {
@@ -42,8 +42,8 @@ export function Projects() {
   </Page>;
 }
 export function Testimonials() {
-  return <Page eyebrow="Customer voices" title="Customer stories" intro="A place for genuine experiences and completed-project feedback.">
-    <div className="empty-editorial"><span>Coming soon</span><h2>Real stories deserve to be told accurately.</h2><p>We are preparing this space for verified customer feedback and project stories. We do not publish fabricated reviews or endorsements.</p><a className="text-link" href="/contact">Share your experience ↗</a></div>
+  return <Page eyebrow="Customer voices" title="Customer stories" intro="Bought a rug from us? We would love to hear about it.">
+    <div className="empty-editorial"><span>Your story</span><h2>Show us your space.</h2><p>Send us a photo and a few words about your rug. We share stories only with your permission.</p><a className="text-link" href="/contact">Share your experience ↗</a></div>
   </Page>;
 }
 export function Careers() {
@@ -52,8 +52,8 @@ export function Careers() {
   </Page>;
 }
 export function Team() {
-  return <Page eyebrow="The people behind the work" title="Our team" intro="We believe clear, accurate information matters more than invented profiles.">
-    <div className="empty-editorial"><span>Team profiles</span><h2>Meet the people behind Vasnani Rugs.</h2><p>Verified leadership, design, craft and customer-support profiles will be added here once approved for publication.</p><ContactLink /></div>
+  return <Page eyebrow="The people behind the work" title="Our team" intro="Here to help you choose, customise and care for your rug.">
+    <div className="empty-editorial"><span>Team profiles</span><h2>Meet the people behind Vasanani Rugs.</h2><p>Talk to us about designs, sizes, custom orders and delivery.</p><ContactLink /></div>
   </Page>;
 }
 export function Infrastructure() {
@@ -197,7 +197,7 @@ export function Sustainability() {
       ["Look beyond the surface","Ask about origin, production method, worker standards and independently verifiable certifications where these are important to your decision."],
       ["Keep the documentation","Retain the product specification and care instructions so future cleaning and repair decisions are informed."]
     ].map(([title,body])=><article key={title}><span>CONSIDER</span><h2>{title}</h2><p>{body}</p></article>)}</div>
-    <p className="guide-disclaimer">Vasnani Rugs does not make blanket environmental or ethical certification claims on this guide page. Ask for product-specific evidence before relying on any such claim.</p>
+    <p className="guide-disclaimer">Vasanani Rugs does not make blanket environmental or ethical certification claims on this guide page. Ask for product-specific evidence before relying on any such claim.</p>
     <ResearchLinks/>
   </Page>;
 }
