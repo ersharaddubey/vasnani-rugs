@@ -5,7 +5,30 @@ import { API, money, readCart, writeCart, cartRows } from "../lib/store";
 const wrap = (eyebrow, title, children) => <main className="store-page"><div className="store-heading"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1></div>{children}</main>;
 const Info = ({title, children}) => <section className="info-section"><h2>{title}</h2>{children}</section>;
 
-export function Collections() { return wrap("Find your fit","Collections",<div className="rooms-grid">{rooms.map(r=><a className="room-card" href={`/shop?room=${encodeURIComponent(r.name)}`} key={r.name}><img src={r.image} alt={r.name}/><div className="room-info"><h3>{r.name}</h3><span>{r.count} designs</span></div></a>)}</div>); }
+const roomNotes = {
+  "Living Room": "Start with the seating area. Let at least the front legs of the sofa and chairs rest on the rug, and pick a resilient fibre such as wool for daily use.",
+  "Dining Room": "Allow about 60–75 cm beyond the table so chairs stay on the rug when pulled out. A low pile or flat weave makes moving chairs and cleaning easier.",
+  Bedroom: "Let the rug extend past the sides and foot of the bed, or use two runners beside it. Softer textures suit this low-traffic room.",
+  "Kids Room": "Choose a low, easy-to-vacuum surface and use a non-slip pad. Ask us about fibre and dye details before ordering.",
+  Hallway: "Pick a runner that leaves a border of floor on both sides and clears every door. A dense, low pile handles footfall well.",
+};
+
+export function Collections() {
+  return wrap("Find your fit", "Collections", <>
+    <div className="text-page">
+      <p>Every room asks something different of a rug. Choose a room below to see its designs, or read on to decide which size and weave will work for you.</p>
+    </div>
+    <div className="rooms-grid">{rooms.map((r) => <a className="room-card" href={r.count ? `/shop?room=${encodeURIComponent(r.name)}` : `/contact?subject=${encodeURIComponent(r.name + " rug")}`} key={r.name}><img src={r.image} alt={r.name} /><div className="room-info"><h3>{r.name}</h3><span>{r.count ? `${r.count} ${r.count === 1 ? "design" : "designs"}` : "Enquire"}</span></div></a>)}</div>
+    <div className="text-page">
+      <Info title="Choosing by room">{rooms.map((r) => <p key={r.name}><strong>{r.name}.</strong> {roomNotes[r.name]}</p>)}</Info>
+      <Info title="Choosing by weave">{weaves.map((w) => <p key={w.name}><a href={`/shop?weave=${encodeURIComponent(w.name)}`}>{w.name}</a>: {w.desc}</p>)}</Info>
+      <Info title="Before you decide">
+        <p>Mark the rug’s outline on the floor with tape and check door clearance. Our <a href="/size-guide">size guide</a> and <a href="/rug-materials">materials guide</a> can help.</p>
+        <p>Need a different size or colour? <a href="/custom-rugs">Send a custom enquiry</a>.</p>
+      </Info>
+    </div>
+  </>);
+}
 
 export function About() {
   return wrap("Our story", "Crafted with care, made to be lived with",
