@@ -256,3 +256,44 @@ products.forEach((p) => {
   Object.assign(p, { material, family, style, pattern, designer: "Vasanani", collection: p.badge || "Classic", ready: false,
     shape: p.size.startsWith("2.5×") ? "Runner" : "Rectangle" });
 });
+
+const STORAGE_KEY = "vasnani-products-v1";
+
+function cloneProducts(list) {
+  return JSON.parse(JSON.stringify(list));
+}
+
+/** Load any admin overrides from localStorage (browser only). */
+export function loadProductOverrides() {
+  if (typeof localStorage === "undefined") return;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (!Array.isArray(saved) || !saved.length) return;
+    products.length = 0;
+    products.push(...saved);
+    rooms.forEach((r) => { r.count = products.filter((p) => p.category === r.name).length; });
+  } catch { /* ignore corrupt storage */ }
+}
+
+/** Persist the current catalogue and notify the app. */
+export function saveProducts(list) {
+  const next = cloneProducts(list);
+  products.length = 0;
+  products.push(...next);
+  rooms.forEach((r) => { r.count = products.filter((p) => p.category === r.name).length; });
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch { /* storage blocked */ }
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("products-change"));
+}
+
+/** Reset catalogue to the built-in defaults (clears admin edits). */
+export function resetProducts() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch { /* */ }
+  if (typeof window !== "undefined") window.location.reload();
+}
+
+// Apply saved catalogue as soon as this module loads in the browser
+loadProductOverrides();
