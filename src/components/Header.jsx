@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { navigate } from "../lib/store";
 import { products } from "../data/products";
 
 export default function Header() {
@@ -20,14 +21,19 @@ export default function Header() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+  useEffect(() => {
+    const close = () => { setSearchOpen(false); setMenuOpen(false); };
+    window.addEventListener("popstate", close);
+    return () => window.removeEventListener("popstate", close);
+  }, []);
   const nav = [["Shop","/shop"],["Collections","/collections"],["Rug guides","/rug-buying-guide"],["Custom rugs","/custom-rugs"],["Our story","/about"],["Contact","/contact"]];
   const matches = query.trim()
     ? products.filter(p => [p.name,p.category,p.weave,p.color,p.description].join(" ").toLowerCase().includes(query.trim().toLowerCase())).slice(0,4)
     : products.filter(p => p.badge === "Bestseller").slice(0,3);
   const submitSearch = (event) => {
     event.preventDefault();
-    window.history.pushState({}, "", `/vasnani-rugs/search?q=${encodeURIComponent(query.trim())}`);
-    window.dispatchEvent(new PopStateEvent("popstate"));
+    setSearchOpen(false);
+    navigate(`/search?q=${encodeURIComponent(query.trim())}`);
   };
   return (
     <header className={`header ${scrolled ? "scrolled" : ""} ${searchOpen ? "search-is-open" : ""}`} id="top">

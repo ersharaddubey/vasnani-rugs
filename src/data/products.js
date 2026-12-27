@@ -211,12 +211,14 @@ export const products = [
 ];
 
 export const rooms = [
-  { name: "Living Room", image: photos[0], count: 24 },
-  { name: "Dining Room", image: photos[5], count: 12 },
-  { name: "Bedroom", image: photos[3], count: 18 },
-  { name: "Kids Room", image: photos[7], count: 9 },
-  { name: "Hallway", image: photos[6], count: 15 },
+  { name: "Living Room", image: photos[0] },
+  { name: "Dining Room", image: photos[5] },
+  { name: "Bedroom", image: photos[3] },
+  { name: "Kids Room", image: photos[7] },
+  { name: "Hallway", image: photos[6] },
 ];
+
+rooms.forEach((r) => { r.count = products.filter((p) => p.category === r.name).length; });
 
 export const weaves = [
   { name: "Hand Knotted", desc: "Each knot tied by hand — the highest form of craftsmanship." },
@@ -226,10 +228,10 @@ export const weaves = [
 ];
 
 export const categories = [
-  { name: "Modern", href: "/shop?q=modern", hint: "Clean lines & soft neutrals" },
+  { name: "Modern", href: "/rug-styles", hint: "Clean lines & soft neutrals" },
   { name: "Traditional", href: "/shop?q=traditional", hint: "Heritage motifs" },
   { name: "Flatweave", href: "/shop?weave=Flat%20Weave", hint: "Light & reversible" },
-  { name: "Silk", href: "/shop?q=silk", hint: "Luminous finish" },
+  { name: "Silk", href: "/rug-materials", hint: "Luminous finish" },
   { name: "Custom", href: "/custom-rugs", hint: "Made to your measure" },
 ];
 

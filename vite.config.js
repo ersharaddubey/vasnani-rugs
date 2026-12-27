@@ -3,6 +3,6 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/vasnani-rugs/',
+  base: process.env.VITE_BASE || '/vasnani-rugs/',
   plugins: [react(), tailwindcss()],
 })
