@@ -131,3 +131,16 @@ button, input, select, textarea { font-family: inherit; }
 .pp-main img { display: block; }
 .pp-card img, .sp-grid .sp-photo img, .product-image-wrap img { box-sizing: border-box; padding: 12px; background: var(--color-surface); }
 .pp-main { aspect-ratio: auto !important; height: clamp(360px, calc(100vh - 220px), 680px); box-sizing: border-box; }
+
+/* Product page: size chunna, close-ups, desktop layout */
+.pp-sizes button { cursor: pointer; font: inherit; padding: 12px 20px; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); color: var(--color-ink); }
+.pp-sizes button.on { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+a.pp-add { display: block; box-sizing: border-box; text-align: center; text-decoration: none; }
+.pp-main img.zoom, .pp-thumbs img.zoom { object-fit: cover !important; }
+.pp-main { padding: 0 !important; }
+.pp-main img:not(.zoom) { padding: 16px; box-sizing: border-box; }
+.pp-bar a { text-align: center; }
+@media (min-width: 801px) {
+  .pp-bar { display: none !important; }
+}
+.pp a.pp-add { color: #fff; padding: 16px; border-radius: var(--radius); }

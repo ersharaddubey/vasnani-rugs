@@ -17,6 +17,7 @@ export default function ProductPage({ path }) {
   const p = products.find((x) => x.id === Number(path.split("/")[2]));
   const [qty, setQty] = useState(1);
   const [view, setView] = useState(0);
+  const [pick, setPick] = useState("");
   const [room, setRoom] = useState(guides[p?.category] ? p.category : "Living Room");
   const [recent] = useState(() => { try { return JSON.parse(localStorage.getItem("vasnani-recent")) || []; } catch { return []; } });
   useEffect(() => {
@@ -38,6 +39,10 @@ export default function ProductPage({ path }) {
   const views = [["center", 1], ["left top", 2], ["center", 2.4], ["right bottom", 2]].map(([at, z]) => ({ transformOrigin: at, transform: `scale(${z})` }));
   const sizes = [...new Set([p.size.replace(" ft", ""), "4×6", "5×8", "6×9", "8×10", "9×12"])];
   const whatsapp = "https://wa.me/919119602103?text=" + encodeURIComponent("I am interested in " + p.name);
+  const own = p.size.replace(" ft", "");
+  const chosen = pick || own;
+  const custom = chosen !== own;
+  const sizeAsk = "https://wa.me/919119602103?text=" + encodeURIComponent(`Please share the price of ${p.name} in ${chosen} ft`);
   const seen = recent.filter((i) => i !== p.id).map((i) => products.find((x) => x.id === i)).filter(Boolean).slice(0, 5);
   const related = [...products].filter((x) => x.id !== p.id).sort((a, b) => (b.weave === p.weave) - (a.weave === p.weave)).slice(0, 5);
 
@@ -48,8 +53,8 @@ export default function ProductPage({ path }) {
         <div className="pp-top">
           <section className="pp-left">
             <div className="pp-gallery">
-              <div className="pp-thumbs">{views.map((style, i) => <button type="button" key={i} aria-label={`View ${i + 1}`} aria-pressed={view === i} onClick={() => setView(i)}><img src={p.image} style={style} alt="" /></button>)}</div>
-              <div className="pp-main"><img src={p.image} style={views[view]} alt={p.name} /></div>
+              <div className="pp-thumbs">{views.map((style, i) => <button type="button" key={i} aria-label={`View ${i + 1}`} aria-pressed={view === i} onClick={() => setView(i)}><img src={p.image} style={style} className={i ? "zoom" : ""} alt="" /></button>)}</div>
+              <div className="pp-main"><img src={p.image} style={views[view]} className={view ? "zoom" : ""} alt={p.name} /></div>
             </div>
             <Fold title="Description"><p>{p.description}</p></Fold>
             <Fold title="Rug care & maintenance"><p>Vacuum gently, blot spills at once and avoid soaking. <a href="/care-instructions">Full care guide</a></p></Fold>
@@ -59,20 +64,22 @@ export default function ProductPage({ path }) {
           <section>
             <h1>{p.name} {p.weave} Rug</h1>
             <p className="pp-tags"><span>✋ Handmade</span><span>🎨 {p.color}</span></p>
-            <p className="pp-price">{money(p.price)}</p>
+            <p className="pp-price">{custom ? "Price on request" : money(p.price)}</p>
             <p className="pp-label">Size</p>
-            <div className="pp-sizes">{sizes.map((s, i) => i === 0 ? <span key={s} className="on">{s} ft</span> : <a key={s} href={ask(`${p.name} in ${s} ft`)} title="Price on request">{s} ft</a>)}</div>
-            <p className="pp-note">Other sizes are made on request. Select one to ask for its price.</p>
-            <div className="pp-qty">Quantity<span><button type="button" aria-label="Decrease" onClick={() => setQty(Math.max(1, qty - 1))}>−</button><b>{qty}</b><button type="button" aria-label="Increase" onClick={() => setQty(Math.min(max, qty + 1))}>+</button></span></div>
-            <button type="button" className="pp-add" onClick={add}>Add to cart</button>
+            <div className="pp-sizes">{sizes.map((s) => <button type="button" key={s} className={chosen === s ? "on" : ""} aria-pressed={chosen === s} onClick={() => setPick(s)}>{s} ft</button>)}</div>
+            <p className="pp-note">{custom ? `${chosen} ft is made on request. Ask us for its price.` : "This size is listed at the price above."}</p>
+            {custom ? <a className="pp-add" href={sizeAsk} target="_blank" rel="noreferrer">Ask price for {chosen} ft on WhatsApp</a> : <>
+              <div className="pp-qty">Quantity<span><button type="button" aria-label="Decrease" onClick={() => setQty(Math.max(1, qty - 1))}>−</button><b>{qty}</b><button type="button" aria-label="Increase" onClick={() => setQty(Math.min(max, qty + 1))}>+</button></span></div>
+              <button type="button" className="pp-add" onClick={add}>Add to cart</button>
+            </>}
             <div className="pp-expert">
               <div><b>TALK TO OUR EXPERT</b><span><a href="tel:+919119602103">Call</a><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><a className="dark" href={ask("Appointment for " + p.name)}>Book an appointment</a></span></div>
               <p>Ask us to help you find the right rug for your space.</p>
             </div>
             <dl className="pp-specs">
-              <div><dt>PSFT</dt><dd>{money(Math.round(p.price / (w * h)))} / sqft</dd></div>
+              <div><dt>PSFT</dt><dd>{custom ? "On request" : `${money(Math.round(p.price / (w * h)))} / sqft`}</dd></div>
               <div><dt>WEAVING</dt><dd>{p.weave}</dd></div>
-              <div><dt>SIZE</dt><dd>{p.size}</dd></div>
+              <div><dt>SIZE</dt><dd>{chosen} ft</dd></div>
               <div><dt>MATERIAL</dt><dd>{p.material}</dd></div>
             </dl>
             <p className="pp-tags"><a href="/custom-rugs">📦 Customised sizes</a><a href="/care-instructions">🔒 Care guidance</a><a href="/shipping-returns">🚚 Free delivery above ₹25,000</a></p>
@@ -100,7 +107,7 @@ export default function ProductPage({ path }) {
         <h2>Customer reviews</h2>
         <p>No reviews for this rug yet. <a href={ask("Review of " + p.name)}>Share your experience</a>.</p>
       </div>
-      <div className="pp-bar"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><button type="button" onClick={add}>Add to cart</button></div>
+      <div className="pp-bar"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>{custom ? <a href={sizeAsk} target="_blank" rel="noreferrer">Ask price</a> : <button type="button" onClick={add}>Add to cart</button>}</div>
     </main>
   );
 }
