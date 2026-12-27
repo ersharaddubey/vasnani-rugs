@@ -1,15 +1,16 @@
-# Vasnani Rugs
+# Vasanani Rugs
 
-Premium handcrafted carpets & rugs e-commerce website — elegant React + Vite design.
+Premium handcrafted carpets & rugs e-commerce website — React + Vite.
 
-**Brand: Vasnani Rugs**
+**Brand: Vasanani Rugs**
 
 ## Tech Stack
 
 - React 19 + Vite
-- Pure CSS (no Tailwind)
-- Fully responsive
-- Public-domain product photography (The Met)
+- CSS (Tailwind v4 via Vite plugin + custom editorial styles)
+- Fully responsive multipage SPA
+- Public-domain product photography (The Met / Wikimedia)
+- Cashfree Payments integration (`server/`)
 
 ## Getting Started
 
@@ -24,32 +25,34 @@ Open http://localhost:5173
 
 ```
 src/
-├── components/
-│   ├── AnnouncementBar.jsx
-│   ├── Header.jsx
-│   ├── Footer.jsx
-│   └── ProductCard.jsx
-├── pages/
-│   └── Home.jsx
-├── data/
-│   └── products.js
-├── App.jsx
-├── main.jsx
-└── index.css
+├── components/       # AnnouncementBar, Header, Footer, ProductCard
+├── pages/            # Home, Shop, Product, Cart, guides, Admin
+├── data/products.js  # Catalogue + localStorage override helpers
+├── lib/store.js      # Cart, navigation, money helpers
+├── App.jsx           # Client-side routes
+└── main.jsx
+server/               # Express + Cashfree API
+public/               # Static images
+docs/                 # GitHub Pages build output (auto-published)
 ```
 
 ## Features
 
-- Announcement bar with free-shipping message
-- Sticky header with dropdown navigation
-- Full-screen hero image slider
-- Shop by Room section
-- Bestsellers, New Arrivals, Sale & All Rugs grids
-- Craft / weave technique section
-- Brand story band
-- Showroom / contact section
-- Full footer + WhatsApp floating button
-- Mobile responsive
+- Announcement bar, sticky header, search
+- Home, Shop (filters), Product detail, Cart, Checkout
+- Guides: materials, weaving, placement, styles, glossary, buying
+- About, Contact, Shipping, FAQs, Legal
+- **Admin panel** at `/admin` — product CRUD (browser localStorage)
+- Cashfree payment flow via separate `server/`
+
+## Admin panel
+
+1. Open `/admin` on the site.
+2. Password (demo): `vasanani2026`
+3. Add / edit / delete products. Changes persist in the browser via `localStorage`.
+4. “Reset defaults” clears overrides and reloads the built-in catalogue.
+
+> Note: Admin edits are local to the visitor’s browser. For production, wire the same UI to a database API on `server/`.
 
 ## Build & Deploy
 
@@ -57,8 +60,10 @@ src/
 npm run build
 ```
 
-Static files are output to `dist/`.  
-GitHub Pages demo: https://ersharaddubey.github.io/vasnani-rugs/
+Static files go to `dist/`.  
+GitHub Pages: https://ersharaddubey.github.io/vasnani-rugs/
+
+The workflow builds on push to `main` and publishes into `docs/`.
 
 ## Cashfree payment setup
 
