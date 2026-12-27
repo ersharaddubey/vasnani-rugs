@@ -31,10 +31,10 @@ jobs:
           node-version: 22
 
       - name: Install storefront dependencies
-        run: npm install
+        run: npm ci
 
       - name: Test payment server
-        run: npm install --prefix server && npm test --prefix server
+        run: npm ci --prefix server && npm test --prefix server
 
       - name: Build latest storefront
         run: npm run build
@@ -54,5 +54,6 @@ jobs:
             echo "No generated Pages changes to publish."
           else
             git commit -m "deploy: publish latest editorial storefront"
+            git pull --rebase origin main
             git push origin main
           fi

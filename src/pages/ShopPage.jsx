@@ -27,7 +27,7 @@ export default function ShopPage({ path }) {
   const params = new URLSearchParams(window.location.search);
   const [picked, setPicked] = useState(() => {
     const start = {};
-    for (const [from, key] of [["room", "room"], ["weave", "weave"], ["badge", "collection"]]) if (params.get(from)) start[key] = [params.get(from)];
+    for (const [from, key] of [["room", "room"], ["weave", "weave"], ["style", "style"], ["badge", "collection"]]) if (params.get(from)) start[key] = [params.get(from)];
     return start;
   });
   const [q, setQ] = useState(params.get("q") || "");
