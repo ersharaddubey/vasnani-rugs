@@ -61,20 +61,6 @@ export default function Home() {
 
   return (
     <main className="vh">
-      <section className="vh-hero">
-        <div className="vh-wrap vh-hero-grid">
-          <div>
-            <h1>{h.heroTitle}</h1>
-            <p>{h.heroText}</p>
-            <div className="vh-buttons">
-              <a className="vh-btn green" href="/shop">{h.heroCtaPrimary || "Shop rugs"}</a>
-              <a className="vh-btn outline" href="/custom-rugs">{h.heroCtaSecondary || "Custom enquiry"}</a>
-            </div>
-          </div>
-          <img src={img("hero")} alt="Artisans washing a handmade rug" />
-        </div>
-      </section>
-
       <ul className="vh-wrap vh-trust">
         <li><b>Handmade</b>Knotted, tufted and flatwoven</li>
         <li><b>Custom sizes</b>Made on request</li>

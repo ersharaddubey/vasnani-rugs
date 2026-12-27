@@ -50,7 +50,6 @@ export default function ShopPage({ path }) {
 
   return (
     <main className="sp">
-      <div className="sp-banner"><img src={`${import.meta.env.BASE_URL}home/hero.jpg`} alt="Artisans washing a rug" /></div>
       <div className="sp-head">
         <p className="sp-crumbs"><a href="/">Home</a> / <span>Rugs</span></p>
         <h1>{path === "/search" ? "Search rugs" : "Our Rugs"}</h1>

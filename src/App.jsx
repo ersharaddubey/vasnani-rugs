@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import AnnouncementBar from "./components/AnnouncementBar";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import PageSlider from "./components/PageSlider";
 import Home from "./pages/Home";
 import { Portfolio, Conversations, RugResources } from "./pages/CommunityPages";
 import { Collections, About, Contact, Cart, Legal, SizeGuide, CareInstructions, ShippingReturns, FAQs } from "./pages/StorePages";
@@ -120,5 +121,5 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
   if (path === "/admin") return <div className="app admin-app"><RouteView /></div>;
-  return <div className="app"><AnnouncementBar /><Header /><RouteView /><Footer /></div>;
+  return <div className="app"><AnnouncementBar /><Header />{!/^\/(cart|checkout|payment-status|account|product\/)/.test(path) && <PageSlider key={path} path={path} />}<RouteView /><Footer /></div>;
 }

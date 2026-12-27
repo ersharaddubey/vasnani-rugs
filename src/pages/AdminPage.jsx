@@ -1,3 +1,4 @@
+import SlideEditor from "../components/SlideEditor";
 import { useEffect, useRef, useState } from "react";
 import { products, photos, saveProducts, resetProducts } from "../data/products";
 import { money, API } from "../lib/store";
@@ -8,6 +9,7 @@ const ADMIN_KEY = "vasnani-admin-session";
 const ADMIN_PASS = "vasanani2026";
 
 const NAV = [
+  { id: "sliders", label: "Sliders", icon: "▣" },
   { id: "dashboard", label: "Dashboard", icon: "▣" },
   { id: "products", label: "Products", icon: "▦" },
   { id: "home", label: "Home page", icon: "⌂" },
@@ -359,6 +361,8 @@ export default function AdminPage() {
             </div>
           </div>
         )}
+
+        {section === "sliders" && <SlideEditor content={content} setContent={setContent} onSave={saveContent} />}
 
         {section === "home" && (
           <div className="admin-card admin-fields-stack">
