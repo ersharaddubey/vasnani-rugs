@@ -72,3 +72,29 @@ button, input, select, textarea { font-family: inherit; }
 .slider-nav .dot.on { background: #fff; }
 .admin-slide { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 12px; display: grid; gap: 8px; }
 .admin-slide img { width: 100%; max-height: 160px; object-fit: cover; }
+
+/* Boxes: poori website par ek jaisa card */
+.product-card, .sp-grid article, .pp-card, .vh .vh-feature, .vh .vh-rooms a, .vh-pro a, .info-section, .faq-item, .room-card {
+  border: 1px solid var(--color-border); border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.product-card, .sp-grid article, .pp-card, .vh .vh-feature, .vh .vh-rooms a, .info-section, .faq-item { background: var(--color-surface); }
+.product-card:hover, .sp-grid article:hover, .pp-card:hover, .vh .vh-rooms a:hover { box-shadow: var(--shadow-md); border-color: var(--color-accent-light); }
+.info-section, .info-section:last-child { border: 1px solid var(--color-border); padding: 24px; margin: 20px 0; }
+.info-section h2 { margin-top: 0; }
+.faq-item { margin-bottom: 12px; padding-inline: 18px; }
+
+/* Home: seedhe corners, zyada height */
+.vh .vh-feature { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 0; padding: 0; margin-block: 0 32px; }
+.vh .vh-feature.flip > img { order: -1; }
+.vh .vh-feature.flip > .vh-copy { order: 0; }
+.vh .vh-feature > img { width: 100%; height: 100%; min-height: 480px; max-width: none; aspect-ratio: auto; object-fit: cover; border-radius: 0; }
+.vh .vh-copy { align-self: center; padding: 48px; }
+.vh .vh-rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.vh .vh-rooms a { padding: 0 0 20px; }
+.vh .vh-rooms a img { width: 100%; height: 340px; aspect-ratio: auto; object-fit: cover; border-radius: 0; }
+.vh .vh-rooms h3, .vh .vh-rooms p { padding-inline: 20px; }
+@media (max-width: 800px) {
+  .vh .vh-feature { grid-template-columns: 1fr; }
+  .vh .vh-feature > img, .vh .vh-feature.flip > img { order: -1; min-height: 0; height: 320px; }
+  .vh .vh-copy { padding: 24px; }
+}

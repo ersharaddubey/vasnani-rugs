@@ -3,7 +3,19 @@ import ProductCard from "../components/ProductCard";
 import { products } from "../data/products";
 import { getSiteContent } from "../lib/siteContent";
 
-const img = (n) => `${import.meta.env.BASE_URL}home/${n}.jpg`;
+const photos = {
+  modern: "https://images.unsplash.com/photo-1698936061086-2bf99c7b9fc5?auto=format&fit=crop&w=1200&q=70",
+  knotted: "https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=1200&q=70",
+  custom: "https://images.unsplash.com/photo-1695632953654-78815eee7296?auto=format&fit=crop&w=1200&q=70",
+  living: "https://images.unsplash.com/photo-1693578616322-c8abe6c7393d?auto=format&fit=crop&w=1200&q=70",
+  bedroom: "https://images.unsplash.com/photo-1714926618653-39de3cf5b691?auto=format&fit=crop&w=1200&q=70",
+  hallway: "https://images.unsplash.com/photo-1594040226829-7f251ab46d80?auto=format&fit=crop&w=1200&q=70",
+  dining: "https://images.unsplash.com/photo-1534889156217-d643df14f14a?auto=format&fit=crop&w=1200&q=70",
+  bathroom: "https://images.unsplash.com/photo-1572427734891-5592aae758b2?auto=format&fit=crop&w=1200&q=70",
+  stairs: "https://images.unsplash.com/photo-1603913996638-c01100417b4a?auto=format&fit=crop&w=1200&q=70",
+  tufted: "https://images.unsplash.com/photo-1671576563965-23993d69eb17?auto=format&fit=crop&w=1200&q=70",
+};
+const img = (n) => photos[n];
 
 const features = [
   [
@@ -20,7 +32,7 @@ const features = [
   ],
   [
     "Hand-tufted comfort",
-    "modern",
+    "tufted",
     "/shop?weave=Hand%20Tufted",
     "A plush surface with clearer production timelines than fine knotted work. Soft underfoot for bedrooms and lounge seating, finished with care at the edges and backing.",
   ],
@@ -86,7 +98,7 @@ export default function Home() {
               <a className="vh-btn soft" href="/rug-buying-guide">Buying guide</a>
             </div>
           </div>
-          <img src={img(image)} alt={title} />
+          <img src={img(image)} alt={title} loading="lazy" />
         </section>
       ))}
 
@@ -97,7 +109,7 @@ export default function Home() {
       <div className="vh-wrap vh-rooms">
         {rooms.map(([title, image, href, text]) => (
           <a href={href} key={title}>
-            <img src={img(image)} alt={title} />
+            <img src={img(image)} alt={title} loading="lazy" />
             <h3>{title}</h3>
             <p>{text}</p>
           </a>

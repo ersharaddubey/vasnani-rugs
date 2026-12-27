@@ -94,7 +94,7 @@ export default function ProductPage({ path }) {
         <div className="pp-cards">{related.map((x) => <Card key={x.id} p={x} />)}</div>
         {seen.length > 0 && <><h2>Recently viewed products</h2><div className="pp-cards">{seen.map((x) => <Card key={x.id} p={x} />)}</div></>}
         <div className="pp-two pp-craft">
-          <img src={`${import.meta.env.BASE_URL}home/hero.jpg`} alt="Artisans washing a rug" />
+          <img src="https://images.unsplash.com/photo-1572123979839-3749e9973aba?auto=format&fit=crop&w=1200&q=70" alt="Colourful handmade rug" />
           <div><h2>Made by hand</h2><p>Each rug passes through skilled hands, from the loom to washing and finishing.</p><a className="pp-outline" href="/about">Explore our story</a></div>
         </div>
         <h2>Customer reviews</h2>
