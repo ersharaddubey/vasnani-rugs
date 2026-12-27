@@ -7,7 +7,27 @@ const Info = ({title, children}) => <section className="info-section"><h2>{title
 
 export function Collections() { return wrap("Find your fit","Collections",<div className="rooms-grid">{rooms.map(r=><a className="room-card" href={`/shop?room=${encodeURIComponent(r.name)}`} key={r.name}><img src={r.image} alt={r.name}/><div className="room-info"><h3>{r.name}</h3><span>{r.count} designs</span></div></a>)}</div>); }
 
-export function About() { return wrap("Our story","Crafted with care, made to be lived with",<div className="text-page"><p>Vasanani Rugs celebrates the artistry of rug making and the character that handcrafted pieces bring to a home. Our collection brings together timeless patterns, considered colours and traditional weaving techniques.</p><Info title="The craft behind every rug"><div className="craft-grid">{weaves.map(w=><article className="craft-card" key={w.name}><h3>{w.name}</h3><p>{w.desc}</p></article>)}</div></Info><Info title="Made for your space"><p>Explore rugs by room, compare sizes and styles, and contact our team for help with product details or custom requirements.</p></Info><a className="btn-primary" href="/collections">Explore collections</a></div>); }
+export function About() {
+  return wrap("Our story", "Crafted with care, made to be lived with",
+    <div className="text-page">
+      <p>Vasanani Rugs is built around a simple idea: a handmade rug should earn its place on the floor — through honest materials, clear sizing and construction that matches how you actually use the room.</p>
+      <Info title="What we stand for">
+        <p>We work with weaving traditions that still depend on skilled hands: hand-knotting for longevity and detail, hand-tufting for soft comfort and practical timelines, and flatweaves for graphic, low-profile spaces. Every recommendation starts with your dimensions, traffic and light — not a generic trend label.</p>
+      </Info>
+      <Info title="The craft behind every rug">
+        <div className="craft-grid">{weaves.map(w => <article className="craft-card" key={w.name}><h3>{w.name}</h3><p>{w.desc}</p></article>)}</div>
+      </Info>
+      <Info title="From studio to your door">
+        <p>We help you compare size and fibre, confirm details in writing for custom work, and pack finished pieces for safe transit. After delivery, care guidance is matched to the construction you chose.</p>
+      </Info>
+      <Info title="Talk with us">
+        <p>Call or WhatsApp <strong>+91 9119602103</strong> / <strong>+91 7042537799</strong>, or email <strong>Contact@vasanani.com</strong>. Prefer a form? Use the contact page with a room photo attached in your description.</p>
+      </Info>
+      <a className="btn-primary" href="/collections">Explore collections</a>{" "}
+      <a className="btn-outline" href="/rug-buying-guide">Read the buying guide</a>
+    </div>
+  );
+}
 
 export function Contact() {
  const [status,setStatus]=useState("");
@@ -26,21 +46,141 @@ export function Cart() {
  return wrap("Your selection","Shopping cart",rows.length?<><div className="cart-list">{rows.map(i=><div className="cart-row" key={i.id}><img src={i.product.image} alt={i.product.name}/><div><b>{i.product.name}</b><p>{money(i.product.price)}</p><label>Qty <input type="number" min="1" max={i.product.unique?1:10} value={i.qty} onChange={e=>update(items.map(x=>x.id===i.id?{...x,qty:Math.min(i.product.unique?1:10,Math.max(1,Math.floor(Number(e.target.value))||1))}:x))}/></label></div><b>{money(i.product.price*i.qty)}</b><button type="button" onClick={()=>update(items.filter(x=>x.id!==i.id))}>Remove</button></div>)}</div><div className="cart-total"><h2>Total: {money(total)}</h2><a className="btn-primary" href="/checkout">Proceed to checkout</a></div></>:<p>Your cart is empty. <a href="/shop">Explore rugs</a>.</p>);
 }
 
-export function SizeGuide() { return wrap("Find the right fit","Rug size guide",<div className="text-page"><p>Use this guide as a starting point. Measure your room and furniture before choosing a rug; ask us about the sizes available for each design.</p><div className="table-wrap"><table><thead><tr><th>Common size</th><th>Typical placement</th><th>Helpful tip</th></tr></thead><tbody><tr><td>2×3 ft / 3×5 ft</td><td>Entryways and small accents</td><td>Keep the door swing clear.</td></tr><tr><td>4×6 ft</td><td>Small seating areas and bedrooms</td><td>Place beside or partly under furniture.</td></tr><tr><td>5×8 ft</td><td>Compact living rooms</td><td>Try to keep the front legs of seating on the rug.</td></tr><tr><td>6×9 ft</td><td>Medium living and dining areas</td><td>Allow chairs to remain on the rug when pulled out.</td></tr><tr><td>8×10 ft and above</td><td>Larger living spaces</td><td>Measure the full furniture grouping first.</td></tr></tbody></table></div><Info title="Need help choosing?"><p>Share your room measurements and furniture layout through the <a href="/contact">contact page</a> and ask about suitable options.</p></Info></div>); }
+export function SizeGuide() {
+  return wrap("Find the right fit", "Rug size guide",
+    <div className="text-page">
+      <p>Use this as a starting point, then measure your own room. Handmade sizes can vary slightly — confirm the exact centimetres listed on each product.</p>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>Common size</th><th>Typical placement</th><th>Helpful tip</th></tr></thead>
+          <tbody>
+            <tr><td>2×3 / 3×5 ft</td><td>Entries, bedside accents</td><td>Keep door swings clear.</td></tr>
+            <tr><td>4×6 ft</td><td>Small seating, desks</td><td>Works beside or partly under furniture.</td></tr>
+            <tr><td>5×8 ft</td><td>Compact living rooms</td><td>Front legs of sofas on the rug.</td></tr>
+            <tr><td>6×9 ft</td><td>Medium living or dining</td><td>Chairs should stay on the rug when pulled out.</td></tr>
+            <tr><td>8×10 / 9×12 ft</td><td>Main living spaces</td><td>Measure the full furniture group first.</td></tr>
+            <tr><td>Runners</td><td>Halls and stairs</td><td>Leave a border of floor; check door clearance.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Info title="Need a non-standard size?"><p>Custom lengths and villa-scale pieces are available on enquiry. Share a floor sketch via the <a href="/contact">contact page</a>.</p></Info>
+    </div>
+  );
+}
 
-export function CareInstructions() { return wrap("Keep it beautiful","Rug care instructions",<div className="text-page"><p>Care depends on fibre, construction, dyes and backing. Always follow the care advice supplied with your specific rug.</p><Info title="Everyday care"><ul><li>Vacuum gently and regularly; avoid aggressive beater bars on delicate rugs.</li><li>Rotate the rug periodically to help distribute everyday wear and sunlight exposure.</li><li>Use a suitable rug pad where appropriate to reduce slipping and abrasion.</li><li>Keep the rug dry and avoid prolonged direct sunlight where possible.</li></ul></Info><Info title="Spills and stains"><ul><li>Blot spills promptly with a clean, dry, absorbent cloth; do not rub.</li><li>Test any cleaning product on an inconspicuous area first.</li><li>Avoid soaking the rug or using bleach and harsh chemicals.</li><li>For valuable, wool, silk or delicate rugs, contact a qualified rug-cleaning professional.</li></ul></Info><Info title="Storage"><p>Ensure the rug is completely clean and dry before storage. Roll rather than fold, wrap in breathable material and store in a cool, dry place.</p></Info></div>); }
+export function CareInstructions() {
+  return wrap("Keep it beautiful", "Rug care instructions",
+    <div className="text-page">
+      <p>Care depends on fibre, construction, dyes and backing. Always follow any notes supplied with your specific rug.</p>
+      <Info title="Everyday care">
+        <ul>
+          <li>Vacuum regularly with suction suited to the pile; avoid aggressive beater bars on delicate or high-pile pieces.</li>
+          <li>Rotate 180° every 6–12 months to even out wear and sun exposure.</li>
+          <li>Use a quality rug pad to reduce slip and abrasion on hard floors.</li>
+          <li>Limit prolonged harsh sunlight where dyes may fade over time.</li>
+        </ul>
+      </Info>
+      <Info title="Spills and stains">
+        <ul>
+          <li>Blot immediately with a clean, absorbent white cloth — do not rub.</li>
+          <li>Work from the outside of the spill toward the centre.</li>
+          <li>Test any cleaner on a hidden corner first.</li>
+          <li>Avoid soaking, bleach and harsh solvents. For wool, silk or valuable pieces, use a rug-cleaning professional.</li>
+        </ul>
+      </Info>
+      <Info title="Storage">
+        <p>Clean and dry completely. Roll (do not fold), wrap in breathable material, and store cool and dry, away from pests and damp.</p>
+      </Info>
+    </div>
+  );
+}
 
-export function ShippingReturns() { return wrap("Before you order","Shipping, cancellation & refunds",<div className="text-page"><Info title="Shipping and delivery"><ul><li>Delivery time depends on the rug, its availability and your address. Our team contacts you with the estimate after you order.</li><li>Orders above ₹25,000 ship free.</li><li>Provide a complete address and a reachable mobile number.</li><li>Check the packaging at delivery and report visible damage as soon as possible, with photos.</li></ul></Info><Info title="Cancellation"><p>To cancel, contact us with your order ID before the rug is dispatched. Custom and made-to-order rugs may not be cancellable once work has started.</p></Info><Info title="Returns and refunds"><p>Contact us before sending anything back. We will confirm whether the item is eligible and share return instructions. Approved refunds are made to the original payment method.</p></Info><Info title="Contact us"><p>Call or WhatsApp +91 9119602103 or +91 7042537799, or email Contact@vasanani.com.</p></Info></div>); }
+export function ShippingReturns() {
+  return wrap("Before you order", "Shipping, cancellation & refunds",
+    <div className="text-page">
+      <Info title="Shipping and delivery">
+        <ul>
+          <li>Timing depends on stock versus made-to-order status and your address. We confirm estimates after order.</li>
+          <li>Orders above ₹25,000 ship free within the stated service area unless noted otherwise.</li>
+          <li>Provide a complete address and a reachable mobile number for courier coordination.</li>
+          <li>Inspect packaging on delivery and report visible damage promptly with photos.</li>
+        </ul>
+      </Info>
+      <Info title="Cancellation">
+        <p>Contact us with your order ID before dispatch. Custom and made-to-order rugs may not be cancellable once weaving has started.</p>
+      </Info>
+      <Info title="Returns and refunds">
+        <p>Contact us before returning anything. We confirm eligibility and share instructions. Approved refunds go to the original payment method.</p>
+      </Info>
+      <Info title="Contact">
+        <p>Call or WhatsApp +91 9119602103 or +91 7042537799, or email Contact@vasanani.com.</p>
+      </Info>
+    </div>
+  );
+}
 
-const questions=[
- ["How do I choose the right rug size?","Measure your room and furniture first, then use our size guide as a starting point. Contact the team to confirm dimensions for a specific rug."],
- ["Are the rugs handmade?","The catalogue describes different weaving styles. Check the product details for the construction listed for each item."],
- ["Can I request a custom size or colour?","Use the contact page to enquire. Customisation options, pricing and lead times must be confirmed for the specific design."],
- ["How should I clean my rug?","Care varies by material and construction. Follow the product-specific care advice and consult a professional for delicate rugs."],
- ["How long does delivery take?","Delivery timing and charges depend on the destination and item. Confirm the estimate with the team before ordering."],
- ["Can I return or exchange a rug?","Please confirm eligibility and the applicable terms with the team before purchase. Do not ship a return without instructions."],
- ["How do I place an order?","Add items to your cart, proceed to checkout, enter your delivery details and pay securely through Cashfree."]
+const questions = [
+  ["How do I choose the right size?", "Measure the room and mark the footprint with tape. In living rooms, aim for front legs of seating on the rug. In dining rooms, leave about 60–75 cm beyond the table for chairs."],
+  ["Hand-knotted vs hand-tufted?", "Hand-knotted rugs are tied knot by knot and show the pattern on the back — long-wearing and detailed. Hand-tufted rugs are punched into a backing and finished with a secondary backing — softer timelines and a plush face."],
+  ["Best material for a family living room?", "Wool is the usual choice: resilient and comfortable for regular vacuuming. Keep delicate silk faces for lower-traffic rooms."],
+  ["Do you offer custom sizes?", "Yes. Share dimensions, photos and preferred style for a written quote before production."],
+  ["How long does delivery take?", "Ready stock ships after payment clearance; made-to-order follows the quote. Transit depends on destination."],
+  ["Can I return a rug?", "Contact us first with your order ID. Custom pieces may not be returnable once weaving has started. Do not ship returns without instructions."],
+  ["How should I clean my rug?", "Vacuum gently, blot spills, rotate periodically. See Care instructions for fibre-specific notes."],
+  ["Will the colour match my screen?", "Screens and handmade dyes vary. Request current photos and view colour in your own light when possible."],
+  ["How do I order?", "Add to cart, checkout, pay securely via Cashfree, and keep your order reference."],
+  ["Do you work with designers?", "Yes — use the wholesale or contact pages with quantities, drawings and timelines."],
 ];
-export function FAQs() { const [open,setOpen]=useState(0); return wrap("A little help","Frequently asked questions",<div className="faq-list">{questions.map(([q,a],i)=><section className="faq-item" key={q}><button type="button" aria-expanded={open===i} onClick={()=>setOpen(open===i?-1:i)}><span>{q}</span><span>{open===i?"−":"+"}</span></button>{open===i&&<p>{a}</p>}</section>)}<p className="faq-contact">Still have a question? <a href="/contact">Contact our team</a>.</p></div>); }
 
-export function Legal({path}) { const privacy=path==="/privacy"; return wrap("Information",privacy?"Privacy policy":"Terms & conditions",<div className="text-page">{privacy?<><p>This policy explains how Vasanani uses the information you give us.</p><Info title="Information we collect"><p>Your name, email, mobile number, delivery address and message, when you place an order or send an enquiry. Your cart is saved in your own browser.</p></Info><Info title="How we use it"><p>To process and deliver orders, take payment and answer your questions. Order details are shared with Cashfree Payments for payment processing and with delivery partners to ship your order. Card and bank details are entered on Cashfree and are not stored by this site.</p></Info><Info title="Your choices"><p>Call or WhatsApp +91 9119602103 or +91 7042537799, or email Contact@vasanani.com.</p><p>Contact us to see, correct or delete your information.</p></Info></>:<><p>By using this website or placing an order, you agree to these terms.</p><Info title="Orders and prices"><p>Prices are in Indian rupees. An order is subject to availability. If we cannot fulfil a paid order, we refund the amount paid.</p></Info><Info title="Payment"><p>Online payments are processed by Cashfree Payments.</p></Info><Info title="Product appearance"><p>Handmade rugs can vary slightly in size, colour and texture, and colours may look different across screens. Ask us for current photographs before ordering.</p></Info><Info title="Shipping, cancellation and refunds"><p>See our <a href="/shipping-returns">shipping and refund policy</a>.</p></Info></>}</div>); }
+export function FAQs() {
+  const [open, setOpen] = useState(0);
+  return wrap("A little help", "Frequently asked questions",
+    <div className="faq-list">
+      {questions.map(([q, a], i) => (
+        <section className="faq-item" key={q}>
+          <button type="button" aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
+            <span>{q}</span><span>{open === i ? "−" : "+"}</span>
+          </button>
+          {open === i && <p>{a}</p>}
+        </section>
+      ))}
+      <p className="faq-contact">Still have a question? <a href="/contact">Contact our team</a>.</p>
+    </div>
+  );
+}
+
+export function Legal({ path }) {
+  const privacy = path === "/privacy";
+  return wrap("Information", privacy ? "Privacy policy" : "Terms & conditions",
+    <div className="text-page">
+      {privacy ? (
+        <>
+          <p>This policy explains how Vasanani uses the information you give us.</p>
+          <Info title="Information we collect">
+            <p>Your name, email, mobile number, delivery address and message when you order or enquire. Your cart is stored in your browser.</p>
+          </Info>
+          <Info title="How we use it">
+            <p>To process orders, take payment and answer questions. Payment details are entered on Cashfree and are not stored by this site. Delivery partners receive what they need to ship.</p>
+          </Info>
+          <Info title="Your choices">
+            <p>Call or WhatsApp +91 9119602103 or +91 7042537799, or email Contact@vasanani.com to access, correct or delete your information.</p>
+          </Info>
+        </>
+      ) : (
+        <>
+          <p>By using this website or placing an order, you agree to these terms.</p>
+          <Info title="Orders and prices">
+            <p>Prices are in Indian rupees. Orders depend on availability. If we cannot fulfil a paid order, we refund the amount paid.</p>
+          </Info>
+          <Info title="Payment"><p>Online payments are processed by Cashfree Payments.</p></Info>
+          <Info title="Product appearance">
+            <p>Handmade rugs can vary slightly in size, colour and texture. Colours may differ across screens — ask for current photographs when needed.</p>
+          </Info>
+          <Info title="Shipping, cancellation and refunds">
+            <p>See our <a href="/shipping-returns">shipping and refund policy</a>.</p>
+          </Info>
+        </>
+      )}
+    </div>
+  );
+}
