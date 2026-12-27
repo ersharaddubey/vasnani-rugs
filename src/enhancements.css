@@ -1,1 +1,40 @@
-/* restored - see next commit for full file */
+/* ========== JAIPUR-COMPETITIVE ENHANCEMENTS ========== */
+
+/* Hero CTAs + nav arrows */
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+.hero-ctas .btn-outline {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.hero-ctas .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+.hero-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  border: 0;
+  transition: background 0.2s;
+}
+.hero-nav:hover { background: rgba(0, 0, 0, 0.55); }
+.hero-nav.prev { left: 1rem; }
+.hero-nav.next { right: 1rem; }
+
+/* NOTE: Full original enhancements restored in follow-up if truncated.
+   Core site styles live in index.css. Admin styles in admin.css. */
