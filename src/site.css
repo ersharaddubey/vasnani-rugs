@@ -1,10 +1,246 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Yantramanav:wght@400;500;700&display=swap");
-.vh-wrap{width:min(1140px,100% - 40px);margin-inline:auto}
-.vh{font-family:Yantramanav,sans-serif;color:#1d1b4c;background:#fff;overflow:hidden}.vh h1,.vh h2,.vh h3{font-family:Yantramanav,sans-serif;color:#1d1b4c;margin:0;line-height:1.2}.vh p{color:#777;line-height:1.55}
-.vh-hero{background:#fbf6f6;padding:120px 0 110px}.vh-hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}.vh-hero h1{font-size:clamp(34px,4vw,48px);font-weight:500;max-width:760px}.vh-hero p{font-size:22px;line-height:1.9;margin:24px 0 36px}.vh img{display:block;width:100%;object-fit:cover}.vh-hero img{border-radius:110px;max-width:440px;justify-self:end}
-.vh-buttons{display:flex;gap:18px;flex-wrap:wrap}.vh .vh-btn{padding:16px 42px;border-radius:40px;text-decoration:none;font:400 17px Arial,sans-serif;color:#1d1b4c}.vh .green,.vh .outline{border-radius:8px;font-weight:700;min-width:215px;text-align:center}.vh .green{background:#5eb387;color:#fff}.vh .outline{border:1px solid #ddd;background:#fff}.vh .red{background:#ff5252;color:#fff}.vh .soft{background:#f7f7f8}
-.vh-title{text-align:center;padding:0 20px}.vh-title h2{font-size:36px;font-weight:500}.vh-title p{font-size:21px}
-.vh-feature{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:110px 0}.vh-feature img{border-radius:120px;aspect-ratio:1.55}.vh-feature.flip img{order:-1}.vh-copy{position:relative;z-index:0}.vh-copy::before{content:"Rug";position:absolute;z-index:-1;top:-78px;left:0;font:700 150px/1 Yantramanav,sans-serif;color:#f3f3f5}.vh-copy h2{font-size:48px}.vh-copy p{font:17px/1.6 Arial,sans-serif;margin:24px 0 40px}
-.vh-title.deals h2{font-weight:700}.vh-rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 20px;padding-bottom:40px}.vh-rooms a{text-decoration:none;text-align:center}.vh-rooms img{border-radius:40px;aspect-ratio:1.5;margin-bottom:16px}.vh-rooms h3{font-size:27px}.vh-rooms p{font-size:15px;text-align:justify}
-@media(max-width:800px){.vh-hero{padding:80px 0 50px}.vh-hero-grid,.vh-feature{grid-template-columns:1fr}.vh-hero img{justify-self:center}.vh-feature{padding:70px 0 20px}.vh-feature.flip img{order:0}.vh-feature img{border-radius:60px}.vh-copy h2{font-size:36px}.vh-rooms{grid-template-columns:1fr}}
-html,body{overflow-x:clip}
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap");
+
+.vh-wrap {
+  width: min(1140px, 100% - 40px);
+  margin-inline: auto;
+}
+
+/* Home page — same warm palette as footer / global theme */
+.vh {
+  font-family: Inter, system-ui, sans-serif;
+  color: #29251f;
+  background: #eeeae2;
+  overflow: hidden;
+}
+
+.vh h1,
+.vh h2,
+.vh h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: #29251f;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.vh p {
+  color: #71695e;
+  line-height: 1.55;
+}
+
+.vh-hero {
+  background: #e8e2d8;
+  padding: 120px 0 110px;
+}
+
+.vh-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.vh-hero h1 {
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 500;
+  max-width: 760px;
+}
+
+.vh-hero p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin: 24px 0 36px;
+}
+
+.vh img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.vh-hero img {
+  border-radius: 110px;
+  max-width: 440px;
+  justify-self: end;
+}
+
+.vh-buttons {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.vh .vh-btn {
+  padding: 16px 42px;
+  border-radius: 8px;
+  text-decoration: none;
+  font: 600 0.95rem Inter, system-ui, sans-serif;
+  color: #29251f;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.vh .green,
+.vh .outline {
+  min-width: 200px;
+  text-align: center;
+}
+
+.vh .green {
+  background: #8b3a3a;
+  color: #fff;
+}
+
+.vh .green:hover {
+  background: #a85c5c;
+}
+
+.vh .outline {
+  border: 1px solid #c9bfb0;
+  background: #f7f3ec;
+}
+
+.vh .outline:hover {
+  border-color: #8b3a3a;
+  color: #8b3a3a;
+}
+
+.vh .red {
+  background: #8b3a3a;
+  color: #fff;
+}
+
+.vh .red:hover {
+  background: #a85c5c;
+}
+
+.vh .soft {
+  background: #f7f3ec;
+  border: 1px solid #d4ccbf;
+}
+
+.vh .soft:hover {
+  border-color: #8b3a3a;
+  color: #8b3a3a;
+}
+
+.vh-title {
+  text-align: center;
+  padding: 48px 20px 20px;
+}
+
+.vh-title h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 500;
+}
+
+.vh-title p {
+  font-size: 1.05rem;
+  margin-top: 10px;
+}
+
+.vh-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  padding: 80px 0;
+}
+
+.vh-feature img {
+  border-radius: 24px;
+  aspect-ratio: 1.55;
+}
+
+.vh-feature.flip img {
+  order: -1;
+}
+
+.vh-copy {
+  position: relative;
+  z-index: 0;
+}
+
+.vh-copy::before {
+  content: "Rug";
+  position: absolute;
+  z-index: -1;
+  top: -78px;
+  left: 0;
+  font: 700 150px/1 "Playfair Display", Georgia, serif;
+  color: rgba(209, 200, 185, 0.55);
+}
+
+.vh-copy h2 {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.vh-copy p {
+  font: 400 1rem/1.7 Inter, system-ui, sans-serif;
+  margin: 24px 0 40px;
+}
+
+.vh-title.deals h2 {
+  font-weight: 600;
+}
+
+.vh-rooms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 20px;
+  padding-bottom: 60px;
+}
+
+.vh-rooms a {
+  text-decoration: none;
+  text-align: center;
+  color: inherit;
+}
+
+.vh-rooms img {
+  border-radius: 16px;
+  aspect-ratio: 1.5;
+  margin-bottom: 16px;
+}
+
+.vh-rooms h3 {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.vh-rooms p {
+  font-size: 0.9rem;
+  text-align: left;
+  margin-top: 8px;
+}
+
+@media (max-width: 800px) {
+  .vh-hero {
+    padding: 80px 0 50px;
+  }
+  .vh-hero-grid,
+  .vh-feature {
+    grid-template-columns: 1fr;
+  }
+  .vh-hero img {
+    justify-self: center;
+  }
+  .vh-feature {
+    padding: 50px 0 20px;
+  }
+  .vh-feature.flip img {
+    order: 0;
+  }
+  .vh-feature img {
+    border-radius: 16px;
+  }
+  .vh-copy h2 {
+    font-size: 1.75rem;
+  }
+  .vh-rooms {
+    grid-template-columns: 1fr;
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
+}
