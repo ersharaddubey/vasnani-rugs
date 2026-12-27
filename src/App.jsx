@@ -112,5 +112,13 @@ export default function App() {
     document.addEventListener("click", onClick);
     return () => { observer.disconnect(); document.removeEventListener("click", onClick); };
   }, []);
+  const getPath = () => window.location.pathname.slice(BASE.length).replace(/\/+$/, "") || "/";
+  const [path, setPath] = useState(getPath);
+  useEffect(() => {
+    const onPop = () => setPath(getPath());
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  if (path === "/admin") return <div className="app admin-app"><RouteView /></div>;
   return <div className="app"><AnnouncementBar /><Header /><RouteView /><Footer /></div>;
 }
