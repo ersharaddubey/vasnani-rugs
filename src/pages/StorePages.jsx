@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { products, rooms, weaves } from "../data/products";
 import ProductCard from "../components/ProductCard";
 
-import { API, money, navigate, readCart, writeCart, cartRows } from "../lib/store";
+import { API, money, readCart, writeCart, cartRows } from "../lib/store";
 const wrap = (eyebrow, title, children) => <main className="store-page"><div className="store-heading"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1></div>{children}</main>;
 const Info = ({title, children}) => <section className="info-section"><h2>{title}</h2>{children}</section>;
 
@@ -42,36 +42,6 @@ export function Shop({path}) {
     </div>
     <div className="catalog-results"><p><strong>{list.length}</strong> {list.length===1?"rug":"rugs"} found</p><span>Showing catalogue items matching your selection</span></div>
     {list.length ? <div className="products-grid">{list.map(p=><ProductCard key={p.id} product={p}/>)}</div> : <div className="catalog-empty"><h2>No rugs found</h2><p>Try a broader search or clear one of the filters.</p><button type="button" className="btn-outline" onClick={clearFilters}>Clear all filters</button></div>}
-  </>);
-}
-
-export function ProductDetail({path}) {
-  const id=Number(path.split("/")[2]), p=products.find(x=>x.id===id);
-  const [qty,setQty]=useState(1);
-  if(!p) return wrap("Collection","Product not found",<a className="btn-outline" href="/shop">Return to shop</a>);
-  const max=p?.unique?1:10;
-  const add=()=>{const cart=readCart();const found=cart.find(x=>x.id===p.id);if(found)found.qty=Math.min(max,found.qty+qty);else cart.push({id:p.id,qty});writeCart(cart);navigate("/cart");};
-  return wrap("THE VASANANI COLLECTION",p.name,<>
-    <nav className="product-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/shop">Shop</a><span>/</span><span>{p.name}</span></nav>
-    <div className="product-detail product-detail-premium">
-      <div className="product-detail-visual"><img src={p.image} alt={p.name}/>{p.badge&&<span className="badge badge-bestseller">{p.badge}</span>}<p>Catalogue image · Refer to the product team for current photographs and availability.</p>
-        <div className="product-visualizer-cta"><a href={"/contact?subject="+encodeURIComponent("Room mockup for "+p.name)}>Request a room mockup ↗</a></div>
-      </div>
-      <div className="product-detail-panel">
-        <p className="eyebrow">{p.category} / {p.color}</p><h2>{p.name}</h2><p className="detail-price">{money(p.price)}</p>
-        {p.originalPrice>p.price&&<p className="product-original-price">Reference price <s>{money(p.originalPrice)}</s></p>}
-        <p className="product-description">{p.description}</p>
-        {p.artisan && <div className="product-artisan-block"><strong>Handcrafted by {p.artisan.name}</strong><span>{p.artisan.village} · Approx. {p.artisan.days} days of weaving</span></div>}
-        <div className="product-spec-grid"><div><span>WEAVE</span><b>{p.weave}</b></div><div><span>SIZE</span><b>{p.size}</b></div><div><span>COLOUR</span><b>{p.color}</b></div><div><span>ROOM</span><b>{p.category}</b></div></div>
-        <p className="product-spec-note">Ask us about fibre, pile height, backing and care for this rug before you order.</p>
-        <label className="product-quantity">Quantity <input type="number" min="1" max={max} value={qty} onChange={e=>setQty(Math.min(max,Math.max(1,Math.floor(Number(e.target.value))||1)))}/></label>
-        <button className="btn-primary" onClick={add}>Add to Cart</button>
-        {p.sampleAvailable && <a className="btn-outline" href={"/contact?subject="+encodeURIComponent("Sample request for "+p.name)}>Request colour sample</a>}
-        <a className="btn-outline" href={"/contact?subject="+encodeURIComponent("Enquiry about "+p.name)}>Ask about this rug</a>
-        <div className="product-service-notes"><p><b>Need a different size?</b> <a href="/custom-rugs">Discuss a custom requirement ↗</a></p><p><b>Choosing for a room?</b> <a href="/rug-placement">Read placement advice ↗</a></p><p><b>Authenticity</b> Every handmade rug ships with a certificate of authenticity.</p></div>
-      </div>
-    </div>
-    <section className="product-detail-more"><div><span>PRODUCT CARE</span><h3>Check before you clean</h3><p>Cleaning advice depends on the exact fibre, dyes and backing. Ask for the product-specific care instructions.</p><a href="/care-instructions">Read the care guide ↗</a></div><div><span>MORE TO EXPLORE</span><h3>Compare materials & weaves</h3><p>Understand how construction and fibre affect appearance, maintenance and everyday use.</p><a href="/weaving-techniques">Explore weaving techniques ↗</a></div></section>
   </>);
 }
 
