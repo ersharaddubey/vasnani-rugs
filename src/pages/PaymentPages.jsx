@@ -1,0 +1,80 @@
+import { useEffect, useState } from "react";
+import { API, money, readCart, writeCart, cartRows } from "../lib/store";
+
+const Page = ({ title, children }) => <main className="store-page"><div className="store-heading"><p className="eyebrow">Secure checkout</p><h1>{title}</h1></div><div className="text-page">{children}</div></main>;
+
+const loadSdk = () => new Promise((resolve, reject) => {
+  if (window.Cashfree) return resolve(window.Cashfree);
+  const s = document.createElement("script");
+  s.src = "https://sdk.cashfree.com/js/v3/cashfree.js";
+  s.onload = () => resolve(window.Cashfree);
+  s.onerror = () => { s.remove(); reject(new Error("Payment window load nahi hui. Please try again.")); };
+  document.head.appendChild(s);
+});
+
+export function Checkout() {
+  const rows = cartRows(readCart());
+  const total = rows.reduce((s, i) => s + i.product.price * i.qty, 0);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  if (!rows.length) return <Page title="Checkout"><p>Your cart is empty. <a href="/shop">Shop rugs</a>.</p></Page>;
+  const pay = async (e) => {
+    e.preventDefault();
+    setBusy(true); setError("");
+    try {
+      const customer = Object.fromEntries(new FormData(e.currentTarget));
+      const res = await fetch(`${API}/api/orders`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: rows.map(({ id, qty }) => ({ id, qty })), customer }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.paymentSessionId) throw new Error(data.error || "Online payment is not available right now.");
+      const Cashfree = await loadSdk();
+      const result = await Cashfree({ mode: data.mode }).checkout({ paymentSessionId: data.paymentSessionId, redirectTarget: "_self" });
+      if (result?.error) throw new Error(result.error.message);
+    } catch (err) {
+      setError(err.message === "Failed to fetch" ? "Payment server se connection nahi ho paaya." : err.message);
+      setBusy(false);
+    }
+  };
+  return <Page title="Checkout">
+    <h2>Order summary</h2>
+    {rows.map((i) => <p key={i.id}>{i.product.name} × {i.qty} — {money(i.product.price * i.qty)}</p>)}
+    <h3>Items total: {money(total)}</h3>
+    <form className="contact-form" onSubmit={pay}>
+      <label>Full name<input name="name" required minLength="2" maxLength="100" autoComplete="name" /></label>
+      <label>Email<input name="email" type="email" required maxLength="100" autoComplete="email" /></label>
+      <label>Mobile (10 digits)<input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxLength="10" autoComplete="tel-national" /></label>
+      <label>Delivery address<textarea name="address" required minLength="10" maxLength="250" rows="3" autoComplete="street-address" /></label>
+      <label>PIN code<input name="pincode" required pattern="[1-9][0-9]{5}" maxLength="6" inputMode="numeric" autoComplete="postal-code" /></label>
+      <button className="btn-primary" disabled={busy}>{busy ? "Please wait…" : "Pay securely with Cashfree"}</button>
+      {error && <p role="alert">{error} <a href="/contact?subject=Order%20enquiry">Send an order enquiry instead</a>.</p>}
+    </form>
+    <p>Please read the <a href="/shipping-returns">shipping &amp; returns</a> and <a href="/terms">terms</a> before paying.</p>
+  </Page>;
+}
+
+export function PaymentStatus() {
+  const id = new URLSearchParams(window.location.search).get("order_id");
+  const [state, setState] = useState(id ? { status: "CHECKING" } : { status: "MISSING" });
+  const [tries, setTries] = useState(0);
+  useEffect(() => {
+    if (!id) return;
+    fetch(`${API}/api/orders/${encodeURIComponent(id)}`).then(async (r) => {
+      const d = await r.json();
+      if (!r.ok) throw new Error();
+      if (d.status === "PAID") writeCart([]);
+      setState(d);
+    }).catch(() => setState({ status: "UNKNOWN" }));
+  }, [id, tries]);
+  const text = {
+    CHECKING: "Checking your payment…",
+    PAID: "Payment received. Thank you for your order!",
+    ACTIVE: "Payment is not complete yet. If money was debited, check again in a few minutes before paying again.",
+    MISSING: "No order ID was provided.",
+    UNKNOWN: "We could not verify this payment. If money was debited, contact us with your order ID.",
+  }[state.status] || "This order was not paid.";
+  return <Page title="Payment status">
+    <p role="status">{text}</p>
+    {id && <p>Order ID: <b>{id}</b>{state.amount ? ` · ${money(state.amount)}` : ""}</p>}
+    {id && state.status !== "PAID" && <button className="btn-outline" type="button" onClick={() => setTries((t) => t + 1)}>Check again</button>}
+    <p><a href={state.status === "PAID" ? "/shop" : "/cart"}>{state.status === "PAID" ? "Continue shopping" : "Back to cart"}</a></p>
+  </Page>;
+}

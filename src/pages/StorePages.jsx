@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { products, rooms, weaves } from "../data/products";
 import ProductCard from "../components/ProductCard";
 
-const money = n => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
+import { API, money, navigate, readCart, writeCart, cartRows } from "../lib/store";
 const wrap = (eyebrow, title, children) => <main className="store-page"><div className="store-heading"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1></div>{children}</main>;
 const Info = ({title, children}) => <section className="info-section"><h2>{title}</h2>{children}</section>;
 
@@ -12,7 +12,7 @@ export function Shop({path}) {
   const [room, setRoom] = useState(params.get("room") || "All");
   const [sort, setSort] = useState("featured");
   const [badge, setBadge] = useState(params.get("badge") || "");
-  const [weave, setWeave] = useState("All");
+  const [weave, setWeave] = useState(params.get("weave") || "All");
   const [color, setColor] = useState("All");
   const list = useMemo(() => {
     let a = products.filter(p => {
@@ -49,12 +49,13 @@ export function ProductDetail({path}) {
   const id=Number(path.split("/")[2]), p=products.find(x=>x.id===id);
   const [qty,setQty]=useState(1);
   if(!p) return wrap("Collection","Product not found",<a className="btn-outline" href="/shop">Return to shop</a>);
-  const add=()=>{const cart=JSON.parse(localStorage.getItem("vasnani-cart")||"[]");const found=cart.find(x=>x.id===p.id);if(found)found.qty+=qty;else cart.push({id:p.id,qty});localStorage.setItem("vasnani-cart",JSON.stringify(cart));window.location.href="/cart";};
+  const max=p?.unique?1:10;
+  const add=()=>{const cart=readCart();const found=cart.find(x=>x.id===p.id);if(found)found.qty=Math.min(max,found.qty+qty);else cart.push({id:p.id,qty});writeCart(cart);navigate("/cart");};
   return wrap("THE VASNANI COLLECTION",p.name,<>
     <nav className="product-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/shop">Shop</a><span>/</span><span>{p.name}</span></nav>
     <div className="product-detail product-detail-premium">
       <div className="product-detail-visual"><img src={p.image} alt={p.name}/>{p.badge&&<span className="badge badge-bestseller">{p.badge}</span>}<p>Catalogue image · Refer to the product team for current photographs and availability.</p>
-        <div className="product-visualizer-cta"><a href="/shop">See this rug in your room ↗</a><span> · Visualizer coming soon — request a mockup from our team</span></div>
+        <div className="product-visualizer-cta"><a href={"/contact?subject="+encodeURIComponent("Room mockup for "+p.name)}>Request a room mockup ↗</a><span> · Visualizer coming soon</span></div>
       </div>
       <div className="product-detail-panel">
         <p className="eyebrow">{p.category} / {p.color}</p><h2>{p.name}</h2><p className="detail-price">{money(p.price)}</p>
@@ -63,7 +64,7 @@ export function ProductDetail({path}) {
         {p.artisan && <div className="product-artisan-block"><strong>Handcrafted by {p.artisan.name}</strong><span>{p.artisan.village} · Approx. {p.artisan.days} days of weaving</span></div>}
         <div className="product-spec-grid"><div><span>WEAVE</span><b>{p.weave}</b></div><div><span>SIZE</span><b>{p.size}</b></div><div><span>COLOUR</span><b>{p.color}</b></div><div><span>ROOM</span><b>{p.category}</b></div></div>
         <p className="product-spec-note">Fibre composition, pile height, backing and care details are not listed in the current catalogue. Please confirm these specifications before purchase.</p>
-        <label className="product-quantity">Quantity <input type="number" min="1" value={qty} onChange={e=>setQty(Math.max(1,Number(e.target.value)||1))}/></label>
+        <label className="product-quantity">Quantity <input type="number" min="1" max={max} value={qty} onChange={e=>setQty(Math.min(max,Math.max(1,Math.floor(Number(e.target.value))||1)))}/></label>
         <button className="btn-primary" onClick={add}>Add to Cart</button>
         {p.sampleAvailable && <a className="btn-outline" href={"/contact?subject="+encodeURIComponent("Sample request for "+p.name)}>Request colour sample</a>}
         <a className="btn-outline" href={"/contact?subject="+encodeURIComponent("Enquiry about "+p.name)}>Ask about this rug</a>
@@ -79,23 +80,20 @@ export function Collections() { return wrap("Find your fit","Collections",<div c
 export function About() { return wrap("Our story","Crafted with care, made to be lived with",<div className="text-page"><p>Vasnani Rugs celebrates the artistry of rug making and the character that handcrafted pieces bring to a home. Our collection brings together timeless patterns, considered colours and traditional weaving techniques.</p><Info title="The craft behind every rug"><div className="craft-grid">{weaves.map(w=><article className="craft-card" key={w.name}><h3>{w.name}</h3><p>{w.desc}</p></article>)}</div></Info><Info title="Made for your space"><p>Explore rugs by room, compare sizes and styles, and contact our team for help with product details or custom requirements.</p></Info><a className="btn-primary" href="/collections">Explore collections</a></div>); }
 
 export function Contact() {
- const [sent,setSent]=useState(false);
- return wrap("We are here to help","Contact Vasnani Rugs",<div className="text-page"><p>Have a question about a rug, size or custom requirement? Send an enquiry and our team can follow up.</p><form className="contact-form" onSubmit={e=>{e.preventDefault();setSent(true)}}><label>Name<input required name="name" autoComplete="name"/></label><label>Email<input required type="email" name="email" autoComplete="email"/></label><label>Phone (optional)<input name="phone" type="tel" autoComplete="tel"/></label><label>How can we help?<textarea required name="message" rows="5"/></label><button className="btn-primary">Submit enquiry</button>{sent&&<p role="status">Thank you. Your message has been prepared in this demo. Please use the business's verified contact channel to send it; this form is not connected to a server yet.</p>}</form></div>);
+ const [status,setStatus]=useState("");
+ const subject=new URLSearchParams(window.location.search).get("subject")||"";
+ const send=async e=>{e.preventDefault();const form=e.currentTarget;const f=Object.fromEntries(new FormData(form));setStatus("Sending…");
+  try{const r=await fetch(`${API}/api/enquiries`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:f.name,contact:[f.email,f.phone].filter(Boolean).join(" / "),message:f.message})});if(!r.ok)throw new Error();form.reset();setStatus("Thank you. Your enquiry has been received.");}
+  catch{setStatus("Your enquiry could not be sent. Please try again later or contact us directly.");}};
+ return wrap("We are here to help","Contact Vasnani Rugs",<div className="text-page"><p>Have a question about a rug, size or custom requirement? Send an enquiry and our team can follow up.</p><form className="contact-form" onSubmit={send}><label>Name<input required name="name" autoComplete="name"/></label><label>Email<input required type="email" name="email" autoComplete="email"/></label><label>Phone (optional)<input name="phone" type="tel" autoComplete="tel"/></label><label>How can we help?<textarea required name="message" rows="5" maxLength="1000" defaultValue={subject}/></label><button className="btn-primary">Submit enquiry</button>{status&&<p role="status">{status}</p>}</form></div>);
 }
 
 export function Cart() {
- const [items,setItems]=useState(()=>JSON.parse(localStorage.getItem("vasnani-cart")||"[]"));
- const update=next=>{setItems(next);localStorage.setItem("vasnani-cart",JSON.stringify(next));};
- const rows=items.map(i=>({...i,product:products.find(p=>p.id===i.id)})).filter(i=>i.product);
+ const [items,setItems]=useState(readCart);
+ const update=next=>{setItems(next);writeCart(next);};
+ const rows=cartRows(items);
  const total=rows.reduce((s,i)=>s+i.product.price*i.qty,0);
- return wrap("Your selection","Shopping cart",rows.length?<><div className="cart-list">{rows.map(i=><div className="cart-row" key={i.id}><img src={i.product.image} alt={i.product.name}/><div><b>{i.product.name}</b><p>{money(i.product.price)}</p><label>Qty <input type="number" min="1" value={i.qty} onChange={e=>update(items.map(x=>x.id===i.id?{...x,qty:Math.max(1,Number(e.target.value)||1)}:x))}/></label></div><b>{money(i.product.price*i.qty)}</b><button type="button" onClick={()=>update(items.filter(x=>x.id!==i.id))}>Remove</button></div>)}</div><div className="cart-total"><h2>Total: {money(total)}</h2><a className="btn-primary" href="/checkout">Proceed to checkout</a></div></>:<p>Your cart is empty. <a href="/shop">Explore rugs</a>.</p>);
-}
-
-export function Checkout() {
- const cart=JSON.parse(localStorage.getItem("vasnani-cart")||"[]");
- const rows=cart.map(i=>({...i,product:products.find(p=>p.id===i.id)})).filter(i=>i.product);
- const total=rows.reduce((s,i)=>s+i.product.price*i.qty,0);
- return wrap("Almost there","Checkout",rows.length?<div className="checkout-panel"><h2>Order summary</h2>{rows.map(i=><p key={i.id}>{i.product.name} × {i.qty} — {money(i.product.price*i.qty)}</p>)}<h3>Total: {money(total)}</h3><p>This storefront currently supports an enquiry-based checkout only. No payment is collected and no order is submitted online.</p><a className="btn-primary" href="/contact">Send order enquiry</a></div>:<p>Your cart is empty. <a href="/shop">Shop rugs</a>.</p>);
+ return wrap("Your selection","Shopping cart",rows.length?<><div className="cart-list">{rows.map(i=><div className="cart-row" key={i.id}><img src={i.product.image} alt={i.product.name}/><div><b>{i.product.name}</b><p>{money(i.product.price)}</p><label>Qty <input type="number" min="1" max={i.product.unique?1:10} value={i.qty} onChange={e=>update(items.map(x=>x.id===i.id?{...x,qty:Math.min(i.product.unique?1:10,Math.max(1,Math.floor(Number(e.target.value))||1))}:x))}/></label></div><b>{money(i.product.price*i.qty)}</b><button type="button" onClick={()=>update(items.filter(x=>x.id!==i.id))}>Remove</button></div>)}</div><div className="cart-total"><h2>Total: {money(total)}</h2><a className="btn-primary" href="/checkout">Proceed to checkout</a></div></>:<p>Your cart is empty. <a href="/shop">Explore rugs</a>.</p>);
 }
 
 export function SizeGuide() { return wrap("Find the right fit","Rug size guide",<div className="text-page"><p>Use this guide as a starting point. Measure your room and furniture before choosing a rug; actual dimensions and availability should be confirmed for each product.</p><div className="table-wrap"><table><thead><tr><th>Common size</th><th>Typical placement</th><th>Helpful tip</th></tr></thead><tbody><tr><td>2×3 ft / 3×5 ft</td><td>Entryways and small accents</td><td>Keep the door swing clear.</td></tr><tr><td>4×6 ft</td><td>Small seating areas and bedrooms</td><td>Place beside or partly under furniture.</td></tr><tr><td>5×8 ft</td><td>Compact living rooms</td><td>Try to keep the front legs of seating on the rug.</td></tr><tr><td>6×9 ft</td><td>Medium living and dining areas</td><td>Allow chairs to remain on the rug when pulled out.</td></tr><tr><td>8×10 ft and above</td><td>Larger living spaces</td><td>Measure the full furniture grouping first.</td></tr></tbody></table></div><Info title="Need help choosing?"><p>Share your room measurements and furniture layout through the <a href="/contact">contact page</a> and ask about suitable options.</p></Info></div>); }
@@ -111,8 +109,8 @@ const questions=[
  ["How should I clean my rug?","Care varies by material and construction. Follow the product-specific care advice and consult a professional for delicate rugs."],
  ["How long does delivery take?","Delivery timing and charges depend on the destination and item. Confirm the estimate with the team before ordering."],
  ["Can I return or exchange a rug?","Please confirm eligibility and the applicable terms with the team before purchase. Do not ship a return without instructions."],
- ["How do I place an order?","Add items to your cart and continue to the enquiry checkout. The current storefront does not take online payment or submit orders automatically."]
+ ["How do I place an order?","Add items to your cart, proceed to checkout, enter your delivery details and pay securely through Cashfree."]
 ];
 export function FAQs() { const [open,setOpen]=useState(0); return wrap("A little help","Frequently asked questions",<div className="faq-list">{questions.map(([q,a],i)=><section className="faq-item" key={q}><button type="button" aria-expanded={open===i} onClick={()=>setOpen(open===i?-1:i)}><span>{q}</span><span>{open===i?"−":"+"}</span></button>{open===i&&<p>{a}</p>}</section>)}<p className="faq-contact">Still have a question? <a href="/contact">Contact our team</a>.</p></div>); }
 
-export function Legal({path}) { const privacy=path==="/privacy"; return wrap("Information",privacy?"Privacy policy":"Terms & conditions",<div className="text-page">{privacy?<><p>This starter policy explains how information submitted through this demo storefront may be used. The business must update it to reflect its actual data collection, storage, processors, retention and contact practices.</p><Info title="Information you provide"><p>Contact details and enquiry information may be used to respond to your request. Do not submit payment card details or sensitive personal information through this site.</p></Info><Info title="Your choices"><p>For questions about personal information, contact the business through its verified contact channel.</p></Info></>:<><p>Product descriptions, images, prices and availability are illustrative and may change. An enquiry does not constitute an accepted order.</p><Info title="Orders and payment"><p>Any order, delivery, payment, cancellation or return is subject to terms confirmed directly by the business. This demo checkout does not process payments.</p></Info><Info title="Product appearance"><p>Colours may appear different across screens. Confirm product dimensions, materials and condition before purchase.</p></Info></>}<p>These are starter pages and should be reviewed for legal and operational accuracy before the storefront is launched for customers.</p></div>); }
+export function Legal({path}) { const privacy=path==="/privacy"; return wrap("Information",privacy?"Privacy policy":"Terms & conditions",<div className="text-page">{privacy?<><p>This starter policy explains how information submitted through this demo storefront may be used. The business must update it to reflect its actual data collection, storage, processors, retention and contact practices.</p><Info title="Information you provide"><p>Contact details and enquiry information may be used to respond to your request. Name, contact and delivery details entered at checkout are shared with Cashfree Payments to process your order.</p></Info><Info title="Your choices"><p>For questions about personal information, contact the business through its verified contact channel.</p></Info></>:<><p>Product descriptions, images, prices and availability are illustrative and may change. Online payments are processed by Cashfree Payments.</p><Info title="Orders and payment"><p>Any order, delivery, payment, cancellation or return is subject to terms confirmed directly by the business. Card and bank details are entered on Cashfree and are not stored by this site.</p></Info><Info title="Product appearance"><p>Colours may appear different across screens. Confirm product dimensions, materials and condition before purchase.</p></Info></>}<p>These are starter pages and should be reviewed for legal and operational accuracy before the storefront is launched for customers.</p></div>); }

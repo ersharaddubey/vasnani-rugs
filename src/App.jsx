@@ -4,19 +4,23 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import { Portfolio, Conversations, RugResources } from "./pages/CommunityPages";
-import { Shop, ProductDetail, Collections, About, Contact, Cart, Checkout, Legal, SizeGuide, CareInstructions, ShippingReturns, FAQs } from "./pages/StorePages";
+import { Shop, ProductDetail, Collections, About, Contact, Cart, Legal, SizeGuide, CareInstructions, ShippingReturns, FAQs } from "./pages/StorePages";
+import { Checkout, PaymentStatus } from "./pages/PaymentPages";
+import { BASE, navigate } from "./lib/store";
 import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap, RugMaterials, WeavingTechniques, RugBuyingGuide, RugPlacement, RugStyles, RugGlossary, Sustainability, InteriorDesignGuide } from "./pages/AdditionalPages";
 
 function RouteView() {
-  const getRoutePath = () => window.location.pathname.replace(/^\/vasnani-rugs(?=\/|$)/, "") || "/";
+  const getRoutePath = () => window.location.pathname.slice(BASE.length).replace(/\/+$/, "") || "/";
   const [path, setPath] = useState(getRoutePath);
+  const [search, setSearch] = useState(window.location.search);
   useEffect(() => {
-    const onPop = () => setPath(getRoutePath());
+    const onPop = () => { setPath(getRoutePath()); setSearch(window.location.search); };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
     const pages = {
       "/": ["Vasnani Rugs | Thoughtful Rugs for Considered Spaces", "Explore rugs, collections and practical guides to materials, weaving, room placement and care from Vasnani Rugs."],
       "/shop": ["Shop Rugs | Vasnani Rugs", "Explore rugs by room, weave, colour and design. Compare available catalogue details and find a rug for your space."],
@@ -38,15 +42,16 @@ function RouteView() {
       document.head.appendChild(meta);
     }
     meta.content = pageMeta[1];
-  }, [path]);
-  const ctx = { path };
+  }, [path, search]);
+  const ctx = { path, key: path + search };
   if (path.startsWith("/product/")) return <ProductDetail {...ctx} />;
   if (path === "/shop" || path === "/search") return <Shop {...ctx} />;
   if (path === "/collections") return <Collections {...ctx} />;
   if (path === "/about") return <About {...ctx} />;
   if (path === "/contact") return <Contact {...ctx} />;
   if (path === "/cart") return <Cart {...ctx} />;
-  if (path === "/checkout") return <Checkout {...ctx} />;
+  if (path === "/checkout") return <Checkout />;
+  if (path === "/payment-status") return <PaymentStatus key={search} />;
   if (path === "/size-guide") return <SizeGuide />;
   if (path === "/care-instructions") return <CareInstructions />;
   if (path === "/shipping-returns") return <ShippingReturns />;
@@ -76,23 +81,31 @@ function RouteView() {
   if (path === "/conversations") return <Conversations />;
   if (path === "/rug-resources") return <RugResources />;
   if (path === "/privacy" || path === "/terms") return <Legal {...ctx} />;
-  return <Home />;
+  if (path === "/") return <Home />;
+  return <main className="store-page"><div className="store-heading"><h1>Page not found</h1></div><p><a href="/">Back to home</a></p></main>;
 }
 
 export default function App() {
   useEffect(() => {
-    const onInternalNavigation = (event) => {
+    // Prefix root links with the deploy base so new-tab and copied links work too.
+    const fix = () => BASE && document.querySelectorAll('a[href^="/"]').forEach((a) => {
+      const href = a.getAttribute("href");
+      if (!href.startsWith(BASE + "/")) a.setAttribute("href", BASE + href);
+    });
+    fix();
+    const observer = new MutationObserver(fix);
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["href"] });
+    const onClick = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const anchor = event.target.closest?.("a[href]");
-      if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
-      const url = new URL(anchor.href, window.location.href);
-      if (url.origin !== window.location.origin || !url.pathname.startsWith("/") || url.pathname.startsWith("/vasnani-rugs/") || url.pathname === "/vasnani-rugs") return;
+      if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download") || anchor.getAttribute("href").startsWith("#")) return;
+      const url = new URL(anchor.href);
+      if (url.origin !== window.location.origin || !url.pathname.startsWith(BASE + "/")) return;
       event.preventDefault();
-      const nextPath = url.pathname === "/" ? "/vasnani-rugs/" : "/vasnani-rugs" + url.pathname;
-      window.history.pushState({}, "", nextPath + url.search + url.hash);
-      window.dispatchEvent(new PopStateEvent("popstate"));
+      navigate(url.pathname.slice(BASE.length) + url.search + url.hash);
     };
-    document.addEventListener("click", onInternalNavigation);
-    return () => document.removeEventListener("click", onInternalNavigation);
+    document.addEventListener("click", onClick);
+    return () => { observer.disconnect(); document.removeEventListener("click", onClick); };
   }, []);
   return <div className="app"><AnnouncementBar /><Header /><RouteView /><Footer /></div>;
 }

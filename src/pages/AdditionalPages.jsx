@@ -1,3 +1,4 @@
+import { navigate } from "../lib/store";
 import { useState } from "react";
 import { products, rooms, weaves } from "../data/products";
 
@@ -74,7 +75,7 @@ export function Blog() {
 export function OrderTracking() {
   const [reference,setReference]=useState("");
   return <Page eyebrow="Customer care" title="Order tracking" intro="Need an update on an order? Send your reference to the team so they can check it.">
-    <form className="contact-form tracking-form" onSubmit={e=>{e.preventDefault();window.location.href=`/contact?subject=${encodeURIComponent("Order status: "+reference)}`;}}>
+    <form className="contact-form tracking-form" onSubmit={e=>{e.preventDefault();navigate(`${/^VR_/.test(reference.trim())?"/payment-status?order_id=":"/contact?subject="}${encodeURIComponent(reference.trim())}`);}}>
       <label>Order reference<input value={reference} onChange={e=>setReference(e.target.value)} placeholder="e.g. your order number" required/></label>
       <button className="btn-primary">Continue to support</button>
       <p className="form-note">This form does not connect to a live order system or display delivery status.</p>
@@ -82,8 +83,8 @@ export function OrderTracking() {
   </Page>;
 }
 export function Payments() {
-  return <Page eyebrow="Customer care" title="Payments & billing" intro="Please confirm payment methods, taxes, charges and payment instructions with the team before placing an order.">
-    <div className="feature-panel"><span className="feature-number">SAFE</span><div><h2>Protect your payment information</h2><p>Never share card details, OTPs, passwords or banking credentials through enquiry forms or chat. The current demo checkout does not collect online payments.</p><ContactLink /></div></div>
+  return <Page eyebrow="Customer care" title="Payments & billing" intro="Online payments are processed securely through Cashfree. Confirm taxes and delivery charges with the team.">
+    <div className="feature-panel"><span className="feature-number">SAFE</span><div><h2>Protect your payment information</h2><p>Never share card details, OTPs, passwords or banking credentials through enquiry forms or chat. Pay online only through the checkout page; Cashfree handles your card, UPI and bank details.</p><ContactLink /></div></div>
   </Page>;
 }
 
