@@ -39,8 +39,8 @@
   width: min(1200px, 100% - 32px);
   margin: auto;
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 40px;
   align-items: start;
 }
 
@@ -119,6 +119,7 @@
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
+  margin-bottom: 8px;
 }
 .sp-chips button {
   background: #f7f3ec;
@@ -138,16 +139,36 @@
 
 .sp-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 32px;
+  margin-top: 8px;
 }
-.sp-grid article { text-align: center; }
-.sp-photo { position: relative; background: #e8e2d8; border-radius: 6px; overflow: hidden; }
+.sp-grid article {
+  text-align: center;
+  background: #f7f3ec;
+  border: 1px solid #ddd4c6;
+  border-radius: 14px;
+  padding: 14px 14px 20px;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.sp-grid article:hover {
+  border-color: #c9bfb0;
+  box-shadow: 0 12px 32px rgba(41, 37, 31, 0.08);
+  transform: translateY(-3px);
+}
+.sp-photo {
+  position: relative;
+  background: #efe9df;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
 .sp-photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 3/4;
+  aspect-ratio: 4/5;
   object-fit: contain;
+  padding: 8px;
 }
 .sp-photo button {
   position: absolute;
@@ -172,27 +193,36 @@
 }
 .sp .sp-room:hover { background: #a85c5c; }
 .sp-grid h3 {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 500;
-  text-transform: uppercase;
-  margin: 0;
+  text-transform: none;
+  margin: 12px 0 4px;
   color: #29251f;
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: 0.02em;
 }
-.sp-grid p { margin: 3px 0; font-size: 0.85rem; color: #71695e; }
+.sp-grid p { margin: 4px 0; font-size: 0.88rem; color: #71695e; line-height: 1.45; }
 
 @media (min-width: 801px) {
   .sp .sp-filter-toggle { cursor: default; }
 }
-@media (max-width: 1000px) {
-  .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) {
+  .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; }
 }
 @media (max-width: 800px) {
   .sp-body { grid-template-columns: 1fr; }
   .sp aside { position: static; }
   .sp-filters { max-height: none; display: none; }
   .sp-filters.open { display: block; }
-  .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
 }
 @media (max-width: 480px) {
-  .sp-grid { grid-template-columns: 1fr; }
+  .sp-grid { grid-template-columns: 1fr; gap: 24px; }
+  .sp-grid article { padding: 12px 12px 18px; }
+}
+
+.sp-main { min-width: 0; }
+.sp-grid article .sp-room {
+  margin: 10px 14px 0;
+  border-radius: 6px;
 }
