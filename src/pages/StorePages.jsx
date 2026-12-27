@@ -1,49 +1,9 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { products, rooms, weaves } from "../data/products";
-import ProductCard from "../components/ProductCard";
 
 import { API, money, readCart, writeCart, cartRows } from "../lib/store";
 const wrap = (eyebrow, title, children) => <main className="store-page"><div className="store-heading"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1></div>{children}</main>;
 const Info = ({title, children}) => <section className="info-section"><h2>{title}</h2>{children}</section>;
-
-export function Shop({path}) {
-  const params = new URLSearchParams(window.location.search);
-  const [q, setQ] = useState(params.get("q") || "");
-  const [room, setRoom] = useState(params.get("room") || "All");
-  const [sort, setSort] = useState("featured");
-  const [badge, setBadge] = useState(params.get("badge") || "");
-  const [weave, setWeave] = useState(params.get("weave") || "All");
-  const [color, setColor] = useState("All");
-  const list = useMemo(() => {
-    let a = products.filter(p => {
-      const searchable = [p.name,p.category,p.weave,p.color,p.description].join(" ").toLowerCase();
-      return (room === "All" || p.category === room) && (weave === "All" || p.weave === weave) && (color === "All" || p.color === color) && (!badge || p.badge === badge) && searchable.includes(q.trim().toLowerCase());
-    });
-    if (sort === "low") a.sort((x,y) => x.price-y.price);
-    if (sort === "high") a.sort((x,y) => y.price-x.price);
-    return a;
-  }, [q, room, weave, color, sort, badge]);
-  const clearFilters = () => { setQ(""); setRoom("All"); setWeave("All"); setColor("All"); setSort("featured"); setBadge(""); };
-  return wrap("THE COLLECTION", path === "/search" ? "Search rugs" : "Rugs, chosen with intention", <>
-    <div className="catalog-intro"><p>Explore by room, weave, colour or name. Use the filters to narrow the edit and open any piece for its available specifications.</p><a href="/rug-buying-guide">Not sure where to begin? Read our buying guide ↗</a></div>
-    <div className="catalog-tools">
-      <form className="catalog-search" onSubmit={e=>e.preventDefault()}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-        <input aria-label="Search rugs" value={q} onChange={e=>setQ(e.target.value)} placeholder="Try “blue”, “living room” or “hand knotted”"/>
-        {q && <button type="button" onClick={()=>setQ("")}>Clear</button>}
-      </form>
-      <div className="catalog-filters">
-        <label>Room<select aria-label="Filter by room" value={room} onChange={e=>setRoom(e.target.value)}>{["All",...new Set(products.map(p=>p.category))].map(x=><option key={x}>{x}</option>)}</select></label>
-        <label>Weave<select aria-label="Filter by weave" value={weave} onChange={e=>setWeave(e.target.value)}>{["All",...new Set(products.map(p=>p.weave))].map(x=><option key={x}>{x}</option>)}</select></label>
-        <label>Colour<select aria-label="Filter by colour" value={color} onChange={e=>setColor(e.target.value)}>{["All",...new Set(products.map(p=>p.color))].map(x=><option key={x}>{x}</option>)}</select></label>
-        <label>Sort<select aria-label="Sort products" value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
-        <button type="button" className="catalog-reset" onClick={clearFilters}>Reset filters ↺</button>
-      </div>
-    </div>
-    <div className="catalog-results"><p><strong>{list.length}</strong> {list.length===1?"rug":"rugs"} found</p><span>Showing catalogue items matching your selection</span></div>
-    {list.length ? <div className="products-grid">{list.map(p=><ProductCard key={p.id} product={p}/>)}</div> : <div className="catalog-empty"><h2>No rugs found</h2><p>Try a broader search or clear one of the filters.</p><button type="button" className="btn-outline" onClick={clearFilters}>Clear all filters</button></div>}
-  </>);
-}
 
 export function Collections() { return wrap("Find your fit","Collections",<div className="rooms-grid">{rooms.map(r=><a className="room-card" href={`/shop?room=${encodeURIComponent(r.name)}`} key={r.name}><img src={r.image} alt={r.name}/><div className="room-info"><h3>{r.name}</h3><span>{r.count} designs</span></div></a>)}</div>); }
 

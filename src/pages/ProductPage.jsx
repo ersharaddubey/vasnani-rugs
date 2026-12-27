@@ -73,7 +73,7 @@ export default function ProductPage({ path }) {
               <div><dt>PSFT</dt><dd>{money(Math.round(p.price / (w * h)))} / sqft</dd></div>
               <div><dt>WEAVING</dt><dd>{p.weave}</dd></div>
               <div><dt>SIZE</dt><dd>{p.size}</dd></div>
-              <div><dt>MATERIAL</dt><dd><a href={ask("Material of " + p.name)}>Ask us</a></dd></div>
+              <div><dt>MATERIAL</dt><dd>{p.material}</dd></div>
             </dl>
             <p className="pp-tags"><a href="/custom-rugs">📦 Customised sizes</a><a href="/care-instructions">🔒 Care guidance</a><a href="/shipping-returns">🚚 Free delivery above ₹25,000</a></p>
           </section>

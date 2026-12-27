@@ -241,3 +241,18 @@ export const artisans = [
   { name: "Sunita Bai", village: "Mirzapur", craft: "Hand Tufted", years: 14, quote: "Colour tells the story before the pattern does." },
   { name: "Asha Devi", village: "Jaipur region", craft: "Hand Knotted", years: 28, quote: "A rug should feel like it has always belonged." },
 ];
+
+// Filter details: [material, colour family, style, pattern]. Set ready: true for rugs in stock.
+const details = {
+  1: ["Wool", "Blue", "Traditional", "Garden"], 2: ["Wool and silk", "Red", "Traditional", "Geometric"],
+  3: ["Wool", "Yellow", "Modern", "Solid tones"], 4: ["Viscose", "Blue", "Modern", "Solid tones"],
+  5: ["Cotton", "Pink", "Modern", "Solid tones"], 6: ["Jute", "Green", "Modern", "Solid tones"],
+  7: ["Wool", "Pink", "Traditional", "Jharokha motif"], 8: ["Wool", "Blue", "Modern", "Butterfly"],
+  9: ["Wool", "Beige", "Traditional", "Medallion"], 10: ["Viscose", "Grey", "Modern", "Water inspired"],
+  11: ["Cotton", "Red", "Traditional", "Phulkari motif"], 12: ["Silk", "Grey", "Modern", "Solid tones"],
+};
+products.forEach((p) => {
+  const [material, family, style, pattern] = details[p.id];
+  Object.assign(p, { material, family, style, pattern, designer: "Vasanani", collection: p.badge || "Classic", ready: false,
+    shape: p.size.startsWith("2.5×") ? "Runner" : "Rectangle" });
+});
