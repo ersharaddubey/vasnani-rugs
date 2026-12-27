@@ -15,5 +15,6 @@ export function readCart() {
 }
 export function writeCart(items) {
   try { localStorage.setItem("vasnani-cart", JSON.stringify(items)); } catch { /* storage blocked */ }
+  window.dispatchEvent(new Event("cart-change"));
 }
 export const cartRows = (items) => items.map((i) => ({ ...i, product: products.find((p) => p.id === i.id) }));

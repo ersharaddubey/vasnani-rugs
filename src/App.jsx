@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import AnnouncementBar from "./components/AnnouncementBar";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -49,6 +48,7 @@ function RouteView() {
   if (path === "/collections") return <Collections {...ctx} />;
   if (path === "/about") return <About {...ctx} />;
   if (path === "/contact") return <Contact {...ctx} />;
+  if (path === "/account") return <main className="store-page"><div className="store-heading"><h1>Account</h1></div><div className="text-page"><p>Online sign-in is not available yet.</p><p><a href="/order-tracking">Track an order</a></p><p><a href="/cart">View your cart</a></p></div></main>;
   if (path === "/cart") return <Cart {...ctx} />;
   if (path === "/checkout") return <Checkout />;
   if (path === "/payment-status") return <PaymentStatus key={search} />;
@@ -107,5 +107,5 @@ export default function App() {
     document.addEventListener("click", onClick);
     return () => { observer.disconnect(); document.removeEventListener("click", onClick); };
   }, []);
-  return <div className="app"><AnnouncementBar /><Header /><RouteView /><Footer /></div>;
+  return <div className="app"><Header /><RouteView /><Footer /></div>;
 }

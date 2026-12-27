@@ -1,77 +1,38 @@
-import { useState, useEffect } from "react";
-import { navigate } from "../lib/store";
-import { products } from "../data/products";
+import { useEffect, useState } from "react";
+import { BASE, readCart } from "../lib/store";
+
+const nav = [["Home", "/"], ["About Us", "/about"], ["Product", "/shop"], ["Account", "/account"], ["Custom-rugs", "/custom-rugs"]];
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [, refresh] = useState(0);
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", fn);
-    return () => window.removeEventListener("scroll", fn);
+    const update = () => { setOpen(false); refresh((n) => n + 1); };
+    window.addEventListener("popstate", update);
+    window.addEventListener("cart-change", update);
+    return () => { window.removeEventListener("popstate", update); window.removeEventListener("cart-change", update); };
   }, []);
-  useEffect(() => {
-    document.body.classList.toggle("menu-is-open", menuOpen);
-    return () => document.body.classList.remove("menu-is-open");
-  }, [menuOpen]);
-  useEffect(() => {
-    const onKey = (event) => { if (event.key === "Escape") { setSearchOpen(false); setMenuOpen(false); } };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-  useEffect(() => {
-    const close = () => { setSearchOpen(false); setMenuOpen(false); };
-    window.addEventListener("popstate", close);
-    return () => window.removeEventListener("popstate", close);
-  }, []);
-  const nav = [["Shop","/shop"],["Collections","/collections"],["Rug guides","/rug-buying-guide"],["Custom rugs","/custom-rugs"],["Our story","/about"],["Contact","/contact"]];
-  const matches = query.trim()
-    ? products.filter(p => [p.name,p.category,p.weave,p.color,p.description].join(" ").toLowerCase().includes(query.trim().toLowerCase())).slice(0,4)
-    : products.filter(p => p.badge === "Bestseller").slice(0,3);
-  const submitSearch = (event) => {
-    event.preventDefault();
-    setSearchOpen(false);
-    navigate(`/search?q=${encodeURIComponent(query.trim())}`);
-  };
+  const path = window.location.pathname.slice(BASE.length).replace(/\/+$/, "") || "/";
+  const count = readCart().reduce((s, i) => s + i.qty, 0);
   return (
-    <header className={`header ${scrolled ? "scrolled" : ""} ${searchOpen ? "search-is-open" : ""}`} id="top">
-      <div className="header-inner">
-        <a href="/" className="logo" aria-label="Vasnani Rugs home"><span className="logo-main">Vasnani</span><span className="logo-sub">Rugs</span></a>
-        <nav className={`nav ${menuOpen ? "open" : ""}`} aria-label="Main navigation">
-          {nav.map(([label, href]) => <a key={href} href={href} className="nav-link" onClick={() => setMenuOpen(false)}>{label}</a>)}
-          <a className="mobile-nav-extra" href="/rug-materials" onClick={() => setMenuOpen(false)}>Materials guide</a>
-          <a className="mobile-nav-extra" href="/rug-placement" onClick={() => setMenuOpen(false)}>Rug placement</a>
-          <a className="mobile-nav-extra" href="/faqs" onClick={() => setMenuOpen(false)}>Help & FAQs</a>
-          <a className="mobile-nav-extra" href="/locations" onClick={() => setMenuOpen(false)}>Our locations</a>
+    <header className="vhd" id="top">
+      <div className="vhd-top"><div className="vh-wrap">
+        <div className="vhd-social"><a href="/portfolio" aria-label="Social profiles">⤳</a><a href="/portfolio#instagram" aria-label="Instagram">◎</a><a href="/portfolio#youtube" aria-label="YouTube">▶</a></div>
+        <div className="vhd-contact">
+          <a href="https://wa.me/919119602103" target="_blank" rel="noreferrer"><i>✆</i>+91 9119602103</a>
+          <a href="mailto:Contact@Vasanani.com"><i>✉</i>Contact@Vasanani.com</a>
+          <a href="https://wa.me/917042537799" target="_blank" rel="noreferrer"><i>✆</i>+91 7042537799</a>
+        </div>
+      </div></div>
+      <div className="vhd-nav"><div className="vh-wrap">
+        <a href="/" className="vhd-logo"><img src={`${import.meta.env.BASE_URL}home/logo.jpg`} alt="Vasanani home" /></a>
+        <button type="button" className="vhd-menu" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
+        <nav className={open ? "open" : ""} aria-label="Main navigation">
+          {nav.map(([label, href]) => <a key={href} href={href} className={path === href ? "active" : ""}>{label}</a>)}
         </nav>
-        <div className="header-actions">
-          <button className={`header-search-trigger ${searchOpen ? "active" : ""}`} type="button" onClick={() => setSearchOpen(v => !v)} aria-label={searchOpen ? "Close search" : "Search rugs"} aria-expanded={searchOpen}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Search</span>
-          </button>
-          <a className="icon-btn cart-btn" href="/cart" aria-label="Shopping cart"><span aria-hidden="true">Bag</span></a>
-          <button className={`menu-toggle ${menuOpen ? "is-open" : ""}`} type="button" onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
-            <span/><span/><span/>
-          </button>
-        </div>
-      </div>
-      {searchOpen && <div className="header-search-panel">
-        <div className="header-search-panel-inner">
-          <div className="search-panel-heading"><div><span className="search-kicker">THE VASNANI EDIT</span><h2>Find a rug that feels right.</h2></div><button type="button" className="search-close" onClick={() => setSearchOpen(false)} aria-label="Close search">×</button></div>
-          <form className="header-search-form" onSubmit={submitSearch}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-            <input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder="Search by rug name, room, colour or weave" aria-label="Search by rug name, room, colour or weave"/>
-            {query && <button type="button" onClick={() => setQuery("")}>Clear</button>}
-            <button type="submit" className="search-submit">Explore</button>
-          </form>
-          <div className="search-suggestions">
-            <span>{query.trim() ? "MATCHING RUGS" : "POPULAR PICKS"}</span>
-            {matches.length ? matches.map(p => <a href={`/product/${p.id}`} key={p.id}><img src={p.image} alt=""/><span><b>{p.name}</b><small>{p.category} · {p.weave}</small></span><i>↗</i></a>) : <p>No close matches yet. Try a room, colour or weave.</p>}
-          </div>
-          <div className="search-quick-links"><a href="/shop">Shop all rugs ↗</a><a href="/rug-materials">Explore materials ↗</a><a href="/size-guide">Find your size ↗</a></div>
-        </div>
-      </div>}
+        <a href="/cart" className="vhd-icon" aria-label={`Cart, ${count} items`}>🛍<b>{count}</b></a>
+        <a href="/search" className="vhd-icon" aria-label="Search">🔍︎</a>
+      </div></div>
     </header>
   );
 }
