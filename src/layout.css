@@ -90,3 +90,18 @@ body .pp-gallery{grid-template-columns:minmax(0,1fr)}
   html:has(body.menu-is-open) { overflow: hidden; }
 }
 .pp .pp-qty button { min-width: 44px; min-height: 44px; }
+
+/* Mobile menu: even rows, grouped help links, visible close (X) button */
+@media (max-width: 768px) {
+  .header .nav { transform: none; transition: opacity .2s, visibility .2s; padding: 8px 20px 32px; gap: 0; }
+  .header .nav:not(.open) { opacity: 0; }
+  .header .nav .nav-link { display: flex; flex: none; justify-content: space-between; align-items: center; min-height: 54px; padding: 0; }
+  .header .nav .nav-link::after { content: "›"; font-size: 22px; opacity: .45; }
+  .header .nav .mobile-nav-extra { display: flex; flex: none; align-items: center; min-height: 44px; font-size: 15px; color: var(--color-muted); }
+  .header .nav .nav-link + .mobile-nav-extra { margin-top: 56px; position: relative; }
+  .header .nav .nav-link + .mobile-nav-extra::before { content: "HELP & GUIDES"; position: absolute; bottom: 100%; left: 0; padding-bottom: 8px; font-size: 11px; letter-spacing: .16em; }
+  .menu-toggle.is-open { position: relative; }
+  .menu-toggle.is-open span { position: absolute; top: 50%; left: 50%; width: 20px; margin: 0; transform: translate(-50%, -50%) rotate(45deg); }
+  .menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.is-open span:nth-child(3) { transform: translate(-50%, -50%) rotate(-45deg); }
+}
