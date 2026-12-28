@@ -35,7 +35,8 @@ export default function Home() {
   }, []);
   const h = c.home;
   const shelf = (title, badge) => {
-    const items = products.filter((p) => p.badge === badge).slice(0, 3);
+    const picked = products.filter((p) => p.badge === badge);
+    const items = picked.length ? [...picked, ...products.filter((p) => !p.badge)].slice(0, 3) : [];
     return items.length > 0 && (
       <section className="vh-wrap vh-shelf">
         <div className="vh-shelf-head"><h2>{title}</h2><a href={`/shop?badge=${badge}`}>View all</a></div>
@@ -51,9 +52,8 @@ export default function Home() {
     ["◇", "Hand-knotted rugs", "knotted", "/shop?weave=Hand%20Knotted", "Tied by hand, for rooms where longevity matters."],
     ["❖", "Hand-tufted comfort", "tufted", "/shop?weave=Hand%20Tufted", "A plush, soft surface for bedrooms and lounges."],
     ["✎", "Custom rugs", "custom", "/custom-rugs", "Your size, palette and fibre, confirmed in writing."],
-    ["▦", "Trade and wholesale", "living", "/wholesale", "Support for designers, hotels and projects."],
   ];
-  const steps = [["Discover", "Share your room and needs"], ["Select", "Choose weave, size and colour"], ["Confirm", "Get the details in writing"], ["Make", "We prepare your rug"], ["Enjoy", "Lay it down at home"]];
+  const steps = [["Discover", "Share your room and needs"], ["Select", "Choose weave, size and colour"], ["Confirm", "Get it in writing, then we make it"], ["Enjoy", "Lay it down at home"]];
   const faqs = [
     ["How do I choose the right size?", "In a living room, keep at least the front legs of the seating on the rug. In a dining room, allow 60–75 cm beyond the table.", "/size-guide"],
     ["Can I order a custom size?", "Yes. Share your dimensions, photos and preferred style for a written quote.", "/custom-rugs"],
@@ -67,7 +67,6 @@ export default function Home() {
         <li><b>Handmade</b>Knotted, tufted and flatwoven</li>
         <li><b>Custom sizes</b>Made on request</li>
         <li><b>Free shipping</b>On orders above ₹25,000</li>
-        <li><b>Expert help</b>Call or WhatsApp us</li>
       </ul>
 
       {head("What we do", "Thoughtful rugs for", "how you live.")}

@@ -10,7 +10,7 @@ const boxes = [
   ["/contact", "✉", "Talk to us", "1534889156217-d643df14f14a", "Call, WhatsApp or send an enquiry."],
 ];
 const strip = ["1572123979839-3749e9973aba", "1606885118474-c8baf907e998", "1671576563965-23993d69eb17", "1616395442106-1b927fee41cd", "1621700052663-f1170e9b26ec"];
-const steps = [["Discover", "Share your room and needs"], ["Select", "Choose weave, size and colour"], ["Confirm", "Get the details in writing"], ["Enjoy", "Lay it down at home"]];
+const steps = [["Discover", "Share your room and needs"], ["Select", "Choose size and weave, confirmed in writing"], ["Enjoy", "Lay it down at home"]];
 
 export default function PageBoxes({ path }) {
   const start = [...path].reduce((n, c) => n + c.charCodeAt(0), 0);

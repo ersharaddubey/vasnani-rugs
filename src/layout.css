@@ -1,12 +1,22 @@
-/* Row rules: 5-up becomes 4-up, 4-up becomes 3-up. Leftover items stay centred. */
-body :is(.lm-trust,.lm-cards,.lm-steps){display:flex;flex-wrap:wrap;justify-content:center}
-body :is(.lm-trust,.lm-cards)>*{box-sizing:border-box;flex:0 0 calc((100% - 2 * var(--gap))/3)}
-body .lm-trust{--gap:16px}
-body .lm-cards{--gap:22px;row-gap:46px}
-body .lm-steps>li{flex:0 0 calc((100% - 60px)/4)}
-body :is(.vh-shelf-grid,.shop-grid,.products-grid,.craft-grid,.artisan-grid,.process-grid,.gallery-grid,.sitemap-grid,.lm-rooms,.vh-rooms){grid-template-columns:repeat(3,minmax(0,1fr))}
-body :is(.lm-strip,.pp-cards,.rooms-grid,.category-tiles,.trust-bar-strong){grid-template-columns:repeat(4,minmax(0,1fr))}
+/* One layout system for every page. No lonely card on a last row. */
+body :is(.lm-trust,.lm-cards,.lm-steps,.rooms-grid,.craft-grid,.journal-grid,.sitemap-grid,.process-grid,.project-grid,.guide-card-grid){--gap:20px;--n:3;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap)}
+body :is(.lm-trust,.lm-cards,.lm-steps,.rooms-grid,.craft-grid,.journal-grid,.sitemap-grid,.process-grid,.project-grid,.guide-card-grid)>*{box-sizing:border-box;min-width:0;margin:0;flex:0 0 calc((100% - (var(--n) - 1) * var(--gap))/var(--n) - .5px)}
+/* exactly 4 items sit as 2 + 2 */
+body :is(.craft-grid,.journal-grid,.process-grid,.project-grid,.guide-card-grid):has(>:nth-child(4):last-child){--n:2}
+body .lm-cards{row-gap:40px}
+body :is(.vh-shelf-grid,.shop-grid,.gallery-grid,.lm-rooms,.vh-rooms){grid-template-columns:repeat(3,minmax(0,1fr))}
+body :is(.lm-strip,.pp-cards){grid-template-columns:repeat(4,minmax(0,1fr))}
 body .shop-hero{grid-template-columns:1.6fr 1fr 1fr}
+
+/* Same corners on every card and photo */
+body :is(.lm-card,.rooms-grid>*,.craft-grid>*,.journal-grid>*,.sitemap-grid>*,.process-grid>*,.project-grid>*,.guide-card-grid>*,.gallery-card,.shop-grid article,.pp-card,.vh-shelf-grid>*,.shop-filters){border-radius:18px;overflow:hidden}
+body .lm-card{overflow:visible}
+body :is(.lm-card img,.lm-rooms img){border-radius:12px}
+body :is(.shop .shop-hero>div a,.shop-tools select,.pp-main,.pp-main img){border-radius:12px}
+
+/* Cart and order pages */
+body main.order{box-sizing:border-box;width:min(1100px,calc(100% - 40px));margin-inline:auto;padding:48px 0 0;text-align:center}
+body main.order .order-grid{text-align:left}
 
 /* Backdrop behind picture-only images: offset colour arch, gold outline, dots */
 .vx-frame{position:relative;isolation:isolate;display:block;padding:0 14px 14px 0}
@@ -21,14 +31,14 @@ body .lm-strip{gap:30px;padding:14px 24px;max-width:1180px;margin-inline:auto}
 .vx-blob.alt::before,.vx-blob.alt::after{border-radius:42% 58% 0 0/45% 55% 0 0}
 
 @media(max-width:900px){
-body :is(.lm-trust,.lm-cards)>*{flex-basis:calc((100% - var(--gap))/2)}
-body .lm-steps>li{flex-basis:calc((100% - 20px)/2)}
-body :is(.vh-shelf-grid,.shop-grid,.products-grid,.craft-grid,.artisan-grid,.process-grid,.gallery-grid,.sitemap-grid,.lm-rooms,.vh-rooms,.pp-cards,.rooms-grid,.category-tiles,.trust-bar-strong){grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body :is(.lm-trust,.lm-cards,.lm-steps,.rooms-grid,.craft-grid,.journal-grid,.sitemap-grid,.process-grid,.project-grid,.guide-card-grid){--n:2;--gap:14px}
+body :is(.vh-shelf-grid,.shop-grid,.gallery-grid,.lm-rooms,.vh-rooms,.pp-cards){grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 body .shop-hero{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
-body :is(.lm-cards)>*{flex-basis:100%}
-body :is(.lm-rooms,.vh-rooms,.process-grid){grid-template-columns:1fr}
+body :is(.lm-trust,.lm-cards,.lm-steps,.rooms-grid,.craft-grid,.journal-grid,.sitemap-grid,.process-grid,.project-grid,.guide-card-grid){--n:1}
+body .lm-steps{--n:1}
+body :is(.lm-rooms,.vh-rooms){grid-template-columns:1fr}
 body .lm-strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:65%;overflow-x:auto}
 }
 
@@ -36,3 +46,20 @@ body .lm-strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-column
 body .lm-strip .vx-frame>img{border-radius:999px 999px 18px 18px!important}
 body .vx-blob>.lm-blob{border-radius:58% 42% 46% 54%/52% 48% 52% 48%!important}
 body .vx-blob>.lm-blob.alt{border-radius:42% 58% 0 0/45% 55% 0 0!important}
+
+/* Product page: square photo; on phones show name and price before the details */
+body .pp-gallery{align-items:start}
+@media(max-width:800px){
+body .pp-thumbs button{height:56px;min-height:0}
+body .pp-main{height:auto;min-height:0}
+body .pp-top{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+body .pp-left{display:contents}
+body .pp-gallery{order:1;margin:0}
+body .pp-top>section:not(.pp-left){order:2}
+body .pp-left>:not(.pp-gallery){order:3}
+}
+@media(max-width:560px){body .rooms-grid{--n:2;--gap:10px}}
+body .pp-main{position:relative;min-width:0}
+body .pp-main>img{position:absolute;inset:0}
+body .pp-main{width:100%}
+body .pp-gallery .pp-main{aspect-ratio:1!important;height:auto!important}
