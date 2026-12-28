@@ -103,7 +103,7 @@ body .pp-gallery{grid-template-columns:minmax(0,1fr)}
   .header .nav:not(.open) { opacity: 0; }
   .header .nav :is(.nav-link, .mobile-nav-extra) { display: flex; flex: none; align-items: center; min-height: 52px; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--color-border); font-family: var(--font-body); font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: 0; text-transform: none; }
   .header .nav :is(.nav-link, .mobile-nav-extra)::after { content: none; }
-  .header .nav .mobile-nav-extra { font-weight: 400; color: var(--color-muted); }
+  body .header .nav :is(.nav-link, .mobile-nav-extra) { color: var(--color-ink); }
   .header .nav > :last-child { border-bottom: 0; }
 
   .menu-toggle.is-open { position: relative; }
