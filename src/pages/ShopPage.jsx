@@ -49,8 +49,8 @@ export default function ShopPage({ path }) {
   const clear = () => { setPicked({}); setQ(""); };
 
   return (
-    <main className="sp">
-      <header className="sp-hero">
+    <main className="shop">
+      <header className="shop-hero">
         <div>
           <h1>{path === "/search" ? "Search rugs" : "Rugs woven by hand, chosen for your room"}</h1>
           <p>Filter by size, colour, material and weave.</p>
@@ -58,10 +58,10 @@ export default function ShopPage({ path }) {
         </div>
         {products.slice(0, 3).map((p) => <a key={p.id} href={`/product/${p.id}`}><img src={p.image} alt={p.name} /><span>{p.name}</span></a>)}
       </header>
-      <div className="sp-body">
+      <div className="shop-body">
         <aside>
-          <button type="button" className="sp-filter-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>FILTER BY {chips.length > 0 && `(${chips.length})`}</button>
-          <div className={`sp-filters ${open ? "open" : ""}`}>
+          <button type="button" className="shop-filter-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>FILTER BY {chips.length > 0 && `(${chips.length})`}</button>
+          <div className={`shop-filters ${open ? "open" : ""}`}>
             <input type="search" aria-label="Search rugs" placeholder="Search rugs" value={q} onChange={(e) => setQ(e.target.value)} />
             {groups.map((g) => {
               const [key, title, get] = g;
@@ -78,15 +78,15 @@ export default function ShopPage({ path }) {
                       </label>
                     );
                   })}
-                  {key === "size" && all.length > 5 && <button type="button" className="sp-link" onClick={() => setMore(!more)}>{more ? "Show Less" : "Load More"}</button>}
+                  {key === "size" && all.length > 5 && <button type="button" className="shop-link" onClick={() => setMore(!more)}>{more ? "Show Less" : "Load More"}</button>}
                 </fieldset>
               );
             })}
           </div>
         </aside>
         <section>
-          <div className="sp-tools">
-            <div className="sp-chips">
+          <div className="shop-tools">
+            <div className="shop-chips">
               {chips.map(([key, v]) => <button type="button" key={key + v} onClick={() => toggle(key, v)}>{v} ✕</button>)}
               {(chips.length > 0 || q) && <button type="button" onClick={clear}>Clear all</button>}
               <span>{list.length} {list.length === 1 ? "rug" : "rugs"}</span>
@@ -95,20 +95,20 @@ export default function ShopPage({ path }) {
               <option value="">SORT BY</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A to Z</option>
             </select>
           </div>
-          <div className="sp-grid">
+          <div className="shop-grid">
             {list.map((p) => (
               <article key={p.id}>
-                <div className="sp-photo">
+                <div className="shop-photo">
                   <a href={`/product/${p.id}`}><img src={p.image} alt={p.name} loading="lazy" /></a>
                   <button type="button" aria-label={`Save ${p.name}`} aria-pressed={liked.includes(p.id)} onClick={() => like(p.id)}>{liked.includes(p.id) ? "♥" : "♡"}</button>
                 </div>
-                <a className="sp-room" href={"/contact?subject=" + encodeURIComponent("View in my room: " + p.name)}>View in your room ⛶</a>
+                <a className="shop-room" href={"/contact?subject=" + encodeURIComponent("View in my room: " + p.name)}>View in your room ⛶</a>
                 <h3><a href={`/product/${p.id}`}>{p.name}</a></h3>
                 <p>{p.weave} - {p.material}</p><p>{p.size}</p><b>{money(p.price)}</b>
               </article>
             ))}
           </div>
-          {!list.length && <p>No rugs match these filters. <button type="button" className="sp-link" onClick={clear}>Clear all filters</button></p>}
+          {!list.length && <p>No rugs match these filters. <button type="button" className="shop-link" onClick={clear}>Clear all filters</button></p>}
         </section>
       </div>
     <div className="order"><Story image={4} title="Not sure which rug fits?">Tell us your room size and colours. <a href="/contact">Ask for advice</a></Story></div>
