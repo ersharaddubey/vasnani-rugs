@@ -42,13 +42,13 @@ docs/                 # GitHub Pages build output (auto-published)
 - Home, Shop (filters), Product detail, Cart, Checkout
 - Guides: materials, weaving, placement, styles, glossary, buying
 - About, Contact, Shipping, FAQs, Legal
-- Dev-only admin panel at `/admin` — product CRUD (browser localStorage)
+- Admin panel at `/admin` — product CRUD (browser localStorage)
 - Cashfree payment flow via separate `server/`
 
-## Admin panel (local development only)
+## Admin panel
 
-`/admin` is available only with `npm run dev`; it is not part of the production build.
-Its edits are saved in that browser's `localStorage`. It has no server-side authentication, so do not enable it in production.
+`/admin` is included in the production build. Its edits are saved only in that browser's `localStorage`, so other visitors do not see them.
+The login is a browser-side password with no server authentication. Do not connect it to shared data without adding server-side auth first.
 
 ## Build & Deploy
 

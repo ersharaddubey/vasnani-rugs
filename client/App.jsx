@@ -14,8 +14,8 @@ import { Checkout, PaymentStatus } from "./pages/PaymentPages";
 import { meta as pageTitles } from "./data/meta";
 import { BASE, navigate } from "./lib/store";
 import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap, RugMaterials, WeavingTechniques, RugBuyingGuide, RugPlacement, RugStyles, RugGlossary, Sustainability, InteriorDesignGuide } from "./pages/AdditionalPages";
-// Admin has only a browser-side password, so it is left out of the public build.
-const AdminPage = import.meta.env.DEV ? lazy(() => import("./pages/AdminPage")) : null;
+// Browser-side password only: product/content edits stay in this browser; uploads need the server ADMIN_KEY.
+const AdminPage = lazy(() => import("./pages/AdminPage"));
 
 function RouteView() {
   const getRoutePath = () => window.location.pathname.slice(BASE.length).replace(/\/+$/, "") || "/";
@@ -96,7 +96,7 @@ function RouteView() {
   if (path === "/conversations") return <Conversations />;
   if (path === "/rug-resources") return <RugResources />;
   if (path === "/privacy" || path === "/terms") return <Legal {...ctx} />;
-  if (path === "/admin" && AdminPage) return <Suspense fallback={<p>Loading…</p>}><AdminPage /></Suspense>;
+  if (path === "/admin") return <Suspense fallback={<p>Loading…</p>}><AdminPage /></Suspense>;
   if (path === "/") return <Home />;
   return <main className="store-page"><div className="store-heading"><h1>Page not found</h1></div><p><a href="/">Back to home</a></p></main>;
 }
