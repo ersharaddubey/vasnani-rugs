@@ -18,6 +18,7 @@ test('order uses server price and validates input', async () => {
     const ok = await post(`${base}/api/orders`, { items: [{ id: 1, qty: 2, price: 1 }], customer });
     assert.equal(ok.status, 201);
     assert.equal(sent.order_amount, 96000);
+    assert.equal((await post(`${base}/api/orders`, { items: [{ id: 1, qty: 1, size: '1×1' }], customer })).status, 400);
     assert.match(sent.order_meta.return_url, /payment-status\?order_id=\{order_id\}$/);
     for (const items of [[], [{ id: 999, qty: 1 }], [{ id: 1, qty: -1 }], [{ id: 12, qty: 2 }]])
       assert.equal((await post(`${base}/api/orders`, { items, customer })).status, 400);

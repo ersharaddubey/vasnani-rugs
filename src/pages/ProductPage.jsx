@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { products } from "../data/products";
 import { money, navigate, readCart, writeCart } from "../lib/store";
+import { cm, ownSize, priceFor, sizeGroups, sqft } from "../data/sizes";
 import "./product.css";
 
 const ask = (text) => "/contact?subject=" + encodeURIComponent(text);
 const guides = {
-  "Living Room": ["Let the front legs of the sofa rest on the rug so the seating area feels connected.", [["3×5", "Small accent"], ["5×8", "Compact seating"], ["8×10", "All furniture on rug"]]],
-  "Dining Room": ["Leave enough rug around the table so chairs stay on it when pulled out.", [["5×8", "4 seater"], ["6×9", "6 seater"], ["9×12", "8 seater"]]],
-  Bedroom: ["Extend the rug beyond the sides and foot of the bed for a soft landing.", [["4×6", "Bedside"], ["6×9", "Under double bed"], ["8×10", "Under king bed"]]],
-  Hallway: ["Keep a border of floor on both sides and make sure doors open freely.", [["2.5×7", "Short passage"], ["2.5×8", "Runner"], ["2.5×10", "Long passage"]]],
+  "Living Room": ["Put at least the front legs of the sofa and chairs on the rug, and leave some floor showing at the walls (about 45 cm or more).", [["5×8", "Small room"], ["8×10", "Medium room"], ["9×12", "Large room"]]],
+  "Dining Room": ["Let the rug run at least 60 cm past every side of the table, so chairs stay on it when pulled out.", [["5×8", "4 chairs"], ["8×10", "6 chairs"], ["9×12", "8 chairs"]]],
+  Bedroom: ["Run the rug under the lower part of the bed so it shows at both sides and the foot.", [["5×8", "Single bed"], ["8×10", "Queen bed"], ["9×12", "King bed"]]],
+  Hallway: ["Leave about 15 cm of floor on each side of a runner and check that doors open over it.", [["2.5×6", "Short passage"], ["2.5×8", "Medium passage"], ["2.5×12", "Long passage"]]],
 };
 const Fold = ({ title, children, open }) => <details className="pp-fold" open={open}><summary>{title}</summary><div>{children}</div></details>;
 const Card = ({ p }) => <a className="pp-card" href={`/product/${p.id}`}><img src={p.image} alt={p.name} loading="lazy" /><span>{p.name}</span><b>{money(p.price)}</b></a>;
@@ -27,22 +28,18 @@ export default function ProductPage({ path }) {
   if (!p) return <main className="store-page"><div className="store-heading"><h1>Product not found</h1></div><a href="/shop">Return to shop</a></main>;
 
   const max = p.unique ? 1 : 10;
-  const [w, h] = p.size.replace(" ft", "").split("×").map(Number);
+  // Detail views are zoomed areas of the one catalogue photo.
+  const views = [["center", 1], ["left top", 2], ["center", 2.4], ["right bottom", 2]].map(([at, z]) => ({ transformOrigin: at, transform: `scale(${z})` }));
+  const whatsapp = "https://wa.me/919119602103?text=" + encodeURIComponent("I am interested in " + p.name);
+  const chosen = pick || ownSize(p);
+  const price = priceFor(p, chosen);
   const add = () => {
     const cart = readCart();
-    const found = cart.find((x) => x.id === p.id);
-    if (found) found.qty = Math.min(max, found.qty + qty); else cart.push({ id: p.id, qty });
+    const found = cart.find((x) => x.id === p.id && x.size === chosen);
+    if (found) found.qty = Math.min(max, found.qty + qty); else cart.push({ id: p.id, size: chosen, qty });
     writeCart(cart);
     navigate("/cart");
   };
-  // Detail views are zoomed areas of the one catalogue photo.
-  const views = [["center", 1], ["left top", 2], ["center", 2.4], ["right bottom", 2]].map(([at, z]) => ({ transformOrigin: at, transform: `scale(${z})` }));
-  const sizes = [...new Set([p.size.replace(" ft", ""), "4×6", "5×8", "6×9", "8×10", "9×12"])];
-  const whatsapp = "https://wa.me/919119602103?text=" + encodeURIComponent("I am interested in " + p.name);
-  const own = p.size.replace(" ft", "");
-  const chosen = pick || own;
-  const custom = chosen !== own;
-  const sizeAsk = "https://wa.me/919119602103?text=" + encodeURIComponent(`Please share the price of ${p.name} in ${chosen} ft`);
   const seen = recent.filter((i) => i !== p.id).map((i) => products.find((x) => x.id === i)).filter(Boolean).slice(0, 4);
   const related = [...products].filter((x) => x.id !== p.id).sort((a, b) => (b.weave === p.weave) - (a.weave === p.weave)).slice(0, 4);
 
@@ -64,20 +61,20 @@ export default function ProductPage({ path }) {
           <section>
             <h1>{p.name} {p.weave} Rug</h1>
             <p className="pp-tags"><span>✋ Handmade</span><span>🎨 {p.color}</span></p>
-            <p className="pp-price">{custom ? "Price on request" : money(p.price)}</p>
-            <p className="pp-label">Size</p>
-            <div className="pp-sizes">{sizes.map((s) => <button type="button" key={s} className={chosen === s ? "on" : ""} aria-pressed={chosen === s} onClick={() => setPick(s)}>{s} ft</button>)}</div>
-            <p className="pp-note">{custom ? `${chosen} ft is made on request. Ask us for its price.` : "This size is listed at the price above."}</p>
-            {custom ? <a className="pp-add" href={sizeAsk} target="_blank" rel="noreferrer">Ask price for {chosen} ft on WhatsApp</a> : <>
-              <div className="pp-qty">Quantity<span><button type="button" aria-label="Decrease" onClick={() => setQty(Math.max(1, qty - 1))}>−</button><b>{qty}</b><button type="button" aria-label="Increase" onClick={() => setQty(Math.min(max, qty + 1))}>+</button></span></div>
-              <button type="button" className="pp-add" onClick={add}>Add to cart</button>
-            </>}
+            <p className="pp-price">{money(price)} <small>for {chosen} ft ({cm(chosen)})</small></p>
+            {sizeGroups(p).map(([label, list]) => <div key={label}>
+              <p className="pp-label">{label}, in feet</p>
+              <div className="pp-sizes">{list.map((x) => <button type="button" key={x} className={chosen === x ? "on" : ""} aria-pressed={chosen === x} onClick={() => setPick(x)}>{x}<small>{money(priceFor(p, x))}</small></button>)}</div>
+            </div>)}
+            <p className="pp-note">{chosen === ownSize(p) ? "This is the listed size." : "Made to order in this size. We confirm the delivery time after you order."} <a href="#size-guide">Which size fits?</a></p>
+            <div className="pp-qty">Quantity<span><button type="button" aria-label="Decrease" onClick={() => setQty(Math.max(1, qty - 1))}>−</button><b>{qty}</b><button type="button" aria-label="Increase" onClick={() => setQty(Math.min(max, qty + 1))}>+</button></span></div>
+            <button type="button" className="pp-add" onClick={add}>Add to cart — {money(price * qty)}</button>
             <div className="pp-expert">
               <div><b>TALK TO OUR EXPERT</b><span><a href="tel:+919119602103">Call</a><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><a className="dark" href={ask("Appointment for " + p.name)}>Book an appointment</a></span></div>
               <p>Ask us to help you find the right rug for your space.</p>
             </div>
             <dl className="pp-specs">
-              <div><dt>PSFT</dt><dd>{custom ? "On request" : `${money(Math.round(p.price / (w * h)))} / sqft`}</dd></div>
+              <div><dt>PSFT</dt><dd>{money(Math.round(price / sqft(chosen)))} / sqft</dd></div>
               <div><dt>WEAVING</dt><dd>{p.weave}</dd></div>
               <div><dt>SIZE</dt><dd>{chosen} ft</dd></div>
               <div><dt>MATERIAL</dt><dd>{p.material}</dd></div>
@@ -86,12 +83,12 @@ export default function ProductPage({ path }) {
           </section>
         </div>
       </div>
-      <section className="pp-guide">
+      <section className="pp-guide" id="size-guide">
         <div className="pp-wrap pp-two">
           <div>
             <b>Rug Size Guide</b>
             <div className="pp-tabs">{Object.keys(guides).map((r) => <button type="button" key={r} aria-pressed={room === r} onClick={() => setRoom(r)}>{r}</button>)}</div>
-            <h2>{room} Rug Size</h2><p>{guides[room][0]}</p>
+            <h2>{room} Rug Size</h2><p>{guides[room][0]}</p><p>Before ordering, mark the size on your floor with tape. <a href="/size-guide">Full size guide</a></p>
           </div>
           <div className="pp-plans">{guides[room][1].map(([size, use], i) => <figure key={size}><i style={{ width: `${45 + i * 20}%` }} /><figcaption>{size} ft · {use}</figcaption></figure>)}</div>
         </div>
@@ -107,7 +104,7 @@ export default function ProductPage({ path }) {
         <h2>Customer reviews</h2>
         <p>No reviews for this rug yet. <a href={ask("Review of " + p.name)}>Share your experience</a>.</p>
       </div>
-      <div className="pp-bar"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>{custom ? <a href={sizeAsk} target="_blank" rel="noreferrer">Ask price</a> : <button type="button" onClick={add}>Add to cart</button>}</div>
+      <div className="pp-bar"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><button type="button" onClick={add}>Add {chosen} ft to cart</button></div>
     </main>
   );
 }

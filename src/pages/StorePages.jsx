@@ -78,7 +78,7 @@ export function Cart() {
   const update = (next) => { setItems(next); writeCart(next); };
   const rows = cartRows(items);
   if (!rows.length) return <main className="order"><h1>Your bag is empty</h1><Story image={1} title="Find your first rug">Browse by size, colour and weave. <a href="/shop">Shop rugs</a></Story></main>;
-  return <main className="order"><Steps at={0} /><h1>Your bag</h1><div className="order-grid"><div>{rows.map((i) => <article className="bag-item" key={i.id}><img src={i.product.image} alt={i.product.name} /><div><h3>{i.product.name}</h3><p>{money(i.product.price)}</p><label>Quantity <select value={i.qty} onChange={(e) => update(items.map((x) => x.id === i.id ? { ...x, qty: Number(e.target.value) } : x))}>{Array.from({ length: i.product.unique ? 1 : 10 }, (_, n) => <option key={n + 1}>{n + 1}</option>)}</select></label><button type="button" className="link" onClick={() => update(items.filter((x) => x.id !== i.id))}>Remove</button></div><b>{money(i.product.price * i.qty)}</b></article>)}</div><div><Ticket rows={rows}><a className="btn-primary" href="/checkout">Add delivery details</a></Ticket><Story image={2} title="Check the size first">Mark the rug’s outline on your floor with tape. <a href="/size-guide">Size guide</a></Story></div></div></main>;
+  return <main className="order"><Steps at={0} /><h1>Your bag</h1><div className="order-grid"><div>{rows.map((i) => <article className="bag-item" key={i.id + i.size}><img src={i.product.image} alt={i.product.name} /><div><h3>{i.product.name}</h3><p>{i.product.size} · {money(i.product.price)}</p><label>Quantity <select value={i.qty} onChange={(e) => update(items.map((x) => x.id === i.id && x.size === i.size ? { ...x, qty: Number(e.target.value) } : x))}>{Array.from({ length: i.product.unique ? 1 : 10 }, (_, n) => <option key={n + 1}>{n + 1}</option>)}</select></label><button type="button" className="link" onClick={() => update(items.filter((x) => !(x.id === i.id && x.size === i.size)))}>Remove</button></div><b>{money(i.product.price * i.qty)}</b></article>)}</div><div><Ticket rows={rows}><a className="btn-primary" href="/checkout">Add delivery details</a></Ticket><Story image={2} title="Check the size first">Mark the rug’s outline on your floor with tape. <a href="/size-guide">Size guide</a></Story></div></div></main>;
 }
 
 export function SizeGuide() {
@@ -87,17 +87,21 @@ export function SizeGuide() {
       <p>Use this as a starting point, then measure your own room. Handmade sizes can vary slightly — confirm the exact centimetres listed on each product.</p>
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Common size</th><th>Typical placement</th><th>Helpful tip</th></tr></thead>
+          <thead><tr><th>Size (feet)</th><th>Approx. in cm</th><th>Where it works</th></tr></thead>
           <tbody>
-            <tr><td>2×3 / 3×5 ft</td><td>Entries, bedside accents</td><td>Keep door swings clear.</td></tr>
-            <tr><td>4×6 ft</td><td>Small seating, desks</td><td>Works beside or partly under furniture.</td></tr>
-            <tr><td>5×8 ft</td><td>Compact living rooms</td><td>Front legs of sofas on the rug.</td></tr>
-            <tr><td>6×9 ft</td><td>Medium living or dining</td><td>Chairs should stay on the rug when pulled out.</td></tr>
-            <tr><td>8×10 / 9×12 ft</td><td>Main living spaces</td><td>Measure the full furniture group first.</td></tr>
-            <tr><td>Runners</td><td>Halls and stairs</td><td>Leave a border of floor; check door clearance.</td></tr>
+            <tr><td>2×3 ft</td><td>60 × 90 cm</td><td>Door mat spot, bathroom, bedside</td></tr>
+            <tr><td>3×5 ft</td><td>90 × 150 cm</td><td>Entry, beside a bed</td></tr>
+            <tr><td>4×6 ft</td><td>120 × 180 cm</td><td>Study corner, under a coffee table</td></tr>
+            <tr><td>5×7 / 5×8 ft</td><td>150 × 210 / 150 × 240 cm</td><td>Small living room, single bed</td></tr>
+            <tr><td>6×9 ft</td><td>180 × 270 cm</td><td>Medium living room</td></tr>
+            <tr><td>8×10 ft</td><td>240 × 300 cm</td><td>Queen bed, 6-seat dining</td></tr>
+            <tr><td>9×12 ft</td><td>270 × 360 cm</td><td>King bed, large living room</td></tr>
+            <tr><td>10×14 ft</td><td>300 × 420 cm</td><td>Very large or open-plan rooms</td></tr>
+            <tr><td>2.5×6 to 2.5×12 ft</td><td>75 × 180 to 75 × 360 cm</td><td>Hallways and bedside runners</td></tr>
           </tbody>
         </table>
       </div>
+      <Info title="How much space to leave"><p>Living room: front legs of seating on the rug. Dining: at least 60 cm past the table on every side. Hallway: about 15 cm of floor on each side.</p></Info>
       <Info title="Need a non-standard size?"><p>Custom lengths and villa-scale pieces are available on enquiry. Share a floor sketch via the <a href="/contact">contact page</a>.</p></Info>
     </div>
   );

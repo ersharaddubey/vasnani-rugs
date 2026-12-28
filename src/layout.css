@@ -63,3 +63,10 @@ body .pp-main{position:relative;min-width:0}
 body .pp-main>img{position:absolute;inset:0}
 body .pp-main{width:100%}
 body .pp-gallery .pp-main{aspect-ratio:1!important;height:auto!important}
+
+/* Size picker with price under each size */
+body .pp-sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+body .pp-sizes button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:9px 4px;border-radius:12px}
+body .pp-sizes small{font-size:.72rem;opacity:.75}
+body .pp-price small{font-size:.85rem;color:var(--color-muted)}
+body .pp-guide{scroll-margin-top:80px}

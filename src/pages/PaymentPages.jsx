@@ -24,7 +24,7 @@ export function Checkout() {
     setBusy(true); setError("");
     try {
       const customer = Object.fromEntries(new FormData(e.currentTarget));
-      const res = await fetch(`${API}/api/orders`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: rows.map(({ id, qty }) => ({ id, qty })), customer }) });
+      const res = await fetch(`${API}/api/orders`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: rows.map(({ id, size, qty }) => ({ id, size, qty })), customer }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.paymentSessionId) throw new Error(data.error || "Online payment is not available right now.");
       const Cashfree = await loadSdk();

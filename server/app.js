@@ -1,6 +1,7 @@
 import express from 'express';
 import crypto from 'node:crypto';
 import { products } from '../src/data/products.js';
+import { ownSize, priceFor } from '../src/data/sizes.js';
 
 const API_VERSION = '2025-01-01';
 const clean = (v) => String(v ?? '').trim();
@@ -37,15 +38,17 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
     const [name, email, phone, address, pincode] = ['name', 'email', 'phone', 'address', 'pincode'].map((k) => clean(customer?.[k]));
     if (name.length < 2 || name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 100 || !/^[6-9]\d{9}$/.test(phone) || address.length < 10 || address.length > 250 || !/^[1-9]\d{5}$/.test(pincode))
       return res.status(400).json({ error: 'Please check your name, email, mobile, address and PIN code.' });
-    if (!Array.isArray(items) || !items.length || items.length > products.length) return res.status(400).json({ error: 'Your cart is empty or invalid.' });
+    if (!Array.isArray(items) || !items.length || items.length > 50) return res.status(400).json({ error: 'Your cart is empty or invalid.' });
     const lines = [];
     let amount = 0;
     for (const row of items) {
       const product = products.find((p) => p.id === Number(row?.id));
       const qty = Number(row?.qty);
-      if (!product || !Number.isInteger(qty) || qty < 1 || qty > 10 || (product.unique && qty !== 1)) return res.status(400).json({ error: 'A cart item is invalid.' });
-      amount += product.price * qty;
-      lines.push(`${product.id}x${qty}`);
+      const size = product && (row.size === undefined ? ownSize(product) : String(row.size));
+      const price = product && priceFor(product, size);
+      if (!price || !Number.isInteger(qty) || qty < 1 || qty > 10 || (product.unique && qty !== 1)) return res.status(400).json({ error: 'A cart item is invalid.' });
+      amount += price * qty;
+      lines.push(`${product.id}:${size}x${qty}`);
     }
     const ship = Math.max(0, Number(env.SHIPPING_FEE) || 0);
     if (amount < 25000) amount += ship;

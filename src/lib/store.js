@@ -1,4 +1,5 @@
 import { products } from "../data/products";
+import { ownSize, priceFor } from "../data/sizes";
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const API = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
@@ -10,11 +11,20 @@ export function navigate(to) {
 export function readCart() {
   try {
     const c = JSON.parse(localStorage.getItem("vasnani-cart") || "[]");
-    return Array.isArray(c) ? c.filter((i) => products.some((p) => p.id === i?.id) && Number.isInteger(i.qty) && i.qty > 0) : [];
+    if (!Array.isArray(c)) return [];
+    return c.flatMap((i) => {
+      const p = products.find((x) => x.id === i?.id);
+      if (!p || !Number.isInteger(i.qty) || i.qty < 1) return [];
+      const size = i.size || ownSize(p);
+      return priceFor(p, size) ? [{ id: p.id, size, qty: i.qty }] : [];
+    });
   } catch { return []; }
 }
 export function writeCart(items) {
   try { localStorage.setItem("vasnani-cart", JSON.stringify(items)); } catch { /* storage blocked */ }
   window.dispatchEvent(new Event("cart-change"));
 }
-export const cartRows = (items) => items.map((i) => ({ ...i, product: products.find((p) => p.id === i.id) }));
+export const cartRows = (items) => items.map((i) => {
+  const p = products.find((x) => x.id === i.id);
+  return { ...i, product: { ...p, size: `${i.size} ft`, price: priceFor(p, i.size) } };
+});
