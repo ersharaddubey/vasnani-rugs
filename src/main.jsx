@@ -8,6 +8,7 @@ import './design-polish.css'
 import './theme.css'
 import './lume.css'
 import App from './App.jsx'
+import './layout.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

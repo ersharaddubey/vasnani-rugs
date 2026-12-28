@@ -56,7 +56,7 @@ export default function ShopPage({ path }) {
           <p>Filter by size, colour, material and weave.</p>
           <a href="/size-guide">Find your size</a>
         </div>
-        {products.slice(0, 3).map((p) => <a key={p.id} href={`/product/${p.id}`}><img src={p.image} alt={p.name} /><span>{p.name}</span></a>)}
+        {products.slice(0, 2).map((p) => <a key={p.id} href={`/product/${p.id}`}><img src={p.image} alt={p.name} /><span>{p.name}</span></a>)}
       </header>
       <div className="shop-body">
         <aside>

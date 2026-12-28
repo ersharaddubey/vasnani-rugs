@@ -35,7 +35,7 @@ export default function Home() {
   }, []);
   const h = c.home;
   const shelf = (title, badge) => {
-    const items = products.filter((p) => p.badge === badge).slice(0, 4);
+    const items = products.filter((p) => p.badge === badge).slice(0, 3);
     return items.length > 0 && (
       <section className="vh-wrap vh-shelf">
         <div className="vh-shelf-head"><h2>{title}</h2><a href={`/shop?badge=${badge}`}>View all</a></div>
@@ -92,14 +92,14 @@ export default function Home() {
       </div>
 
       <section className="vh-wrap lm-story">
-        <img className="lm-blob" src={img("modern")} alt="Modern rug in a living space" loading="lazy" />
+        <span className="vx-frame vx-blob"><img className="lm-blob" src={img("modern")} alt="Modern rug in a living space" loading="lazy" /></span>
         <div>
           <span className="lm-eyebrow">Our craft</span>
           <h2>Designing floors with heart.</h2>
           <p>A rug sets the mood of a room. We help you weigh weave, fibre, colour and size so the piece you choose suits the way you live.</p>
           <a href="/about">More about us →</a>
         </div>
-        <img className="lm-blob alt" src={img("hallway")} alt="Runner in a hallway" loading="lazy" />
+        <span className="vx-frame vx-blob alt"><img className="lm-blob alt" src={img("hallway")} alt="Runner in a hallway" loading="lazy" /></span>
       </section>
 
       <section className="lm-band">

@@ -43,8 +43,8 @@ export default function ProductPage({ path }) {
   const chosen = pick || own;
   const custom = chosen !== own;
   const sizeAsk = "https://wa.me/919119602103?text=" + encodeURIComponent(`Please share the price of ${p.name} in ${chosen} ft`);
-  const seen = recent.filter((i) => i !== p.id).map((i) => products.find((x) => x.id === i)).filter(Boolean).slice(0, 5);
-  const related = [...products].filter((x) => x.id !== p.id).sort((a, b) => (b.weave === p.weave) - (a.weave === p.weave)).slice(0, 5);
+  const seen = recent.filter((i) => i !== p.id).map((i) => products.find((x) => x.id === i)).filter(Boolean).slice(0, 4);
+  const related = [...products].filter((x) => x.id !== p.id).sort((a, b) => (b.weave === p.weave) - (a.weave === p.weave)).slice(0, 4);
 
   return (
     <main className="pp">

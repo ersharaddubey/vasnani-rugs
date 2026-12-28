@@ -15,11 +15,11 @@ const steps = [["Discover", "Share your room and needs"], ["Select", "Choose wea
 export default function PageBoxes({ path }) {
   const start = [...path].reduce((n, c) => n + c.charCodeAt(0), 0);
   const rest = boxes.filter(([href]) => href !== path);
-  const shown = [0, 1, 2, 3].map((i) => rest[(start + i) % rest.length]);
+  const shown = [0, 1, 2].map((i) => rest[(start + i) % rest.length]);
   return (
     <div className="lm lm-extra">
       <div className="lm-title"><span>Inspiration</span><h2>Rugs that make <em>a room.</em></h2></div>
-      <div className="lm-strip">{strip.map((id) => <img key={id} src={u(id)} alt="Carpet inspiration" loading="lazy" />)}</div>
+      <div className="lm-strip">{strip.slice(0, 4).map((id) => <span className="vx-frame" key={id}><img src={u(id)} alt="Carpet inspiration" loading="lazy" /></span>)}</div>
       <div className="lm-title"><span>Keep exploring</span><h2>More ways to <em>find yours.</em></h2></div>
       <div className="lm-wrap lm-cards">
         {shown.map(([href, icon, title, image, text]) => (

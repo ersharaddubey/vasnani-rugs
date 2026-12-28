@@ -1,0 +1,38 @@
+/* Row rules: 5-up becomes 4-up, 4-up becomes 3-up. Leftover items stay centred. */
+body :is(.lm-trust,.lm-cards,.lm-steps){display:flex;flex-wrap:wrap;justify-content:center}
+body :is(.lm-trust,.lm-cards)>*{box-sizing:border-box;flex:0 0 calc((100% - 2 * var(--gap))/3)}
+body .lm-trust{--gap:16px}
+body .lm-cards{--gap:22px;row-gap:46px}
+body .lm-steps>li{flex:0 0 calc((100% - 60px)/4)}
+body :is(.vh-shelf-grid,.shop-grid,.products-grid,.craft-grid,.artisan-grid,.process-grid,.gallery-grid,.sitemap-grid,.lm-rooms,.vh-rooms){grid-template-columns:repeat(3,minmax(0,1fr))}
+body :is(.lm-strip,.pp-cards,.rooms-grid,.category-tiles,.trust-bar-strong){grid-template-columns:repeat(4,minmax(0,1fr))}
+body .shop-hero{grid-template-columns:1.6fr 1fr 1fr}
+
+/* Backdrop behind picture-only images: offset colour arch, gold outline, dots */
+.vx-frame{position:relative;isolation:isolate;display:block;padding:0 14px 14px 0}
+.vx-frame::before,.vx-frame::after{content:"";position:absolute;z-index:-1;border-radius:999px 999px 22px 22px}
+.vx-frame::before{inset:18px 0 0 18px;background:radial-gradient(#a8835f 1.5px,transparent 2px) 0 0/12px 12px,#e8dac6}
+.vx-frame::after{inset:-10px 24px 24px -10px;border:1.5px solid #a8835f}
+.vx-frame>img{display:block}
+body .lm-strip{gap:30px;padding:14px 24px;max-width:1180px;margin-inline:auto}
+.vx-blob::before,.vx-blob::after{border-radius:58% 42% 46% 54%/52% 48% 52% 48%}
+.vx-blob::before{inset:24px -6px -6px 24px}
+.vx-blob::after{inset:-12px 30px 30px -12px}
+.vx-blob.alt::before,.vx-blob.alt::after{border-radius:42% 58% 0 0/45% 55% 0 0}
+
+@media(max-width:900px){
+body :is(.lm-trust,.lm-cards)>*{flex-basis:calc((100% - var(--gap))/2)}
+body .lm-steps>li{flex-basis:calc((100% - 20px)/2)}
+body :is(.vh-shelf-grid,.shop-grid,.products-grid,.craft-grid,.artisan-grid,.process-grid,.gallery-grid,.sitemap-grid,.lm-rooms,.vh-rooms,.pp-cards,.rooms-grid,.category-tiles,.trust-bar-strong){grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body .shop-hero{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+body :is(.lm-cards)>*{flex-basis:100%}
+body :is(.lm-rooms,.vh-rooms,.process-grid){grid-template-columns:1fr}
+body .lm-strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:65%;overflow-x:auto}
+}
+
+/* Keep the arch and blob shapes (other stylesheets reset image corners) */
+body .lm-strip .vx-frame>img{border-radius:999px 999px 18px 18px!important}
+body .vx-blob>.lm-blob{border-radius:58% 42% 46% 54%/52% 48% 52% 48%!important}
+body .vx-blob>.lm-blob.alt{border-radius:42% 58% 0 0/45% 55% 0 0!important}

@@ -1,89 +1,50 @@
-const groups = [
-  {
-    number: "01",
-    title: "Shop the collection",
-    links: [["All rugs","/shop"],["Bestsellers","/shop?badge=Bestseller"],["New arrivals","/shop?badge=New"],["Sale","/shop?badge=Sale"],["Collections","/collections"],["Custom rugs","/custom-rugs"],["Rug gallery","/gallery"]]
-  },
-  {
-    number: "02",
-    title: "The rug journal",
-    links: [["Buying guide","/rug-buying-guide"],["Materials","/rug-materials"],["Weaving techniques","/weaving-techniques"],["Size & placement","/rug-placement"],["Styles & patterns","/rug-styles"],["Rug glossary","/rug-glossary"],["Sustainability","/sustainability"],["Interior design guide","/interior-design-guide"]]
-  },
-  {
-    number: "03",
-    title: "Here to help",
-    links: [["FAQs","/faqs"],["Size guide","/size-guide"],["Care instructions","/care-instructions"],["Shipping & returns","/shipping-returns"],["Order tracking","/order-tracking"],["Payment information","/payments"],["Contact us","/contact"]]
-  },
-  {
-    number: "04",
-    title: "Our world",
-    links: [["Our story","/about"],["Our team","/team"],["Craft & infrastructure","/infrastructure"],["Projects","/projects"],["Customer stories","/testimonials"],["Careers","/careers"],["Locations","/locations"],["Journal","/journal"],["Trade & wholesale","/wholesale"],["Privacy policy","/privacy"],["Terms & conditions","/terms"],["Sitemap","/sitemap"]]
-  }
+import "./footer.css";
+
+const menus = [
+  ["Shop", [["All rugs","/shop"],["Bestsellers","/shop?badge=Bestseller"],["New arrivals","/shop?badge=New"],["Sale","/shop?badge=Sale"],["Collections","/collections"],["Custom rugs","/custom-rugs"],["Rug gallery","/gallery"]]],
+  ["Rug guides", [["Buying guide","/rug-buying-guide"],["Materials","/rug-materials"],["Weaving techniques","/weaving-techniques"],["Size and placement","/rug-placement"],["Styles and patterns","/rug-styles"],["Rug glossary","/rug-glossary"],["Sustainability","/sustainability"],["Interior design guide","/interior-design-guide"]]],
+  ["Help", [["FAQs","/faqs"],["Size guide","/size-guide"],["Care instructions","/care-instructions"],["Shipping and returns","/shipping-returns"],["Order tracking","/order-tracking"],["Payment information","/payments"],["Contact us","/contact"]]],
 ];
+const company = [["Our story","/about"],["Our team","/team"],["Craft and infrastructure","/infrastructure"],["Projects","/projects"],["Customer stories","/testimonials"],["Careers","/careers"],["Locations","/locations"],["Journal","/journal"],["Trade and wholesale","/wholesale"]];
+const socials = [["Pinterest","/portfolio#pinterest"],["Instagram","/portfolio#instagram"],["Houzz","/portfolio#houzz"],["LinkedIn","/portfolio#linkedin"],["Facebook","/portfolio#facebook"],["WhatsApp","/conversations#whatsapp"],["Telegram","/conversations#telegram"],["X","/conversations#x"],["Reddit","/conversations#reddit"],["Threads","/conversations#threads"]];
+const legal = [["Privacy policy","/privacy"],["Terms and conditions","/terms"],["Sitemap","/sitemap"]];
+
+const Links = ({ items }) => items.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>);
 
 export default function Footer() {
   return (
-    <footer className="footer footer-editorial">
-      <div className="footer-editorial-top">
-        <div className="footer-brand-panel">
-          <a href="/" className="logo footer-editorial-logo" aria-label="Vasanani Rugs home">
-            <span className="logo-main">Vasanani</span><span className="logo-sub">Rugs</span>
-          </a>
-          <span className="footer-brand-rule" aria-hidden="true" />
-          <p>Considered design.<br />Timeless comfort.<br />A rug for the way you live.</p>
-          <a className="footer-brand-link" href="/about">Discover our story <span aria-hidden="true">↗</span></a>
-          <span className="footer-brand-mark" aria-hidden="true">V<span>R</span></span>
-        </div>
-        <div className="footer-editorial-content">
-          <div className="footer-editorial-heading">
-            <div>
-              <span className="footer-eyebrow">THE VASANANI DIRECTORY</span>
-              <h2>Find your <em>way</em> around.</h2>
-            </div>
-            <p>From choosing the right weave to caring for the one you love, everything is a little closer here.</p>
-          </div>
-          <nav className="footer-editorial-links" aria-label="All website links">
-            {groups.map(group => (
-              <section className="footer-editorial-group" key={group.number}>
-                <h3><span>{group.number}</span>{group.title}</h3>
-                <ul>{group.links.map(([label, href]) => <li key={href + label}><a href={href}>{label}<span aria-hidden="true">↗</span></a></li>)}</ul>
-              </section>
-            ))}
-          </nav>
-        </div>
+    <footer className="vf">
+      <div className="vf-dome">
+        <a href="/" className="vf-logo" aria-label="Vasanani Rugs home">Vasanani <span>Rugs</span></a>
+        <h2>Find the rug for your room.</h2>
+        <p>Tell us about your room and we’ll help with size, weave and colour.</p>
+        <a className="vf-btn" href="/contact">Talk to our team</a>
       </div>
-      <div className="footer-contact-band">
-        <div><span className="footer-eyebrow">A LITTLE HELP GOES A LONG WAY</span><h2>Not sure where to start?</h2></div>
-        <p>Tell us about your room, your ideas or the details you have in mind. We’ll help you take it from there.</p>
-        <a href="/contact">Talk to our team <span aria-hidden="true">↗</span></a>
+
+      <nav className="vf-menus" aria-label="Footer">
+        {menus.map(([title, links]) => (
+          <section key={title}>
+            <h3>{title}</h3>
+            <ul><Links items={links} /></ul>
+          </section>
+        ))}
+      </nav>
+
+      <div className="vf-row">
+        <h3>About Vasanani</h3>
+        <ul className="vf-pills"><Links items={company} /></ul>
       </div>
-      <div className="footer-social-decks" aria-label="Connect with Vasanani Rugs">
-        <div className="footer-social-row">
-          <span className="footer-social-label">// Portfolio Decks:</span>
-          <nav aria-label="Portfolio platforms">
-            <a href="/portfolio#pinterest">Pinterest <span aria-hidden="true">↗</span></a>
-            <a href="/portfolio#instagram">Instagram <span aria-hidden="true">↗</span></a>
-            <a href="/portfolio#houzz">Houzz <span aria-hidden="true">↗</span></a>
-            <a href="/portfolio#linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
-            <a href="/portfolio#facebook">Facebook <span aria-hidden="true">↗</span></a>
-          </nav>
-        </div>
-        <div className="footer-social-row">
-          <span className="footer-social-label">// Conversations:</span>
-          <nav aria-label="Conversation platforms">
-            <a href="/conversations#whatsapp">WhatsApp <span aria-hidden="true">↗</span></a>
-            <a href="/conversations#telegram">Telegram <span aria-hidden="true">↗</span></a>
-            <a href="/conversations#x">X <span aria-hidden="true">↗</span></a>
-            <a href="/conversations#reddit">Reddit <span aria-hidden="true">↗</span></a>
-            <a href="/conversations#threads">Threads <span aria-hidden="true">↗</span></a>
-          </nav>
-        </div>
+      <div className="vf-row">
+        <h3>Follow and chat</h3>
+        <ul className="vf-pills vf-social"><Links items={socials} /></ul>
       </div>
-      <div className="footer-editorial-bottom">
+
+      <div className="vf-bottom">
         <p>© {new Date().getFullYear()} Vasanani Rugs. All rights reserved.</p>
-        <span>Made for spaces that feel like yours.</span>
-        <a href="#top" onClick={e => { e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); }}>Back to top ↑</a>
+        <ul><Links items={legal} /></ul>
+        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Back to top ↑</button>
       </div>
+      <div className="vf-fringe" aria-hidden="true" />
     </footer>
   );
 }

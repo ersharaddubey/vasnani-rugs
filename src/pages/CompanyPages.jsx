@@ -103,7 +103,7 @@ export function Wholesale() {
 }
 
 export function Gallery() {
-  const picks = products.slice(0, 8);
+  const picks = products.slice(0, 9);
   return (
     <Page eyebrow="Visual library" title="Rug gallery" intro="A closer look at texture, pattern scale and colour. Open any piece for construction details, or filter the full shop by room and weave.">
       <div className="gallery-grid">
