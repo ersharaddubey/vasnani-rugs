@@ -1,0 +1,17 @@
+.sg .sg-intro { max-width: 640px; margin: 0 auto 24px; text-align: center; line-height: 1.7; color: var(--color-secondary); }
+.sg-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.sg-nav a { padding: 8px 18px; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-ink); text-decoration: none; }
+.sg-room { margin: 56px 0; text-align: center; scroll-margin-top: 140px; }
+.sg-room h2 { margin: 0 0 8px; font: 500 2rem var(--font-display); }
+.sg-room > p { margin: 0 auto 24px; max-width: 620px; color: var(--color-muted); line-height: 1.6; }
+.sg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+.sg-card { display: flex; flex-direction: column; align-items: center; padding: 20px 16px; border: 1px solid var(--color-border); }
+.sg-card h3 { margin: 0; font-size: 1.05rem; color: var(--color-ink); }
+.sg-card svg { width: 100%; height: auto; margin: 8px 0; }
+.sg-card b { font-size: 1.15rem; color: var(--color-primary); }
+.sg-card span { font-size: .9rem; color: var(--color-muted); }
+.sg-rug { fill: var(--color-paper-deep); stroke: var(--color-gold); stroke-width: 3; }
+.sg-rug-line { fill: none; stroke: var(--color-gold); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.sg-f { fill: var(--color-accent-light); }
+.sg-d { fill: var(--color-primary); }
+.sg-t { fill: var(--color-surface); stroke: var(--color-gold); stroke-width: 2.5; }
