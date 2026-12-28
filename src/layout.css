@@ -80,5 +80,13 @@ body .pp-gallery{grid-template-columns:minmax(0,1fr)}
 
 /* QA fixes: readable announcement, hidden closed menu, touch targets */
 .announcement-inner span { white-space: normal; }
-@media (max-width: 800px) { .header .nav:not(.open) { visibility: hidden; } }
+@media (max-width: 768px) {
+  /* backdrop-filter would trap the fixed menu inside the 72px header */
+  body .header { backdrop-filter: none; }
+  .header .nav:not(.open) { visibility: hidden; }
+  .header.scrolled .nav { top: var(--header-h); }
+  /* lock scroll on <html>: locking <body> breaks the sticky header */
+  body.menu-is-open { overflow: visible; }
+  html:has(body.menu-is-open) { overflow: hidden; }
+}
 .pp .pp-qty button { min-width: 44px; min-height: 44px; }
