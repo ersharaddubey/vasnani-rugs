@@ -50,9 +50,14 @@ export default function ShopPage({ path }) {
 
   return (
     <main className="sp">
-      <div className="sp-head">
-        <h1>{path === "/search" ? "Search rugs" : "Our Handmade Rugs"}</h1>
-      </div>
+      <header className="sp-hero">
+        <div>
+          <h1>{path === "/search" ? "Search rugs" : "Rugs woven by hand, chosen for your room"}</h1>
+          <p>Filter by size, colour, material and weave.</p>
+          <a href="/size-guide">Find your size</a>
+        </div>
+        {products.slice(0, 3).map((p) => <a key={p.id} href={`/product/${p.id}`}><img src={p.image} alt={p.name} /><span>{p.name}</span></a>)}
+      </header>
       <div className="sp-body">
         <aside>
           <button type="button" className="sp-filter-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>FILTER BY {chips.length > 0 && `(${chips.length})`}</button>

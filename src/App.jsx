@@ -122,5 +122,5 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
   if (path === "/admin") return <div className="app admin-app"><RouteView /></div>;
-  return <div className="app"><AnnouncementBar /><Header />{!/^\/(cart|checkout|payment-status|account|product\/)/.test(path) && <PageSlider key={path} path={path} />}<RouteView />{!/^\/($|cart|checkout|payment-status)/.test(path) && <PageBoxes path={path} />}<Footer /></div>;
+  return <div className="app"><AnnouncementBar /><Header />{!/^\/(cart|checkout|payment-status|account|shop|product\/)/.test(path) && <PageSlider key={path} path={path} />}<RouteView />{!/^\/($|cart|checkout|payment-status)/.test(path) && <PageBoxes path={path} />}<Footer /></div>;
 }
