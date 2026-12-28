@@ -42,17 +42,13 @@ docs/                 # GitHub Pages build output (auto-published)
 - Home, Shop (filters), Product detail, Cart, Checkout
 - Guides: materials, weaving, placement, styles, glossary, buying
 - About, Contact, Shipping, FAQs, Legal
-- **Admin panel** at `/admin` — product CRUD (browser localStorage)
+- Dev-only admin panel at `/admin` — product CRUD (browser localStorage)
 - Cashfree payment flow via separate `server/`
 
-## Admin panel
+## Admin panel (local development only)
 
-1. Open `/admin` on the site.
-2. Password (demo): `vasanani2026`
-3. Add / edit / delete products. Changes persist in the browser via `localStorage`.
-4. “Reset defaults” clears overrides and reloads the built-in catalogue.
-
-> Note: Admin edits are local to the visitor’s browser. For production, wire the same UI to a database API on `server/`.
+`/admin` is available only with `npm run dev`; it is not part of the production build.
+Its edits are saved in that browser's `localStorage`. It has no server-side authentication, so do not enable it in production.
 
 ## Build & Deploy
 
@@ -73,4 +69,5 @@ GitHub Pages is static, so `server/` must be hosted separately (Render, Railway,
 2. Run `npm install`, then `cd server && npm install && npm start`.
 3. In GitHub: Settings → Secrets and variables → Actions → Variables, set `VITE_API_URL` to the server URL, then rerun the workflow.
 4. In Cashfree set the webhook to `https://YOUR-SERVER/api/cashfree/webhook` and whitelist your website domain.
-5. After sandbox testing, switch to live keys and `CASHFREE_ENV=production`.
+5. Set `MONGO_URL` on the server so orders and payment events are saved.
+6. After sandbox testing, switch to live keys and `CASHFREE_ENV=production`.

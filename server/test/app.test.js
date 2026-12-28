@@ -42,3 +42,25 @@ test('rejects split lines over the limit and non-string fields', async () => {
       assert.equal((await post(`${base}/api/orders`, body)).status, 400);
   });
 });
+
+test('order is saved, webhook is recorded, status is rate limited', async () => {
+  const saved = [], paid = [];
+  let fail = false;
+  const options = { env, fetchImpl: async () => Response.json({ payment_session_id: 's', order_status: 'ACTIVE' }),
+    saveOrder: async (o) => { if (fail) throw new Error('db down'); saved.push(o); },
+    recordPayment: async (id, e) => { if (fail) throw new Error('db down'); paid.push([id, e]); } };
+  await run(options, async (base) => {
+    const order = () => post(`${base}/api/orders`, { items: [{ id: 1, qty: 1 }], customer });
+    assert.equal((await order()).status, 201);
+    assert.equal(saved[0].amount, 48000);
+    const body = JSON.stringify({ type: 'PAYMENT_SUCCESS_WEBHOOK', data: { order: { order_id: saved[0].orderId }, payment: { cf_payment_id: 7, payment_status: 'SUCCESS', payment_amount: 48000 } } });
+    const hook = () => post(`${base}/api/cashfree/webhook`, body, { 'x-webhook-timestamp': '1', 'x-webhook-signature': crypto.createHmac('sha256', 'secret').update('1' + body).digest('base64') });
+    assert.equal((await hook()).status, 200);
+    assert.equal(paid[0][1].status, 'SUCCESS');
+    fail = true;
+    assert.equal((await order()).status, 502);
+    assert.equal((await hook()).status, 500);
+    for (let n = 0; n < 30; n++) await fetch(`${base}/api/orders/VR_1_abcdef12`);
+    assert.equal((await fetch(`${base}/api/orders/VR_1_abcdef12`)).status, 429);
+  });
+});

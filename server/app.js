@@ -6,7 +6,7 @@ import { ownSize, priceFor } from '../src/data/sizes.js';
 const API_VERSION = '2025-01-01';
 const clean = (v) => (typeof v === 'string' ? v.trim() : '');
 
-export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = null } = {}) {
+export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = null, saveOrder = null, recordPayment = null } = {}) {
   const mode = env.CASHFREE_ENV === 'production' ? 'production' : 'sandbox';
   const host = mode === 'production' ? 'https://api.cashfree.com/pg' : 'https://sandbox.cashfree.com/pg';
   const site = clean(env.SITE_URL).replace(/\/$/, '');
@@ -22,15 +22,19 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
     if (site) res.set({ 'Access-Control-Allow-Origin': new URL(site).origin, 'Access-Control-Allow-Headers': 'Content-Type, x-admin-key', Vary: 'Origin' });
     return req.method === 'OPTIONS' ? res.sendStatus(204) : next();
   });
-  const hits = new Map();
-  const limit = (req, res, next) => {
-    const now = Date.now();
-    if (hits.size > 5000) hits.clear();
-    const recent = (hits.get(req.ip) || []).filter((t) => now - t < 60000);
-    if (recent.length >= 10) return res.status(429).json({ error: 'Too many requests. Try again in a minute.' });
-    hits.set(req.ip, [...recent, now]);
-    next();
+  const limiter = (max) => {
+    const hits = new Map();
+    return (req, res, next) => {
+      const now = Date.now();
+      if (hits.size > 5000) hits.clear();
+      const recent = (hits.get(req.ip) || []).filter((t) => now - t < 60000);
+      if (recent.length >= max) return res.status(429).json({ error: 'Too many requests. Try again in a minute.' });
+      hits.set(req.ip, [...recent, now]);
+      next();
+    };
   };
+  const limit = limiter(10);
+  const statusLimit = limiter(30);
 
   app.post('/api/orders', limit, async (req, res) => {
     if (!ready) return res.status(503).json({ error: 'Online payment is not configured yet.' });
@@ -66,11 +70,13 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
       }) });
       const data = await r.json();
       if (!r.ok || !data.payment_session_id) { console.error('Cashfree order failed', r.status, data.code, data.message); return res.status(502).json({ error: 'Could not start the payment. Please try again.' }); }
+      // Save before the customer can pay, so no payment exists without a record.
+      if (saveOrder) await saveOrder({ orderId, amount, items: lines, customer: { name, email, phone, address, pincode } });
       res.status(201).json({ orderId, paymentSessionId: data.payment_session_id, mode, amount });
-    } catch (e) { console.error(e.message); res.status(502).json({ error: 'Payment gateway is unreachable. Please try again.' }); }
+    } catch (e) { console.error(e.message); res.status(502).json({ error: 'Could not start the payment. Please try again.' }); }
   });
 
-  app.get('/api/orders/:id', async (req, res) => {
+  app.get('/api/orders/:id', statusLimit, async (req, res) => {
     if (!ready) return res.status(503).json({ error: 'Payment not configured.' });
     if (!/^VR_\d+_[a-f0-9]{8}$/.test(req.params.id)) return res.status(400).json({ error: 'Invalid order ID.' });
     try {
@@ -81,13 +87,18 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
     } catch { res.status(502).json({ error: 'Payment gateway is unreachable.' }); }
   });
 
-  app.post('/api/cashfree/webhook', (req, res) => {
+  app.post('/api/cashfree/webhook', async (req, res) => {
     const ts = req.get('x-webhook-timestamp') || '';
     const given = Buffer.from(req.get('x-webhook-signature') || '');
     const expected = Buffer.from(crypto.createHmac('sha256', env.CASHFREE_SECRET_KEY || '').update(ts + (req.rawBody || '')).digest('base64'));
     if (!env.CASHFREE_SECRET_KEY || given.length !== expected.length || !crypto.timingSafeEqual(given, expected)) return res.sendStatus(401);
-    console.log('Cashfree webhook', req.body?.type, req.body?.data?.order?.order_id, req.body?.data?.payment?.payment_status);
-    res.sendStatus(200);
+    const { type, data: { order, payment } = {} } = req.body || {};
+    console.log('Cashfree webhook', type, order?.order_id, payment?.payment_status);
+    try {
+      if (recordPayment && typeof order?.order_id === 'string')
+        await recordPayment(order.order_id, { type: clean(type), paymentId: String(payment?.cf_payment_id ?? ''), status: clean(payment?.payment_status), amount: Number(payment?.payment_amount) || 0 });
+      res.sendStatus(200);
+    } catch (e) { console.error(e.message); res.sendStatus(500); } // non-200: Cashfree retries
   });
 
   app.post('/api/enquiries', limit, async (req, res) => {
