@@ -34,7 +34,6 @@ export default function ShopPage({ path }) {
   const [sort, setSort] = useState("");
   const [more, setMore] = useState(false);
   const [open, setOpen] = useState(false);
-  const [readMore, setReadMore] = useState(false);
   const [liked, setLiked] = useState(() => { try { return JSON.parse(localStorage.getItem("vasnani-wishlist")) || []; } catch { return []; } });
 
   const toggle = (key, v) => setPicked((s) => ({ ...s, [key]: s[key]?.includes(v) ? s[key].filter((x) => x !== v) : [...(s[key] || []), v] }));
@@ -51,10 +50,7 @@ export default function ShopPage({ path }) {
   return (
     <main className="sp">
       <div className="sp-head">
-        <p className="sp-crumbs"><a href="/">Home</a> / <span>Rugs</span></p>
-        <h1>{path === "/search" ? "Search rugs" : "Our Rugs"}</h1>
-        <p>Handmade rugs in wool, silk, cotton and more.{readMore && " Explore hand knotted, hand tufted, hand loom and flat weave pieces. Filter by size, colour, material, price and style, and ask us for custom sizes."}</p>
-        <button type="button" className="sp-link" onClick={() => setReadMore(!readMore)}>{readMore ? "Read Less" : "Read More"}</button>
+        <h1>{path === "/search" ? "Search rugs" : "Our Handmade Rugs"}</h1>
       </div>
       <div className="sp-body">
         <aside>
