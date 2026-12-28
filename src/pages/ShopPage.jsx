@@ -1,3 +1,4 @@
+import { Story } from "../components/OrderKit";
 import { useState } from "react";
 import { products } from "../data/products";
 import { money } from "../lib/store";
@@ -105,6 +106,7 @@ export default function ShopPage({ path }) {
           {!list.length && <p>No rugs match these filters. <button type="button" className="sp-link" onClick={clear}>Clear all filters</button></p>}
         </section>
       </div>
-    </main>
+    <div className="order"><Story image={4} title="Not sure which rug fits?">Tell us your room size and colours. <a href="/contact">Ask for advice</a></Story></div>
+</main>
   );
 }

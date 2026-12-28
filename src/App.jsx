@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import AnnouncementBar from "./components/AnnouncementBar";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -12,7 +12,7 @@ import Shop from "./pages/ShopPage";
 import { Checkout, PaymentStatus } from "./pages/PaymentPages";
 import { BASE, navigate } from "./lib/store";
 import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap, RugMaterials, WeavingTechniques, RugBuyingGuide, RugPlacement, RugStyles, RugGlossary, Sustainability, InteriorDesignGuide } from "./pages/AdditionalPages";
-import AdminPage from "./pages/AdminPage";
+const AdminPage = lazy(() => import("./pages/AdminPage"));
 
 function RouteView() {
   const getRoutePath = () => window.location.pathname.slice(BASE.length).replace(/\/+$/, "") || "/";
@@ -88,7 +88,7 @@ function RouteView() {
   if (path === "/conversations") return <Conversations />;
   if (path === "/rug-resources") return <RugResources />;
   if (path === "/privacy" || path === "/terms") return <Legal {...ctx} />;
-  if (path === "/admin") return <AdminPage />;
+  if (path === "/admin") return <Suspense fallback={<p>Loading…</p>}><AdminPage /></Suspense>;
   if (path === "/") return <Home />;
   return <main className="store-page"><div className="store-heading"><h1>Page not found</h1></div><p><a href="/">Back to home</a></p></main>;
 }

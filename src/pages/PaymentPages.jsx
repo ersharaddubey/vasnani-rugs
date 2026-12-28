@@ -1,3 +1,4 @@
+import { Steps, Story, Ticket } from "../components/OrderKit";
 import { useEffect, useState } from "react";
 import { API, money, readCart, writeCart, cartRows } from "../lib/store";
 
@@ -8,7 +9,7 @@ const loadSdk = () => new Promise((resolve, reject) => {
   const s = document.createElement("script");
   s.src = "https://sdk.cashfree.com/js/v3/cashfree.js";
   s.onload = () => resolve(window.Cashfree);
-  s.onerror = () => { s.remove(); reject(new Error("Payment window load nahi hui. Please try again.")); };
+  s.onerror = () => { s.remove(); reject(new Error("The payment window did not load. Please try again.")); };
   document.head.appendChild(s);
 });
 
@@ -30,14 +31,11 @@ export function Checkout() {
       const result = await Cashfree({ mode: data.mode }).checkout({ paymentSessionId: data.paymentSessionId, redirectTarget: "_self" });
       if (result?.error) throw new Error(result.error.message);
     } catch (err) {
-      setError(err.message === "Failed to fetch" ? "Payment server se connection nahi ho paaya." : err.message);
+      setError(err.message === "Failed to fetch" ? "Could not connect to the payment server." : err.message);
       setBusy(false);
     }
   };
-  return <Page title="Checkout">
-    <h2>Order summary</h2>
-    {rows.map((i) => <p key={i.id}>{i.product.name} × {i.qty} — {money(i.product.price * i.qty)}</p>)}
-    <h3>Items total: {money(total)}</h3>
+  return <main className="order"><Steps at={1} /><h1>Delivery details</h1><div className="order-grid"><div>
     <form className="contact-form" onSubmit={pay}>
       <label>Full name<input name="name" required minLength="2" maxLength="100" autoComplete="name" /></label>
       <label>Email<input name="email" type="email" required maxLength="100" autoComplete="email" /></label>
@@ -46,9 +44,8 @@ export function Checkout() {
       <label>PIN code<input name="pincode" required pattern="[1-9][0-9]{5}" maxLength="6" inputMode="numeric" autoComplete="postal-code" /></label>
       <button className="btn-primary" disabled={busy}>{busy ? "Please wait…" : "Pay securely with Cashfree"}</button>
       {error && <p role="alert">{error} <a href="/contact?subject=Order%20enquiry">Send an order enquiry instead</a>.</p>}
-    </form>
-    <p>Please read the <a href="/shipping-returns">shipping &amp; returns</a> and <a href="/terms">terms</a> before paying.</p>
-  </Page>;
+    </form>    <p>Please read the <a href="/shipping-returns">shipping &amp; returns</a> and <a href="/terms">terms</a> before paying.</p>
+  </div><div><Ticket rows={rows} /><Story image={3} title="Paying with Cashfree">The next step opens Cashfree’s payment window. Keep your order ID for tracking.</Story></div></div></main>;
 }
 
 export function PaymentStatus() {
@@ -72,6 +69,7 @@ export function PaymentStatus() {
     UNKNOWN: "We could not verify this payment. If money was debited, contact us with your order ID.",
   }[state.status] || "This order was not paid.";
   return <Page title="Payment status">
+    <Steps at={2} />
     <p role="status">{text}</p>
     {id && <p>Order ID: <b>{id}</b>{state.amount ? ` · ${money(state.amount)}` : ""}</p>}
     {id && state.status !== "PAID" && <button className="btn-outline" type="button" onClick={() => setTries((t) => t + 1)}>Check again</button>}

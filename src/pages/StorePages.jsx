@@ -1,3 +1,4 @@
+import { Steps, Story, Ticket } from "../components/OrderKit";
 import { useState } from "react";
 import { products, rooms, weaves } from "../data/products";
 
@@ -73,11 +74,11 @@ export function Contact() {
 }
 
 export function Cart() {
- const [items,setItems]=useState(readCart);
- const update=next=>{setItems(next);writeCart(next);};
- const rows=cartRows(items);
- const total=rows.reduce((s,i)=>s+i.product.price*i.qty,0);
- return wrap("Your selection","Shopping cart",rows.length?<><div className="cart-list">{rows.map(i=><div className="cart-row" key={i.id}><img src={i.product.image} alt={i.product.name}/><div><b>{i.product.name}</b><p>{money(i.product.price)}</p><label>Qty <input type="number" min="1" max={i.product.unique?1:10} value={i.qty} onChange={e=>update(items.map(x=>x.id===i.id?{...x,qty:Math.min(i.product.unique?1:10,Math.max(1,Math.floor(Number(e.target.value))||1))}:x))}/></label></div><b>{money(i.product.price*i.qty)}</b><button type="button" onClick={()=>update(items.filter(x=>x.id!==i.id))}>Remove</button></div>)}</div><div className="cart-total"><h2>Total: {money(total)}</h2><a className="btn-primary" href="/checkout">Proceed to checkout</a></div></>:<p>Your cart is empty. <a href="/shop">Explore rugs</a>.</p>);
+  const [items, setItems] = useState(readCart);
+  const update = (next) => { setItems(next); writeCart(next); };
+  const rows = cartRows(items);
+  if (!rows.length) return <main className="order"><h1>Your bag is empty</h1><Story image={1} title="Find your first rug">Browse by size, colour and weave. <a href="/shop">Shop rugs</a></Story></main>;
+  return <main className="order"><Steps at={0} /><h1>Your bag</h1><div className="order-grid"><div>{rows.map((i) => <article className="bag-item" key={i.id}><img src={i.product.image} alt={i.product.name} /><div><h3>{i.product.name}</h3><p>{money(i.product.price)}</p><label>Quantity <select value={i.qty} onChange={(e) => update(items.map((x) => x.id === i.id ? { ...x, qty: Number(e.target.value) } : x))}>{Array.from({ length: i.product.unique ? 1 : 10 }, (_, n) => <option key={n + 1}>{n + 1}</option>)}</select></label><button type="button" className="link" onClick={() => update(items.filter((x) => x.id !== i.id))}>Remove</button></div><b>{money(i.product.price * i.qty)}</b></article>)}</div><div><Ticket rows={rows}><a className="btn-primary" href="/checkout">Add delivery details</a></Ticket><Story image={2} title="Check the size first">Mark the rug’s outline on your floor with tape. <a href="/size-guide">Size guide</a></Story></div></div></main>;
 }
 
 export function SizeGuide() {
