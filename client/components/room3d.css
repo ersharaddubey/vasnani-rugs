@@ -1,0 +1,10 @@
+.r3d-stage { position: relative; width: 100%; aspect-ratio: 900 / 600; overflow: hidden; border-radius: 6px; background: #e9e2d6; }
+.r3d-camera { position: absolute; left: 0; top: 0; width: 900px; height: 600px; transform-origin: 0 0; perspective: 1500px; perspective-origin: 450px 200px; }
+.r3d-world { position: absolute; left: 450px; top: 360px; transform-style: preserve-3d; }
+.r3d-world i { position: absolute; left: 0; top: 0; display: block; }
+.r3d-floor { width: 2200px; height: 2200px; margin: -1100px 0 0 -1100px; background: repeating-linear-gradient(90deg, #d8c3a4 0 38px, #cdb593 38px 40px); }
+.r3d-wall { width: 2200px; height: 300px; margin: -150px 0 0 -1100px; background: linear-gradient(#f3eee6, #e6ded1); }
+.r3d-rug { overflow: hidden; box-shadow: 0 0 14px rgba(40, 30, 20, .45); }
+.pp-preview .pp-stage .r3d-rug img { position: absolute; left: 50%; top: 50%; display: block; max-width: none; margin: 0; border-radius: 0; object-fit: cover; aspect-ratio: auto; }
+.r3d-turn { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; font-size: .85rem; color: var(--color-muted); }
+.r3d-turn input { width: min(320px, 60%); accent-color: var(--color-accent); }

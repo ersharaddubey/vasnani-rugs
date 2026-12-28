@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { cm, priceFor } from "../data/sizes";
 import { Plan, ROOMS } from "./RoomPlan";
+import Room3D from "./Room3D";
 
 // Free Unsplash License photos. A room without an entry shows only the size layout.
 const ROOM_PHOTOS = {
@@ -17,10 +18,13 @@ const START = { "Living Room": "living", "Dining Room": "dining", Bedroom: "bedr
 export default function RoomPreview({ product, onPickSize }) {
   const [roomId, setRoomId] = useState(START[product.category] || "living");
   const [index, setIndex] = useState(0);
-  const [layout, setLayout] = useState(false);
+  const [view, setView] = useState("room");
   const photo = ROOM_PHOTOS[roomId];
   const room = ROOMS.find((r) => r.id === roomId);
   const [title, size, furniture, offset] = room.items[index] || room.items[0];
+  // Area rugs lie with the long side across; a bedside runner lies along the bed.
+  const [short, long] = cm(size).replace(" cm", "").split(" × ").map(Number);
+  const [width, depth] = offset ? [short, long] : [long, short];
   return (
     <>
       <h2>See this rug in your room</h2>
@@ -28,19 +32,21 @@ export default function RoomPreview({ product, onPickSize }) {
       <p>{room.tip}</p>
       <div className="pp-preview">
         <div className="pp-stage">
-          {photo && <div className="pp-tabs"><button type="button" aria-pressed={!layout} onClick={() => setLayout(false)}>Room photo</button><button type="button" aria-pressed={layout} onClick={() => setLayout(true)}>Size layout</button></div>}
-          {photo && !layout ? <figure>
+          <div className="pp-tabs">{[["room", "Room view"], ["top", "Top view"], ...(photo ? [["idea", "Inspiration photo"]] : [])].map(([id, name]) => <button type="button" key={id} aria-pressed={view === id} onClick={() => setView(id)}>{name}</button>)}</div>
+          {view === "top" && <Plan title={title} size={size} furniture={furniture} offset={offset} photo={product.image} fill />}
+          {view === "idea" && photo && <figure>
             <img src={`https://images.unsplash.com/photo-${photo[0]}?auto=format&fit=crop&w=1600&q=70`} alt={`${room.name} with a rug`} />
             <figcaption>Example room, not this rug. <a href={`https://unsplash.com/photos/${photo[1]}`} target="_blank" rel="noreferrer">Photo on Unsplash</a></figcaption>
-          </figure> : <Plan title={title} size={size} furniture={furniture} offset={offset} photo={product.image} fill />}
+          </figure>}
+          {(view === "room" || (view === "idea" && !photo)) && <Room3D room={room.id} index={index} rugWidth={width} rugDepth={depth} photo={product.image} label={`${product.name} in a ${room.name.toLowerCase()}, ${title}`} />}
         </div>
         <aside>
-          <div className="pp-options">{room.items.map(([name, ft], i) => <button type="button" key={name} aria-pressed={i === index} onClick={() => { setIndex(i); setLayout(true); }}><b>{name}</b><span>{ft} ft · {cm(ft)}</span></button>)}</div>
+          <div className="pp-options">{room.items.map(([name, ft], i) => <button type="button" key={name} aria-pressed={i === index} onClick={() => { setIndex(i); if (view === "idea") setView("room"); }}><b>{name}</b><span>{ft} ft · {cm(ft)}</span></button>)}</div>
           <figure><a href={product.image} target="_blank" rel="noreferrer"><img src={product.image} alt={product.name} /></a><figcaption>Actual photo: {product.name}</figcaption></figure>
           {priceFor(product, size) && <button type="button" className="pp-add" onClick={() => onPickSize(size)}>Choose {size} ft</button>}
         </aside>
       </div>
-      <p className="pp-note">The size layout is drawn to scale with this rug’s photo placed in it. <a href="/size-guide">Full size guide</a></p>
+      <p className="pp-note">Room and top views are to-scale illustrations with this rug’s photo placed in them; colours can differ on a real floor. <a href="/size-guide">Full size guide</a></p>
     </>
   );
 }
