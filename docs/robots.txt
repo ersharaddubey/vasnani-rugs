@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ersharaddubey.github.io/vasnani-rugs/sitemap.xml
