@@ -1,30 +1,8 @@
-// Public domain carpet photos from The Met (via Wikimedia Commons)
-const files = [
-  "The 'Simonetti' Carpet MET TP342E.jpg",
-  "Vase Carpet MET TP344.jpg",
-  "Carpet with Palm Trees, Ibexes, and Birds MET TP283B.jpg",
-  "Prayer Rug - Iran - 16th century - MET - Inventory number 17.120.124.jpg",
-  "'Lotto' Carpet MET wb-08.167.1.jpeg",
-  "Wagner Garden Carpet, Burrell Gollection.jpg",
-  "Carpet MET 118560.jpg",
-  "Carpet MET 127692.jpg",
-  "Carpet MET 127693.jpg",
-  "Carpet MET 130797.jpg",
-  "Carpet MET 151771.jpg",
-  "Carpet MET 204610.jpg",
-];
+// Unsplash photos, cropped by Unsplash to the ratio each layout uses
+const url = (id, w, h) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&crop=entropy&w=${w}&h=${h}&q=70`;
 
-const url = (name, width = 600) =>
-  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name)}?width=${width}`;
-
-export const photos = files.map((f) => url(f, 600));
-export const banners = [
-  url("Carpet - Iran - 16th century - MET - Inventory number 17.120.127.jpg", 1600),
-  url("Carpet MET DT5454.jpg", 1600),
-  url("The 'Simonetti' Carpet MET TP342E.jpg", 1600),
-  url("Vase Carpet MET TP344.jpg", 1600),
-  url("Carpet with Palm Trees, Ibexes, and Birds MET TP283B.jpg", 1600),
-];
+export const photos = ['1600166898405-da9535204843', '1693578616322-c8abe6c7393d', '1695632953654-78815eee7296', '1534889156217-d643df14f14a', '1572123979839-3749e9973aba', '1606885118474-c8baf907e998', '1594040226829-7f251ab46d80', '1603913996638-c01100417b4a', '1608724553456-89e963624dbb', '1671576563965-23993d69eb17', '1616395442106-1b927fee41cd', '1621700052663-f1170e9b26ec'].map((id) => url(id, 800, 1000));
+export const banners = ['1698936061086-2bf99c7b9fc5', '1714926618653-39de3cf5b691', '1572427734891-5592aae758b2', '1600166898405-da9535204843', '1693578616322-c8abe6c7393d'].map((id) => url(id, 1600, 900));
 
 export const products = [
   {

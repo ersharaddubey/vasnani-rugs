@@ -55,3 +55,18 @@
 }
 .sp .sp-grid .sp-photo,.sp .sp-grid .sp-photo a{display:block;margin:0;padding:0;height:auto;aspect-ratio:auto}
 .sp .sp-grid .sp-photo img{display:block;width:100%!important;height:auto!important;max-height:none;margin:0}
+
+/* no more cut-off photos: keep each frame at the photo's own ratio */
+body .slider,body .slider-home{border-radius:0}
+body .slider{height:auto;min-height:0;aspect-ratio:16/7}
+body .slider-home{aspect-ratio:16/8;max-height:calc(100svh - 110px)}
+body .lm-strip img{height:auto;aspect-ratio:4/5;border-radius:0}
+body .lm-card i{display:none}
+body .lm-card{border-radius:0;box-shadow:none}
+body .lm-card img,body .lm-rooms img{aspect-ratio:4/3;height:auto;border-radius:0}
+body .store-page img{border-radius:0}
+body .vh .vh-rooms a img,body .room-card img{height:auto;aspect-ratio:4/5}
+body .sp-grid .sp-photo img,body .box img,body .pp-card img,body .product-image-wrap img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover!important;padding:0}
+body .pp-main img{object-fit:contain!important;height:auto;max-height:80vh}
+@media(max-width:760px){body .slider,body .slider-home{aspect-ratio:auto;height:480px}body .slider:not(.slider-home){height:320px}}
+body [class^="lm"] img,body [class*=" lm"] img{border-radius:0!important;clip-path:none!important}
