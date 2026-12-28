@@ -2,15 +2,10 @@ import { useEffect, useState } from "react";
 import { products } from "../data/products";
 import { money, navigate, readCart, writeCart } from "../lib/store";
 import { cm, ownSize, priceFor, sizeGroups, sqft } from "../data/sizes";
+import RoomPreview from "../components/RoomPreview";
 import "./product.css";
 
 const ask = (text) => "/contact?subject=" + encodeURIComponent(text);
-const guides = {
-  "Living Room": ["Put at least the front legs of the sofa and chairs on the rug, and leave some floor showing at the walls (about 45 cm or more).", [["5×8", "Small room"], ["8×10", "Medium room"], ["9×12", "Large room"]]],
-  "Dining Room": ["Let the rug run at least 60 cm past every side of the table, so chairs stay on it when pulled out.", [["5×8", "4 chairs"], ["8×10", "6 chairs"], ["9×12", "8 chairs"]]],
-  Bedroom: ["Run the rug under the lower part of the bed so it shows at both sides and the foot.", [["5×8", "Single bed"], ["8×10", "Queen bed"], ["9×12", "King bed"]]],
-  Hallway: ["Leave about 15 cm of floor on each side of a runner and check that doors open over it.", [["2.5×6", "Short passage"], ["2.5×8", "Medium passage"], ["2.5×12", "Long passage"]]],
-};
 const Fold = ({ title, children, open }) => <details className="pp-fold" open={open}><summary>{title}</summary><div>{children}</div></details>;
 const Card = ({ p }) => <a className="pp-card" href={`/product/${p.id}`}><img src={p.image} alt={p.name} loading="lazy" /><span>{p.name}</span><b>{money(p.price)}</b></a>;
 
@@ -18,7 +13,6 @@ export default function ProductPage({ path }) {
   const p = products.find((x) => x.id === Number(path.split("/")[2]));
   const [qty, setQty] = useState(1);
   const [pick, setPick] = useState("");
-  const [room, setRoom] = useState(guides[p?.category] ? p.category : "Living Room");
   const [recent] = useState(() => { try { return JSON.parse(localStorage.getItem("vasnani-recent")) || []; } catch { return []; } });
   useEffect(() => {
     if (!p) return;
@@ -80,13 +74,8 @@ export default function ProductPage({ path }) {
         </div>
       </div>
       <section className="pp-guide" id="size-guide">
-        <div className="pp-wrap pp-two">
-          <div>
-            <b>Rug Size Guide</b>
-            <div className="pp-tabs">{Object.keys(guides).map((r) => <button type="button" key={r} aria-pressed={room === r} onClick={() => setRoom(r)}>{r}</button>)}</div>
-            <h2>{room} Rug Size</h2><p>{guides[room][0]}</p><p>Before ordering, mark the size on your floor with tape. <a href="/size-guide">Full size guide</a></p>
-          </div>
-          <div className="pp-plans">{guides[room][1].map(([size, use], i) => <figure key={size}><i style={{ width: `${45 + i * 20}%` }} /><figcaption>{size} ft · {use}</figcaption></figure>)}</div>
+        <div className="pp-wrap">
+          <RoomPreview key={p.id} product={p} onPickSize={(size) => { setPick(size); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
         </div>
       </section>
       <div className="pp-wrap">
