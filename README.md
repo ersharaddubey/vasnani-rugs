@@ -24,7 +24,7 @@ Open http://localhost:5173
 ## Project Structure
 
 ```
-src/
+client/
 ├── components/       # AnnouncementBar, Header, Footer, ProductCard
 ├── pages/            # Home, Shop, Product, Cart, guides, Admin
 ├── data/products.js  # Catalogue + localStorage override helpers

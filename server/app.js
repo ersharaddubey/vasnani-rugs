@@ -1,7 +1,7 @@
 import express from 'express';
 import crypto from 'node:crypto';
-import { products } from '../src/data/products.js';
-import { ownSize, priceFor } from '../src/data/sizes.js';
+import { products } from '../client/data/products.js';
+import { ownSize, priceFor } from '../client/data/sizes.js';
 
 const API_VERSION = '2025-01-01';
 const clean = (v) => (typeof v === 'string' ? v.trim() : '');

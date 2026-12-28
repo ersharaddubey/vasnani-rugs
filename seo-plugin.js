@@ -1,6 +1,6 @@
 import fs from "node:fs";
-import { meta } from "./src/data/meta.js";
-import { products } from "./src/data/products.js";
+import { meta } from "./client/data/meta.js";
+import { products } from "./client/data/products.js";
 
 // Writes a real HTML file per page (so GitHub Pages answers 200), plus sitemap.xml and robots.txt.
 export default function seo(base) {
