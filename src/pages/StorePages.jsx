@@ -3,7 +3,7 @@ import { useState } from "react";
 import { products, rooms, weaves } from "../data/products";
 
 import { getSiteContent } from "../lib/siteContent";
-import { API, money, readCart, writeCart, cartRows } from "../lib/store";
+import { API, money, readCart, writeCart, cartRows, whatsappUrl } from "../lib/store";
 const wrap = (eyebrow, title, children) => <main className="store-page"><div className="store-heading"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1></div>{children}</main>;
 const Info = ({title, children}) => <section className="info-section"><h2>{title}</h2>{children}</section>;
 
@@ -60,7 +60,9 @@ export function Contact() {
  const phones=[info.phone1,info.phone2].filter(Boolean);
  const digits=n=>n.replace(/\D/g,"");
  const subject=new URLSearchParams(window.location.search).get("subject")||"";
- const send=async e=>{e.preventDefault();const form=e.currentTarget;const f=Object.fromEntries(new FormData(form));setStatus("Sending…");
+ const send=async e=>{e.preventDefault();const form=e.currentTarget;const f=Object.fromEntries(new FormData(form));
+  if(!API){window.open(whatsappUrl(`Enquiry from ${f.name}\n${[f.email,f.phone].filter(Boolean).join(" / ")}\n${f.message}`),"_blank","noopener");setStatus("WhatsApp is opening with your message. Press send there to reach us.");return;}
+  setStatus("Sending…");
   try{const r=await fetch(`${API}/api/enquiries`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:f.name,contact:[f.email,f.phone].filter(Boolean).join(" / "),message:f.message})});if(!r.ok)throw new Error();form.reset();setStatus("Thank you. Your enquiry has been received.");}
   catch{setStatus("Your enquiry could not be sent. Please call, WhatsApp or email us using the details above.");}};
  return wrap("We are here to help","Contact Vasanani Rugs",<div className="text-page"><p>{info.intro}</p>
@@ -195,6 +197,7 @@ export function Legal({ path }) {
       {privacy ? (
         <>
           <p>This policy explains how Vasanani uses the information you give us.</p>
+          <Info title="Orders and enquiries on WhatsApp"><p>When a form opens WhatsApp, the details you typed are sent to us only when you press send, and WhatsApp’s own privacy terms apply.</p></Info>
           <Info title="Information we collect">
             <p>Your name, email, mobile number, delivery address and message when you order or enquire. Your cart is stored in your browser.</p>
           </Info>

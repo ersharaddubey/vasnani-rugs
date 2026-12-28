@@ -10,9 +10,11 @@ import { Collections, About, Contact, Cart, Legal, SizeGuide, CareInstructions, 
 import ProductDetail from "./pages/ProductPage";
 import Shop from "./pages/ShopPage";
 import { Checkout, PaymentStatus } from "./pages/PaymentPages";
+import { meta as pageTitles } from "./data/meta";
 import { BASE, navigate } from "./lib/store";
 import { Locations, CustomRugs, Wholesale, Gallery, Projects, Testimonials, Careers, Team, Infrastructure, Blog, OrderTracking, Payments, Sitemap, RugMaterials, WeavingTechniques, RugBuyingGuide, RugPlacement, RugStyles, RugGlossary, Sustainability, InteriorDesignGuide } from "./pages/AdditionalPages";
-const AdminPage = lazy(() => import("./pages/AdminPage"));
+// Admin has only a browser-side password, so it is left out of the public build.
+const AdminPage = import.meta.env.DEV ? lazy(() => import("./pages/AdminPage")) : null;
 
 function RouteView() {
   const getRoutePath = () => window.location.pathname.slice(BASE.length).replace(/\/+$/, "") || "/";
@@ -39,7 +41,7 @@ function RouteView() {
       "/interior-design-guide": ["Rug Specification Guide | Vasanani Rugs", "A practical rug specification checklist for designers, architects and project teams."],
       "/admin": ["Admin | Vasanani Rugs", "Product catalogue admin for Vasanani Rugs."]
     };
-    const pageMeta = pages[path] || ["Vasanani Rugs | Rugs for Your Space", "Explore the Vasanani Rugs collection, product information and customer guides."];
+    const pageMeta = pageTitles[path] || pages[path] || ["Vasanani Rugs | Rugs for Your Space", "Explore the Vasanani Rugs collection, product information and customer guides."];
     document.title = pageMeta[0];
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {
@@ -88,7 +90,7 @@ function RouteView() {
   if (path === "/conversations") return <Conversations />;
   if (path === "/rug-resources") return <RugResources />;
   if (path === "/privacy" || path === "/terms") return <Legal {...ctx} />;
-  if (path === "/admin") return <Suspense fallback={<p>Loading…</p>}><AdminPage /></Suspense>;
+  if (path === "/admin" && AdminPage) return <Suspense fallback={<p>Loading…</p>}><AdminPage /></Suspense>;
   if (path === "/") return <Home />;
   return <main className="store-page"><div className="store-heading"><h1>Page not found</h1></div><p><a href="/">Back to home</a></p></main>;
 }

@@ -10,7 +10,6 @@ const boxes = [
   ["/contact", "✉", "Talk to us", "1534889156217-d643df14f14a", "Call, WhatsApp or send an enquiry."],
 ];
 const strip = ["1572123979839-3749e9973aba", "1606885118474-c8baf907e998", "1671576563965-23993d69eb17", "1616395442106-1b927fee41cd", "1621700052663-f1170e9b26ec"];
-const steps = [["Discover", "Share your room and needs"], ["Select", "Choose size and weave, confirmed in writing"], ["Enjoy", "Lay it down at home"]];
 
 export default function PageBoxes({ path }) {
   const start = [...path].reduce((n, c) => n + c.charCodeAt(0), 0);
@@ -26,14 +25,6 @@ export default function PageBoxes({ path }) {
           <a className="lm-card" href={href} key={href}><i aria-hidden="true">{icon}</i><img src={u(image)} alt={title} loading="lazy" /><h3>{title}</h3><p>{text}</p><span>Learn more →</span></a>
         ))}
       </div>
-      <section className="lm-band">
-        <div className="lm-title"><span>Our process</span><h2>A simple process. <em>A lovely result.</em></h2></div>
-        <ol className="lm-wrap lm-steps">{steps.map(([t, d]) => <li key={t}><b>{t}</b>{d}</li>)}</ol>
-      </section>
-      <section className="lm-wrap lm-cta">
-        <div><h2>Let’s find your rug.</h2><p>Tell us about your room and we will help with size, weave and colour.</p></div>
-        <a href="/contact">Talk to us →</a>
-      </section>
     </div>
   );
 }

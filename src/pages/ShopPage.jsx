@@ -2,9 +2,10 @@ import { Story } from "../components/OrderKit";
 import { useState } from "react";
 import { products } from "../data/products";
 import { money } from "../lib/store";
+import { sizeGroups } from "../data/sizes";
 import "./shop.css";
 
-const size = (p) => p.size.replace(" ft", "");
+const size = (p) => sizeGroups(p).flatMap(([, list]) => list);
 const prices = [["Under ₹20,000", 0, 20000], ["₹20,000 - ₹50,000", 20000, 50000], ["₹50,000 - ₹1,00,000", 50000, 100000]];
 const swatch = { Blue: "#2f6690", Red: "#c0392b", Yellow: "#d99a1e", Pink: "#d57a9a", Green: "#5f8a55", Grey: "#8d8d92", Beige: "#c8ae85" };
 const groups = [
@@ -21,7 +22,7 @@ const groups = [
   ["collection", "Collection", (p) => p.collection],
   ["room", "Room", (p) => p.category],
 ];
-const values = ([, , get, fixed]) => fixed || [...new Set(products.map(get))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+const values = ([, , get, fixed]) => fixed || [...new Set(products.flatMap(get))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 const text = (p) => [p.name, p.category, p.weave, p.color, p.family, p.material, p.style, p.pattern, p.description].join(" ").toLowerCase();
 
 export default function ShopPage({ path }) {
@@ -43,7 +44,7 @@ export default function ShopPage({ path }) {
     setLiked(next);
     try { localStorage.setItem("vasnani-wishlist", JSON.stringify(next)); } catch { /* storage blocked */ }
   };
-  const list = products.filter((p) => text(p).includes(q.trim().toLowerCase()) && groups.every(([key, , get]) => !picked[key]?.length || picked[key].includes(get(p))));
+  const list = products.filter((p) => text(p).includes(q.trim().toLowerCase()) && groups.every(([key, , get]) => !picked[key]?.length || [].concat(get(p)).some((v) => picked[key].includes(v))));
   if (sort) list.sort((a, b) => (sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : a.name.localeCompare(b.name)));
   const chips = groups.flatMap(([key]) => (picked[key] || []).map((v) => [key, v]));
   const clear = () => { setPicked({}); setQ(""); };
@@ -70,7 +71,7 @@ export default function ShopPage({ path }) {
                 <fieldset key={key}>
                   <legend>{title}</legend>
                   {(key === "size" && !more ? all.slice(0, 5) : all).map((v) => {
-                    const count = products.filter((p) => get(p) === v).length;
+                    const count = products.filter((p) => [].concat(get(p)).includes(v)).length;
                     return (
                       <label key={v} className={count ? "" : "off"}>
                         <input type="checkbox" disabled={!count} checked={!!picked[key]?.includes(v)} onChange={() => toggle(key, v)} />

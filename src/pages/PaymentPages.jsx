@@ -1,6 +1,6 @@
 import { Steps, Story, Ticket } from "../components/OrderKit";
 import { useEffect, useState } from "react";
-import { API, money, readCart, writeCart, cartRows } from "../lib/store";
+import { API, money, readCart, writeCart, cartRows, whatsappUrl } from "../lib/store";
 
 const Page = ({ title, children }) => <main className="store-page"><div className="store-heading"><p className="eyebrow">Secure checkout</p><h1>{title}</h1></div><div className="text-page">{children}</div></main>;
 
@@ -23,7 +23,13 @@ export function Checkout() {
     e.preventDefault();
     setBusy(true); setError("");
     try {
-      const customer = Object.fromEntries(new FormData(e.currentTarget));
+      const { city, state, ...customer } = Object.fromEntries(new FormData(e.currentTarget));
+      customer.address = [customer.address, city, state].join(", ");
+      if (!API) {
+        window.open(whatsappUrl(["New order", ...rows.map((i) => `${i.product.name} ${i.size} ft × ${i.qty} = ${money(i.product.price * i.qty)}`), `Items total: ${money(total)}`, customer.name, `${customer.phone}, ${customer.email}`, `${customer.address} - ${customer.pincode}`].join("\n")), "_blank", "noopener");
+        setBusy(false);
+        return;
+      }
       const res = await fetch(`${API}/api/orders`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: rows.map(({ id, size, qty }) => ({ id, size, qty })), customer }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.paymentSessionId) throw new Error(data.error || "Online payment is not available right now.");
@@ -40,12 +46,14 @@ export function Checkout() {
       <label>Full name<input name="name" required minLength="2" maxLength="100" autoComplete="name" /></label>
       <label>Email<input name="email" type="email" required maxLength="100" autoComplete="email" /></label>
       <label>Mobile (10 digits)<input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxLength="10" autoComplete="tel-national" /></label>
-      <label>Delivery address<textarea name="address" required minLength="10" maxLength="250" rows="3" autoComplete="street-address" /></label>
+      <label>Delivery address<textarea name="address" required minLength="10" maxLength="150" rows="3" autoComplete="street-address" /></label>
+      <label>City<input name="city" required maxLength="45" autoComplete="address-level2" /></label>
+      <label>State<input name="state" required maxLength="45" autoComplete="address-level1" /></label>
       <label>PIN code<input name="pincode" required pattern="[1-9][0-9]{5}" maxLength="6" inputMode="numeric" autoComplete="postal-code" /></label>
-      <button className="btn-primary" disabled={busy}>{busy ? "Please wait…" : "Pay securely with Cashfree"}</button>
+      <button className="btn-primary" disabled={busy}>{busy ? "Please wait…" : API ? "Pay securely with Cashfree" : "Send order on WhatsApp"}</button>
       {error && <p role="alert">{error} <a href="/contact?subject=Order%20enquiry">Send an order enquiry instead</a>.</p>}
     </form>    <p>Please read the <a href="/shipping-returns">shipping &amp; returns</a> and <a href="/terms">terms</a> before paying.</p>
-  </div><div><Ticket rows={rows} /><Story image={3} title="Paying with Cashfree">The next step opens Cashfree’s payment window. Keep your order ID for tracking.</Story></div></div></main>;
+  </div><div><Ticket rows={rows} /><Story image={3} title={API ? "Paying with Cashfree" : "Ordering on WhatsApp"}>{API ? "The next step opens Cashfree’s payment window. Keep your order ID for tracking." : "No money is taken here. Press send in WhatsApp and we will confirm your order and payment."}</Story></div></div></main>;
 }
 
 export function PaymentStatus() {

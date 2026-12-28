@@ -28,3 +28,6 @@ export const cartRows = (items) => items.map((i) => {
   const p = products.find((x) => x.id === i.id);
   return { ...i, product: { ...p, size: `${i.size} ft`, price: priceFor(p, i.size) } };
 });
+
+export const SHOP_PHONE = "919119602103";
+export const whatsappUrl = (text) => `https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(text)}`;

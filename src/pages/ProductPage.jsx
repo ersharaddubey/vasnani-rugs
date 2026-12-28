@@ -17,7 +17,6 @@ const Card = ({ p }) => <a className="pp-card" href={`/product/${p.id}`}><img sr
 export default function ProductPage({ path }) {
   const p = products.find((x) => x.id === Number(path.split("/")[2]));
   const [qty, setQty] = useState(1);
-  const [view, setView] = useState(0);
   const [pick, setPick] = useState("");
   const [room, setRoom] = useState(guides[p?.category] ? p.category : "Living Room");
   const [recent] = useState(() => { try { return JSON.parse(localStorage.getItem("vasnani-recent")) || []; } catch { return []; } });
@@ -28,8 +27,6 @@ export default function ProductPage({ path }) {
   if (!p) return <main className="store-page"><div className="store-heading"><h1>Product not found</h1></div><a href="/shop">Return to shop</a></main>;
 
   const max = p.unique ? 1 : 10;
-  // Detail views are zoomed areas of the one catalogue photo.
-  const views = [["center", 1], ["left top", 2], ["center", 2.4], ["right bottom", 2]].map(([at, z]) => ({ transformOrigin: at, transform: `scale(${z})` }));
   const whatsapp = "https://wa.me/919119602103?text=" + encodeURIComponent("I am interested in " + p.name);
   const chosen = pick || ownSize(p);
   const price = priceFor(p, chosen);
@@ -50,8 +47,7 @@ export default function ProductPage({ path }) {
         <div className="pp-top">
           <section className="pp-left">
             <div className="pp-gallery">
-              <div className="pp-thumbs">{views.map((style, i) => <button type="button" key={i} aria-label={`View ${i + 1}`} aria-pressed={view === i} onClick={() => setView(i)}><img src={p.image} style={style} className={i ? "zoom" : ""} alt="" /></button>)}</div>
-              <div className="pp-main"><img src={p.image} style={views[view]} className={view ? "zoom" : ""} alt={p.name} /></div>
+              <div className="pp-main"><img src={p.image} alt={p.name} /></div>
             </div>
             <Fold title="Description"><p>{p.description}</p></Fold>
             <Fold title="Rug care & maintenance"><p>Vacuum gently, blot spills at once and avoid soaking. <a href="/care-instructions">Full care guide</a></p></Fold>

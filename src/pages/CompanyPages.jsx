@@ -1,3 +1,4 @@
+import { whatsappUrl } from "../lib/store";
 import { navigate } from "../lib/store";
 import { useState } from "react";
 import { products, rooms, weaves } from "../data/products";
@@ -263,9 +264,9 @@ export function OrderTracking() {
     <Page eyebrow="Orders" title="Order tracking" intro="Have your order reference ready. For the latest status, reach the team directly — we will confirm dispatch and courier details from our records.">
       <Section title="Track with our team">
         <p>Email or WhatsApp your order ID and registered mobile number. We respond with the current stage: confirmed, in production, dispatched or delivered.</p>
-        <form className="contact-form" onSubmit={(e) => { e.preventDefault(); navigate("/contact?subject=" + encodeURIComponent("Order tracking: " + id)); }}>
-          <label>Order ID<input value={id} onChange={(e) => setId(e.target.value)} placeholder="e.g. VR-1042" required /></label>
-          <button className="btn-primary" type="submit">Request status update</button>
+        <form className="contact-form" onSubmit={(e) => { e.preventDefault(); window.open(whatsappUrl("Please share the status of my order " + id), "_blank", "noopener"); }}>
+          <label>Order ID<input value={id} onChange={(e) => setId(e.target.value)} placeholder="Your order reference" required /></label>
+          <button className="btn-primary" type="submit">Ask on WhatsApp</button>
         </form>
       </Section>
       <Section title="Typical timeline">
