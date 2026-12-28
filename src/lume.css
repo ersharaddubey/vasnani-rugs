@@ -59,3 +59,9 @@ body .store-page h1,body .store-page h2{color:var(--color-ink)}
 body .store-page .store-heading{text-align:center;margin-inline:auto}
 body .store-page :is(article,details,form,.box){background-color:var(--color-surface);border-color:var(--color-border);border-radius:18px}
 body .store-page img{border-radius:18px}
+
+/* One clean heading line on every page */
+body .store-page .store-heading > :not(h1){display:none}
+body :is(.sp .sp-head,.store-page .store-heading){text-align:center;padding:34px 16px 24px;max-width:none}
+body :is(.sp-head,.store-heading) h1{display:flex;align-items:center;justify-content:center;gap:18px;margin:0;font:italic 500 clamp(2rem,4.5vw,3.1rem)/1.15 var(--font-display);color:var(--color-primary)}
+body :is(.sp-head,.store-heading) h1::before,body :is(.sp-head,.store-heading) h1::after{content:"";flex:0 1 90px;height:1px;background:var(--color-gold)}
