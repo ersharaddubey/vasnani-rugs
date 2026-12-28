@@ -91,15 +91,21 @@ body .pp-gallery{grid-template-columns:minmax(0,1fr)}
 }
 .pp .pp-qty button { min-width: 44px; min-height: 44px; }
 
-/* Mobile menu: even rows, grouped help links, visible close (X) button */
+/* Mobile header and menu: one type scale, 20px side inset, equal rows and hairlines */
 @media (max-width: 768px) {
-  .header .nav { transform: none; transition: opacity .2s, visibility .2s; padding: 8px 20px 32px; gap: 0; }
+  .announcement-inner { padding: 0 20px; text-align: center; justify-content: center; }
+  .announcement-inner span { font-size: 10.5px; line-height: 1.45; letter-spacing: .06em; text-wrap: balance; }
+  .header .header-inner { width: 100%; box-sizing: border-box; padding: 0 20px; }
+  .header .header-actions { gap: 4px; margin-right: -12px; }
+  .header .header-actions > * { display: inline-flex; align-items: center; justify-content: center; width: 44px; min-width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: transparent; font-size: 15px; font-weight: 500; }
+
+  .header .nav { transform: none; transition: opacity .2s, visibility .2s; padding: 4px 20px 32px; gap: 0; }
   .header .nav:not(.open) { opacity: 0; }
-  .header .nav .nav-link { display: flex; flex: none; justify-content: space-between; align-items: center; min-height: 54px; padding: 0; }
-  .header .nav .nav-link::after { content: "›"; font-size: 22px; opacity: .45; }
-  .header .nav .mobile-nav-extra { display: flex; flex: none; align-items: center; min-height: 44px; font-size: 15px; color: var(--color-muted); }
-  .header .nav .nav-link + .mobile-nav-extra { margin-top: 56px; position: relative; }
-  .header .nav .nav-link + .mobile-nav-extra::before { content: "HELP & GUIDES"; position: absolute; bottom: 100%; left: 0; padding-bottom: 8px; font-size: 11px; letter-spacing: .16em; }
+  .header .nav :is(.nav-link, .mobile-nav-extra) { display: flex; flex: none; align-items: center; min-height: 52px; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--color-border); font-family: var(--font-body); font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: 0; text-transform: none; }
+  .header .nav :is(.nav-link, .mobile-nav-extra)::after { content: none; }
+  .header .nav .mobile-nav-extra { font-weight: 400; color: var(--color-muted); }
+  .header .nav > :last-child { border-bottom: 0; }
+
   .menu-toggle.is-open { position: relative; }
   .menu-toggle.is-open span { position: absolute; top: 50%; left: 50%; width: 20px; margin: 0; transform: translate(-50%, -50%) rotate(45deg); }
   .menu-toggle.is-open span:nth-child(2) { opacity: 0; }
