@@ -19,14 +19,13 @@ export default function PageSlider({ path }) {
     return () => clearTimeout(timer);
   }, [index, paused, slides.length]);
 
-  const Title = home ? "h1" : "h2";
-  return (
+    return (
     <section className={`slider ${home ? "slider-home" : ""}`} aria-roledescription="carousel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       {slides.map((s, i) => (
         <div className={`slide ${i === index ? "on" : ""}`} key={i} inert={i !== index}>
           <img src={s.image} alt="" loading={i ? "lazy" : "eager"} />
           <div className="slide-text">
-            <Title>{s.title}</Title>
+            {home && i === 0 ? <h1>{s.title}</h1> : <h2>{s.title}</h2>}
             {s.text && <p>{s.text}</p>}
             {home && <p><a className="slide-btn" href="/shop">{content.home.heroCtaPrimary || "Shop rugs"}</a> <a className="slide-btn light" href="/custom-rugs">{content.home.heroCtaSecondary || "Custom enquiry"}</a></p>}
           </div>

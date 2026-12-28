@@ -2,20 +2,20 @@
 .order h1{font:500 clamp(2.2rem,5vw,3.6rem)/1.05 var(--font-display);margin:24px 0}
 .steps{display:flex;list-style:none;padding:0;margin:0;gap:4px}
 .steps li{flex:1;border-top:4px solid var(--color-border);padding-top:8px}
-.steps li[aria-current]{border-color:#c6a75e;font-weight:700}
+.steps li[aria-current]{border-color:#756451;font-weight:700}
 .order-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}
 .bag-item{display:grid;grid-template-columns:150px 1fr auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--color-border)}
 .bag-item>img{width:150px;aspect-ratio:3/4;object-fit:cover}
 .bag-item select{padding:8px;margin-right:16px}
 .link{background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit;min-height:44px}
-.ticket{background:#1f2a44;color:#e8dcc8;padding:28px 24px 34px;position:relative;margin-bottom:28px}
-.ticket::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:repeating-linear-gradient(90deg,#1f2a44 0 3px,transparent 3px 9px)}
+.ticket{background:#302c27;color:#faf7f0;padding:28px 24px 34px;position:relative;margin-bottom:28px}
+.ticket::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:repeating-linear-gradient(90deg,#302c27 0 3px,transparent 3px 9px)}
 .ticket h2{color:inherit;margin:0 0 12px}
 .ticket p{display:flex;align-items:center;gap:12px}
 .ticket p img{width:44px;height:56px;object-fit:cover}
 .ticket p b{margin-left:auto}
-.ticket .sum{border-top:1px dashed #e8dcc880;padding-top:16px;font-size:1.25rem}
-.ticket .btn-primary{display:block;text-align:center;background:#e8dcc8;color:#1f2a44}
+.ticket .sum{border-top:1px dashed #faf7f080;padding-top:16px;font-size:1.25rem}
+.ticket .btn-primary{display:block;text-align:center;background:#faf7f0;color:#302c27}
 .story img{width:100%;height:220px;object-fit:cover;display:block}
 .story h2{font:500 1.6rem var(--font-display);margin:16px 0 4px}
 .order .contact-form{margin:0;max-width:none}
@@ -25,18 +25,18 @@
 /* full-width layout */
 .order{max-width:none;padding-inline:clamp(16px,4vw,64px)}
 .sp .order{padding-block:56px 0}
-.sp .story{display:grid;grid-template-columns:2fr 1fr;align-items:center;background:#1f2a44;color:#e8dcc8}
+.sp .story{display:grid;grid-template-columns:2fr 1fr;align-items:center;background:#302c27;color:#faf7f0}
 .sp .story img{height:340px}
 .sp .story>div{padding:32px}
 .sp .story h2,.sp .story a{color:inherit}
 .sp .story a{text-decoration:underline}
-.sp .sp-hero{display:grid;grid-template-columns:1.6fr repeat(3,1fr);min-height:460px;background:#1f2a44;margin-bottom:40px}
-.sp-hero>div{align-self:center;padding:clamp(24px,4vw,64px);color:#e8dcc8}
+.sp .sp-hero{display:grid;grid-template-columns:1.6fr repeat(3,1fr);min-height:460px;background:#302c27;margin-bottom:40px}
+.sp-hero>div{align-self:center;padding:clamp(24px,4vw,64px);color:#faf7f0}
 .sp-hero h1{font:500 clamp(2.2rem,4vw,4rem)/1.08 var(--font-display);color:inherit;margin:0 0 16px}
-.sp .sp-hero>div a{display:inline-block;background:#e8dcc8;color:#1f2a44;padding:14px 24px;margin-top:8px}
+.sp .sp-hero>div a{display:inline-block;background:#faf7f0;color:#302c27;padding:14px 24px;margin-top:8px}
 .sp-hero>a{position:relative;overflow:hidden}
 .sp-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sp-hero span{position:absolute;left:0;bottom:0;background:#e8dcc8;color:#1f2a44;padding:8px 16px}
+.sp-hero span{position:absolute;left:0;bottom:0;background:#faf7f0;color:#302c27;padding:8px 16px}
 .sp .sp-body{width:auto;padding-inline:clamp(16px,4vw,64px);gap:32px}
 .sp .sp-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:40px 20px}
 .sp .sp-grid article{background:none;border:0;border-radius:0;box-shadow:none;padding:0;text-align:left}
@@ -71,30 +71,23 @@ body .pp-main img{object-fit:contain!important;height:auto;max-height:80vh}
 @media(max-width:760px){body .slider,body .slider-home{aspect-ratio:auto;height:480px}body .slider:not(.slider-home){height:320px}}
 body [class^="lm"] img,body [class*=" lm"] img{border-radius:0!important;clip-path:none!important}
 
-/* theme: navy, warm beige, soft gold */
-:root:root,body{--color-bg:#f4eee3;--color-paper:#faf6ee;--color-surface:#faf6ee;--color-paper-deep:#e8dcc8;--color-border:#d9c9aa;--color-ink:#1f2a44;--color-primary:#1f2a44;--color-accent:#1f2a44;--color-accent-light:#3a4866;--color-secondary:#3a4866;--color-muted:#5d6270;--color-gold:#c6a75e}
-/* brush strokes: navy sweeping into beige and gold */
-body .app::before{content:"";display:block;position:fixed;left:0;right:0;bottom:0;height:8px;z-index:30;background:repeating-linear-gradient(115deg,#1f2a44 0 90px,#c6a75e 90px 130px,#e8dcc8 130px 170px)}
-body .sp .sp-hero,body .ticket,body .sp .story{background:linear-gradient(115deg,#1f2a44 0 72%,#c6a75e 72% 73.5%,#1f2a44 73.5% 76%,#c6a75e 76% 77%,#1f2a44 77%)}
-body .ticket::after{background:repeating-linear-gradient(90deg,#c6a75e 0 3px,transparent 3px 9px)}
-body .sp-hero h1,body .ticket h2,body .sp .story h2{color:#e8dcc8}
-body .sp .sp-hero>div a,body .ticket .btn-primary,body .slider .slide-btn{background:#c6a75e;color:#1f2a44}
-body .slider .slide-btn.light{background:#e8dcc8}
-body .lm-title span,body .eyebrow{color:#73581c}
 
-/* curved banner bottoms */
+/* light luxury design system */
+:root:root,body{--color-bg:#faf7f0;--color-paper:#fff;--color-surface:#fff;--color-paper-deep:#e9dfd0;--color-border:#e8e0d5;--color-ink:#302c27;--color-primary:#756451;--color-accent:#756451;--color-accent-light:#756451;--color-secondary:#756c61;--color-muted:#756c61;--color-gold:#756451;--font-display:"Playfair Display",Georgia,serif;--font-body:Inter,system-ui,sans-serif}
+body{background:#faf7f0;color:#302c27}
 body .slider,body .slider-home,body .sp .sp-hero,body .sp .story{border-radius:0 0 50% 50%/0 0 56px 56px;overflow:hidden}
-/* make the navy and gold theme obvious on header and footer */
-body .app header{background:#1f2a44;border-bottom:3px solid #c6a75e}
-body .app header .logo *,body .app header .nav-link,body .app header .icon-btn,body .app header .icon-btn *{color:#e8dcc8}
-body .app header .icon-btn{background:transparent}
-body .app header .cart-count{background:#c6a75e;color:#1f2a44}
-body .app footer.footer-editorial{border-top:6px solid #c6a75e}
-@media(max-width:1000px){body .app header nav{background:#1f2a44}body .app header .icon-btn span{background-color:currentColor}}
+body .sp .sp-hero,body .sp .story{background:#e9dfd0;color:#302c27}
+body .sp-hero>div,body .sp-hero h1,body .sp .story h2,body .sp .story a{color:#302c27}
+body .sp .sp-hero>div a,body .btn-primary,body .slider .slide-btn{background:#756451;color:#fff;border-radius:2px}
+body .slider .slide-btn.light{background:#fff;color:#302c27}
+body .ticket{background:#fff;color:#302c27;border:1px solid #e8e0d5}
+body .ticket h2{color:#302c27}
+body .ticket::after{background:repeating-linear-gradient(90deg,#c6ad87 0 3px,transparent 3px 9px)}
+body .ticket .btn-primary{background:#756451;color:#fff}
+body .steps li[aria-current]{border-color:#c6ad87}
+body .app header{border-bottom:1px solid #e8e0d5}
+body .app footer.footer-editorial,body .app footer.footer-editorial [class]{background-color:#302c27;background-image:none;color:#faf7f0;border-color:#756c61}
+body .app footer.footer-editorial :is(a,p,h2,h3,h4,span,strong,small,em,li){color:#faf7f0}
+body :focus-visible{outline:3px solid #756451;outline-offset:3px}
 @media(max-width:760px){body .slider,body .sp .sp-hero,body .sp .story{border-radius:0 0 50% 50%/0 0 28px 28px}}
-body .app header .header-search-trigger{background:transparent;color:#e8dcc8;border-color:#c6a75e}
-body .app header .cart-btn{background:transparent!important;border-color:#c6a75e}
-body .app header .cart-btn>span[aria-hidden]{color:#e8dcc8!important;background:none!important}
-body .app header .menu-toggle{background:transparent!important}
-body .app header .menu-toggle span,body .app header .menu-toggle span::before,body .app header .menu-toggle span::after{background:#e8dcc8!important}
-body .app header .mobile-nav-extra{color:#e8dcc8}
+body .slider:not(.slider-home){aspect-ratio:auto;height:clamp(220px,26vw,360px)}
