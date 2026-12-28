@@ -1,5 +1,5 @@
 import { Steps, Story, Ticket } from "../components/OrderKit";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { products, rooms, weaves } from "../data/products";
 
 import { getSiteContent } from "../lib/siteContent";
@@ -78,6 +78,7 @@ export function Contact() {
 export function Cart() {
   const [items, setItems] = useState(readCart);
   const update = (next) => { setItems(next); writeCart(next); };
+  useEffect(() => { const sync = () => setItems(readCart()); window.addEventListener("storage", sync); return () => window.removeEventListener("storage", sync); }, []);
   const rows = cartRows(items);
   if (!rows.length) return <main className="order"><h1>Your bag is empty</h1><Story image={1} title="Find your first rug">Browse by size, colour and weave. <a href="/shop">Shop rugs</a></Story></main>;
   return <main className="order"><Steps at={0} /><h1>Your bag</h1><div className="order-grid"><div>{rows.map((i) => <article className="bag-item" key={i.id + i.size}><img src={i.product.image} alt={i.product.name} /><div><h3>{i.product.name}</h3><p>{i.product.size} · {money(i.product.price)}</p><label>Quantity <select value={i.qty} onChange={(e) => update(items.map((x) => x.id === i.id && x.size === i.size ? { ...x, qty: Number(e.target.value) } : x))}>{Array.from({ length: i.product.unique ? 1 : 10 }, (_, n) => <option key={n + 1}>{n + 1}</option>)}</select></label><button type="button" className="link" onClick={() => update(items.filter((x) => !(x.id === i.id && x.size === i.size)))}>Remove</button></div><b>{money(i.product.price * i.qty)}</b></article>)}</div><div><Ticket rows={rows}><a className="btn-primary" href="/checkout">Add delivery details</a></Ticket><Story image={2} title="Check the size first">Mark the rug’s outline on your floor with tape. <a href="/size-guide">Size guide</a></Story></div></div></main>;
@@ -169,7 +170,7 @@ const questions = [
   ["Can I return a rug?", "Contact us first with your order ID. Custom pieces may not be returnable once weaving has started. Do not ship returns without instructions."],
   ["How should I clean my rug?", "Vacuum gently, blot spills, rotate periodically. See Care instructions for fibre-specific notes."],
   ["Will the colour match my screen?", "Screens and handmade dyes vary. Request current photos and view colour in your own light when possible."],
-  ["How do I order?", "Add to cart, checkout, pay securely via Cashfree, and keep your order reference."],
+  ["How do I order?", API ? "Add to cart, checkout, pay securely via Cashfree, and keep your order reference." : "Add to cart, fill in checkout and send the order on WhatsApp. We confirm the order and payment there."],
   ["Do you work with designers?", "Yes — use the wholesale or contact pages with quantities, drawings and timelines."],
 ];
 
@@ -202,7 +203,7 @@ export function Legal({ path }) {
             <p>Your name, email, mobile number, delivery address and message when you order or enquire. Your cart is stored in your browser.</p>
           </Info>
           <Info title="How we use it">
-            <p>To process orders, take payment and answer questions. Payment details are entered on Cashfree and are not stored by this site. Delivery partners receive what they need to ship.</p>
+            <p>To process orders, take payment and answer questions. This site does not store payment details. Delivery partners receive what they need to ship.</p>
           </Info>
           <Info title="Your choices">
             <p>Call or WhatsApp +91 9119602103 or +91 7042537799, or email Contact@vasanani.com to access, correct or delete your information.</p>
@@ -214,7 +215,7 @@ export function Legal({ path }) {
           <Info title="Orders and prices">
             <p>Prices are in Indian rupees. Orders depend on availability. If we cannot fulfil a paid order, we refund the amount paid.</p>
           </Info>
-          <Info title="Payment"><p>Online payments are processed by Cashfree Payments.</p></Info>
+          <Info title="Payment"><p>{API ? "Online payments are processed by Cashfree Payments." : "Orders are sent on WhatsApp. We confirm payment details with you directly."}</p></Info>
           <Info title="Product appearance">
             <p>Handmade rugs can vary slightly in size, colour and texture. Colours may differ across screens — ask for current photographs when needed.</p>
           </Info>

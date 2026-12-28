@@ -13,12 +13,12 @@ export default function seo(base) {
       const html = shell
         .replace(/<title>.*<\/title>/, () => `<title>${esc(title)}</title>`)
         .replace(/<meta (name="description"|property="og:[a-z]+")[^>]*>\s*/g, "")
-        .replace("</head>", () => `<meta name="description" content="${esc(description)}" /><meta property="og:title" content="${esc(title)}" /><meta property="og:description" content="${esc(description)}" /><meta property="og:image" content="${esc(image)}" /></head>`);
+        .replace("</head>", () => `<meta name="description" content="${esc(description)}" /><meta property="og:title" content="${esc(title)}" /><meta property="og:description" content="${esc(description)}" /><meta property="og:image" content="${esc(image)}" />${/^\/(cart|checkout|payment-status|search|account)$/.test(route) ? '<meta name="robots" content="noindex" />' : ""}</head>`);
       const dir = "dist" + (route === "/" ? "" : route);
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(dir + "/index.html", html);
     }
-    fs.writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(meta).map((r) => `<url><loc>${origin}${r === "/" ? "" : r.slice(1) + "/"}</loc></url>`).join("")}</urlset>`);
+    fs.writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(meta).filter((r) => !/^\/(cart|checkout|payment-status|search|account)$/.test(r)).map((r) => `<url><loc>${origin}${r === "/" ? "" : r.slice(1) + "/"}</loc></url>`).join("")}</urlset>`);
     fs.writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}sitemap.xml\n`);
   } };
 }

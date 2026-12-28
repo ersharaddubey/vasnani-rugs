@@ -1,4 +1,4 @@
-import { whatsappUrl } from "../lib/store";
+import { API, whatsappUrl } from "../lib/store";
 import { navigate } from "../lib/store";
 import { useState } from "react";
 import { products, rooms, weaves } from "../data/products";
@@ -281,6 +281,7 @@ export function OrderTracking() {
 }
 
 export function Payments() {
+  if (!API) return <Page eyebrow="Payments" title="Payment information" intro="Orders are sent to us on WhatsApp. We confirm the total and how to pay there."><ContactLink /></Page>;
   return (
     <Page eyebrow="Secure payments" title="Payment information" intro="Online payments on this site are processed by Cashfree. Card, UPI and net-banking details are entered on their secure pages — not stored by Vasanani Rugs.">
       <Section title="How checkout works">

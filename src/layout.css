@@ -77,3 +77,8 @@ body section.slider{border-radius:0 0 50% 50%/0 0 56px 56px}
 
 /* One product photo, so no thumbnail column */
 body .pp-gallery{grid-template-columns:minmax(0,1fr)}
+
+/* QA fixes: readable announcement, hidden closed menu, touch targets */
+.announcement-inner span { white-space: normal; }
+@media (max-width: 800px) { .header .nav:not(.open) { visibility: hidden; } }
+.pp .pp-qty button { min-width: 44px; min-height: 44px; }

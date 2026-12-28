@@ -275,3 +275,9 @@ export function resetProducts() {
 
 // Apply saved catalogue as soon as this module loads in the browser
 loadProductOverrides();
+
+// Shared by header search and the shop: every typed word must match.
+export const matchRug = (p, q) => {
+  const text = [p.name, p.category, p.weave, p.color, p.family, p.material, p.style, p.pattern, p.description, "rug"].join(" ").toLowerCase();
+  return q.toLowerCase().split(/\s+/).every((w) => text.includes(w));
+};

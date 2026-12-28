@@ -4,7 +4,7 @@ import { products } from '../src/data/products.js';
 import { ownSize, priceFor } from '../src/data/sizes.js';
 
 const API_VERSION = '2025-01-01';
-const clean = (v) => String(v ?? '').trim();
+const clean = (v) => (typeof v === 'string' ? v.trim() : '');
 
 export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = null } = {}) {
   const mode = env.CASHFREE_ENV === 'production' ? 'production' : 'sandbox';
@@ -41,12 +41,16 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
     if (!Array.isArray(items) || !items.length || items.length > 50) return res.status(400).json({ error: 'Your cart is empty or invalid.' });
     const lines = [];
     let amount = 0;
+    const totals = new Map();
     for (const row of items) {
       const product = products.find((p) => p.id === Number(row?.id));
       const qty = Number(row?.qty);
       const size = product && (row.size === undefined ? ownSize(product) : String(row.size));
       const price = product && priceFor(product, size);
       if (!price || !Number.isInteger(qty) || qty < 1 || qty > 10 || (product.unique && qty !== 1)) return res.status(400).json({ error: 'A cart item is invalid.' });
+      const total = (totals.get(product.id) || 0) + qty;
+      if (total > (product.unique ? 1 : 10)) return res.status(400).json({ error: 'A cart item is over the quantity limit.' });
+      totals.set(product.id, total);
       amount += price * qty;
       lines.push(`${product.id}:${size}x${qty}`);
     }
@@ -62,7 +66,7 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
       }) });
       const data = await r.json();
       if (!r.ok || !data.payment_session_id) { console.error('Cashfree order failed', r.status, data.code, data.message); return res.status(502).json({ error: 'Could not start the payment. Please try again.' }); }
-      res.status(201).json({ orderId, paymentSessionId: data.payment_session_id, mode });
+      res.status(201).json({ orderId, paymentSessionId: data.payment_session_id, mode, amount });
     } catch (e) { console.error(e.message); res.status(502).json({ error: 'Payment gateway is unreachable. Please try again.' }); }
   });
 

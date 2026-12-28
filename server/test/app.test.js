@@ -36,3 +36,9 @@ test('status, webhook signature and unconfigured server', async () => {
   });
   await run({ env: {} }, async (base) => assert.equal((await post(`${base}/api/orders`, {})).status, 503));
 });
+test('rejects split lines over the limit and non-string fields', async () => {
+  await run({ env, fetchImpl: async () => Response.json({ payment_session_id: 's' }) }, async (base) => {
+    for (const body of [{ items: [{ id: 12, qty: 1 }, { id: 12, qty: 1 }], customer }, { items: [{ id: 1, qty: 1 }], customer: { ...customer, name: {} } }])
+      assert.equal((await post(`${base}/api/orders`, body)).status, 400);
+  });
+});
