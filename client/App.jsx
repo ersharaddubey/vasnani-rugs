@@ -40,7 +40,8 @@ function RouteView() {
       "/rug-glossary": ["Rug Glossary | Vasanani Rugs", "A clear reference to pile, warp, weft, knot density, backing and other rug terms."],
       "/sustainability": ["Rug Longevity & Responsible Buying | Vasanani Rugs", "Learn what to ask about materials, product life, repair, care and environmental claims."],
       "/interior-design-guide": ["Rug Specification Guide | Vasanani Rugs", "A practical rug specification checklist for designers, architects and project teams."],
-      "/admin": ["Admin | Vasanani Rugs", "Product catalogue admin for Vasanani Rugs."]
+      "/admin": ["Admin | Vasanani Rugs", "Product catalogue admin for Vasanani Rugs."],
+      "/admin/bulk-upload": ["Bulk Product Upload | Vasanani Admin", "Bulk folder scan, mapping and product preview for Vasanani Rugs."]
     };
     const pageMeta = pageTitles[path] || pages[path] || ["Vasanani Rugs | Rugs for Your Space", "Explore the Vasanani Rugs collection, product information and customer guides."];
     document.title = pageMeta[0];
@@ -96,7 +97,14 @@ function RouteView() {
   if (path === "/conversations") return <Conversations />;
   if (path === "/rug-resources") return <RugResources />;
   if (path === "/privacy" || path === "/terms") return <Legal {...ctx} />;
-  if (path === "/admin") return <Suspense fallback={<p>Loading…</p>}><AdminPage /></Suspense>;
+  if (path === "/admin" || path === "/admin/bulk-upload") {
+    const initialSection = path === "/admin/bulk-upload" ? "bulk-upload" : undefined;
+    return (
+      <Suspense fallback={<p>Loading…</p>}>
+        <AdminPage initialSection={initialSection} />
+      </Suspense>
+    );
+  }
   if (path === "/") return <Home />;
   return <main className="store-page"><div className="store-heading"><h1>Page not found</h1></div><p><a href="/">Back to home</a></p></main>;
 }
@@ -129,6 +137,6 @@ export default function App() {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
-  if (path === "/admin") return <div className="app admin-app"><RouteView /></div>;
+  if (path === "/admin" || path === "/admin/bulk-upload") return <div className="app admin-app"><RouteView /></div>;
   return <div className="app"><AnnouncementBar /><Header />{!/^\/(cart|checkout|payment-status|account|shop|search|product\/)/.test(path) && <PageSlider key={path} path={path} />}<RouteView />{!/^\/($|cart|checkout|payment-status)/.test(path) && <PageBoxes path={path} />}<Footer /></div>;
 }

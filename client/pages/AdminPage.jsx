@@ -1,4 +1,5 @@
 import SlideEditor from "../components/SlideEditor";
+import BulkUploadPanel from "../components/BulkUploadPanel";
 import { useEffect, useRef, useState } from "react";
 import { products, photos, saveProducts, resetProducts } from "../data/products";
 import { money, API } from "../lib/store";
@@ -12,6 +13,7 @@ const NAV = [
   { id: "sliders", label: "Sliders", icon: "▣" },
   { id: "dashboard", label: "Dashboard", icon: "▣" },
   { id: "products", label: "Products", icon: "▦" },
+  { id: "bulk-upload", label: "Bulk Product Upload", icon: "⬆" },
   { id: "home", label: "Home page", icon: "⌂" },
   { id: "announcement", label: "Announcement", icon: "☰" },
   { id: "about", label: "About", icon: "※" },
@@ -61,13 +63,15 @@ function toProduct(f) {
   };
 }
 
-export default function AdminPage() {
+export default function AdminPage({ initialSection } = {}) {
   const [authed, setAuthed] = useState(() => {
     try { return sessionStorage.getItem(ADMIN_KEY) === "1"; } catch { return false; }
   });
   const [pass, setPass] = useState("");
   const [err, setErr] = useState("");
-  const [section, setSection] = useState("dashboard");
+  const [section, setSection] = useState(
+    initialSection && NAV.some((n) => n.id === initialSection) ? initialSection : "dashboard"
+  );
   const [list, setList] = useState(() => [...products]);
   const [form, setForm] = useState(emptyForm);
   const [editing, setEditing] = useState(false);
@@ -360,6 +364,10 @@ export default function AdminPage() {
               </div>
             </div>
           </div>
+        )}
+
+        {section === "bulk-upload" && (
+          <BulkUploadPanel onFlash={flash} />
         )}
 
         {section === "sliders" && <SlideEditor content={content} setContent={setContent} onSave={saveContent} />}
