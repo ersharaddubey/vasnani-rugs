@@ -17,33 +17,6 @@ const photos = {
 };
 const img = (n) => photos[n];
 
-const features = [
-  [
-    "Modern rugs with quiet confidence",
-    "modern",
-    "/shop?style=Modern",
-    "Clean geometry, considered colour and a soft hand — modern rugs that support architecture instead of competing with it. Ideal when your furniture and art already lead the room.",
-  ],
-  [
-    "Hand-knotted craft",
-    "knotted",
-    "/shop?weave=Hand%20Knotted",
-    "Each knot is tied by hand for structure you can feel in the handle and see on the reverse. Chosen for living rooms and spaces where longevity matters as much as pattern.",
-  ],
-  [
-    "Hand-tufted comfort",
-    "tufted",
-    "/shop?weave=Hand%20Tufted",
-    "A plush surface with clearer production timelines than fine knotted work. Soft underfoot for bedrooms and lounge seating, finished with care at the edges and backing.",
-  ],
-  [
-    "Custom rugs for exact spaces",
-    "custom",
-    "/custom-rugs",
-    "Odd dimensions, villa staircases, hospitality corridors or a palette matched to stone and fabric — we specify construction, fibre and size in writing before weaving begins.",
-  ],
-];
-
 const rooms = [
   ["Living rooms", "living", "/shop?room=Living%20Room", "Anchor seating so front legs rest on the rug. Medium-pile wool keeps conversation areas warm without fighting the rest of the interior."],
   ["Bedrooms", "bedroom", "/shop?room=Bedroom", "Extend beyond the sides and foot of the bed for a soft landing each morning. Comfortable wool blends suit year-round use."],
@@ -71,67 +44,77 @@ export default function Home() {
     );
   };
 
+  const head = (eyebrow, title, script) => (
+    <div className="lm-title"><span>{eyebrow}</span><h2>{title} {script && <em>{script}</em>}</h2></div>
+  );
+  const services = [
+    ["◇", "Hand-knotted rugs", "knotted", "/shop?weave=Hand%20Knotted", "Tied by hand, for rooms where longevity matters."],
+    ["❖", "Hand-tufted comfort", "tufted", "/shop?weave=Hand%20Tufted", "A plush, soft surface for bedrooms and lounges."],
+    ["✎", "Custom rugs", "custom", "/custom-rugs", "Your size, palette and fibre, confirmed in writing."],
+    ["▦", "Trade and wholesale", "living", "/wholesale", "Support for designers, hotels and projects."],
+  ];
+  const steps = [["Discover", "Share your room and needs"], ["Select", "Choose weave, size and colour"], ["Confirm", "Get the details in writing"], ["Make", "We prepare your rug"], ["Enjoy", "Lay it down at home"]];
+  const faqs = [
+    ["How do I choose the right size?", "In a living room, keep at least the front legs of the seating on the rug. In a dining room, allow 60–75 cm beyond the table.", "/size-guide"],
+    ["Can I order a custom size?", "Yes. Share your dimensions, photos and preferred style for a written quote.", "/custom-rugs"],
+    ["How should I care for my rug?", "Care depends on fibre and weave. Our care page explains routine cleaning and spills.", "/care-instructions"],
+    ["Is shipping free?", "Shipping is free on orders above ₹25,000.", "/shipping-returns"],
+  ];
+
   return (
-    <main className="vh">
-      <ul className="vh-wrap vh-trust">
+    <main className="vh lm">
+      <ul className="vh-wrap lm-trust">
         <li><b>Handmade</b>Knotted, tufted and flatwoven</li>
         <li><b>Custom sizes</b>Made on request</li>
         <li><b>Free shipping</b>On orders above ₹25,000</li>
         <li><b>Expert help</b>Call or WhatsApp us</li>
       </ul>
 
-      {shelf("New arrivals", "New")}
-      {shelf("Best sellers", "Bestseller")}
-
-      <div className="vh-title">
-        <h2>{h.collectionTitle}</h2>
-        <p>{h.collectionSub}</p>
-      </div>
-
-      {features.map(([title, image, href, text], i) => (
-        <section className={`vh-wrap vh-feature ${i % 2 ? "flip" : ""}`} key={title}>
-          <div className="vh-copy">
-            <h2>{title}</h2>
-            <p>{text}</p>
-            <div className="vh-buttons">
-              <a className="vh-btn red" href={href}>Explore</a>
-              <a className="vh-btn soft" href="/rug-buying-guide">Buying guide</a>
-            </div>
-          </div>
-          <img src={img(image)} alt={title} loading="lazy" />
-        </section>
-      ))}
-
-      <div className="vh-title deals">
-        <h2>{h.roomsTitle}</h2>
-        <p>{h.roomsSub}</p>
-      </div>
-      <div className="vh-wrap vh-rooms">
-        {rooms.map(([title, image, href, text]) => (
-          <a href={href} key={title}>
+      {head("What we do", "Thoughtful rugs for", "how you live.")}
+      <div className="vh-wrap lm-cards">
+        {services.map(([icon, title, image, href, text]) => (
+          <a className="lm-card" href={href} key={title}>
+            <i aria-hidden="true">{icon}</i>
             <img src={img(image)} alt={title} loading="lazy" />
-            <h3>{title}</h3>
-            <p>{text}</p>
+            <h3>{title}</h3><p>{text}</p><span>Learn more →</span>
           </a>
         ))}
       </div>
 
-      <section className="vh-wrap vh-pro">
-        <h2>For designers, architects and projects</h2>
+      {shelf("New arrivals", "New")}
+      {shelf("Best sellers", "Bestseller")}
+
+      {head(h.roomsSub, h.roomsTitle)}
+      <div className="vh-wrap lm-rooms">
+        {rooms.map(([title, image, href, text]) => (
+          <a href={href} key={title}><img src={img(image)} alt={title} loading="lazy" /><h3>{title}</h3><p>{text}</p></a>
+        ))}
+      </div>
+
+      <section className="vh-wrap lm-story">
+        <img className="lm-blob" src={img("modern")} alt="Modern rug in a living space" loading="lazy" />
         <div>
-          <a href="/custom-rugs"><h3>Custom sizing</h3><p>Share your dimensions, photos and preferred style for a written quote.</p></a>
-          <a href="/wholesale"><h3>Trade and wholesale</h3><p>Send quantities, drawings and timelines for your project.</p></a>
-          <a href="/interior-design-guide"><h3>Specification guide</h3><p>A practical rug checklist for designers and project teams.</p></a>
+          <span className="lm-eyebrow">Our craft</span>
+          <h2>Designing floors with heart.</h2>
+          <p>A rug sets the mood of a room. We help you weigh weave, fibre, colour and size so the piece you choose suits the way you live.</p>
+          <a href="/about">More about us →</a>
         </div>
+        <img className="lm-blob alt" src={img("hallway")} alt="Runner in a hallway" loading="lazy" />
       </section>
 
-      <section className="vh-wrap" style={{ padding: "40px 0 80px", textAlign: "center" }}>
-        <h2 style={{ fontSize: "clamp(1.5rem,3vw,2rem)", marginBottom: 12 }}>{h.helpTitle}</h2>
-        <p style={{ color: "var(--color-muted)", maxWidth: 520, margin: "0 auto 24px" }}>{h.helpText}</p>
-        <div className="vh-buttons" style={{ justifyContent: "center" }}>
-          <a className="vh-btn green" href="/rug-buying-guide">Buying guide</a>
-          <a className="vh-btn outline" href="/contact">Talk to us</a>
-        </div>
+      <section className="lm-band">
+        {head("Our process", "A simple process.", "A lovely result.")}
+        <ol className="vh-wrap lm-steps">{steps.map(([t, d]) => <li key={t}><b>{t}</b>{d}</li>)}</ol>
+      </section>
+
+      {head("Good to know", "Questions, answered.")}
+      <div className="vh-wrap lm-faq">
+        {faqs.map(([q, a, href]) => <details key={q}><summary>{q}</summary><p>{a} <a href={href}>Read more →</a></p></details>)}
+      </div>
+
+      <section className="vh-wrap lm-cta">
+        <div><h2>{h.helpTitle}</h2><p>{h.helpText}</p></div>
+        <a href="/contact">Talk to us →</a>
       </section>
     </main>
   );
