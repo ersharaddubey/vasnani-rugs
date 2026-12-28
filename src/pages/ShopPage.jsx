@@ -1,8 +1,8 @@
 import { Story } from "../components/OrderKit";
-import { useState } from "react";
-import { products } from "../data/products";
+import { useEffect, useState } from "react";
+import { matchRug, products } from "../data/products";
 import { money } from "../lib/store";
-import { sizeGroups } from "../data/sizes";
+import { priceFor, sizeGroups } from "../data/sizes";
 import "./shop.css";
 
 const size = (p) => sizeGroups(p).flatMap(([, list]) => list);
@@ -23,17 +23,17 @@ const groups = [
   ["room", "Room", (p) => p.category],
 ];
 const values = ([, , get, fixed]) => fixed || [...new Set(products.flatMap(get))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
-const text = (p) => [p.name, p.category, p.weave, p.color, p.family, p.material, p.style, p.pattern, p.description].join(" ").toLowerCase();
 
 export default function ShopPage({ path }) {
   const params = new URLSearchParams(window.location.search);
   const [picked, setPicked] = useState(() => {
     const start = {};
     for (const [from, key] of [["room", "room"], ["weave", "weave"], ["style", "style"], ["badge", "collection"]]) if (params.get(from)) start[key] = [params.get(from)];
+    for (const [key] of groups) if (params.getAll(key).length) start[key] = params.getAll(key);
     return start;
   });
   const [q, setQ] = useState(params.get("q") || "");
-  const [sort, setSort] = useState("");
+  const [sort, setSort] = useState(params.get("sort") || "");
   const [more, setMore] = useState(false);
   const [open, setOpen] = useState(false);
   const [liked, setLiked] = useState(() => { try { return JSON.parse(localStorage.getItem("vasnani-wishlist")) || []; } catch { return []; } });
@@ -44,8 +44,17 @@ export default function ShopPage({ path }) {
     setLiked(next);
     try { localStorage.setItem("vasnani-wishlist", JSON.stringify(next)); } catch { /* storage blocked */ }
   };
-  const list = products.filter((p) => text(p).includes(q.trim().toLowerCase()) && groups.every(([key, , get]) => !picked[key]?.length || [].concat(get(p)).some((v) => picked[key].includes(v))));
-  if (sort) list.sort((a, b) => (sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : a.name.localeCompare(b.name)));
+  const list = products.filter((p) => matchRug(p, q.trim()) && groups.every(([key, , get]) => !picked[key]?.length || [].concat(get(p)).some((v) => picked[key].includes(v))));
+  const chosen = (p) => picked.size?.find((s) => priceFor(p, s));
+  const cost = (p) => (chosen(p) ? priceFor(p, chosen(p)) : p.price);
+  useEffect(() => {
+    const next = new URLSearchParams();
+    for (const [key, list] of Object.entries(picked)) list.forEach((v) => next.append(key, v));
+    if (q) next.set("q", q);
+    if (sort) next.set("sort", sort);
+    window.history.replaceState(window.history.state, "", window.location.pathname + (String(next) ? `?${next}` : ""));
+  }, [picked, q, sort]);
+  if (sort) list.sort((a, b) => (sort === "low" ? cost(a) - cost(b) : sort === "high" ? cost(b) - cost(a) : a.name.localeCompare(b.name)));
   const chips = groups.flatMap(([key]) => (picked[key] || []).map((v) => [key, v]));
   const clear = () => { setPicked({}); setQ(""); };
 
@@ -105,7 +114,7 @@ export default function ShopPage({ path }) {
                 </div>
                 <a className="shop-room" href={"/contact?subject=" + encodeURIComponent("View in my room: " + p.name)}>View in your room ⛶</a>
                 <h3><a href={`/product/${p.id}`}>{p.name}</a></h3>
-                <p>{p.weave} - {p.material}</p><p>{p.size}</p><b>{money(p.price)}</b>
+                <p>{p.weave} - {p.material}</p><p>{chosen(p) ? `${chosen(p)} ft` : p.size}</p><b>{money(cost(p))}</b>
               </article>
             ))}
           </div>

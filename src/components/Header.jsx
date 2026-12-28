@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { navigate, readCart } from "../lib/store";
-import { products } from "../data/products";
+import { matchRug, products } from "../data/products";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -36,7 +36,7 @@ export default function Header() {
   }, []);
   const nav = [["Shop","/shop"],["Collections","/collections"],["Rug guides","/rug-buying-guide"],["Custom rugs","/custom-rugs"],["Our story","/about"],["Contact","/contact"]];
   const matches = query.trim()
-    ? products.filter(p => [p.name,p.category,p.weave,p.color,p.description].join(" ").toLowerCase().includes(query.trim().toLowerCase())).slice(0,4)
+    ? products.filter(p => matchRug(p, query)).slice(0,4)
     : products.filter(p => p.badge === "Bestseller").slice(0,3);
   const submitSearch = (event) => {
     event.preventDefault();

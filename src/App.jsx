@@ -51,6 +51,11 @@ function RouteView() {
     }
     meta.content = pageMeta[1];
   }, [path, search]);
+  useEffect(() => {
+    const jump = () => document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    window.addEventListener("popstate", jump);
+    return () => window.removeEventListener("popstate", jump);
+  }, []);
   const ctx = { path, key: path + search };
   if (path.startsWith("/product/")) return <ProductDetail {...ctx} />;
   if (path === "/shop" || path === "/search") return <Shop {...ctx} />;
