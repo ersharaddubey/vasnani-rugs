@@ -1,4 +1,5 @@
 import SlideEditor from "../components/SlideEditor";
+import BulkEditPanel from "../components/BulkEditPanel";
 import BulkUploadPanel from "../components/BulkUploadPanel";
 import { useEffect, useRef, useState } from "react";
 import { products, photos, saveProducts, resetProducts } from "../data/products";
@@ -14,6 +15,7 @@ const NAV = [
   { id: "dashboard", label: "Dashboard", icon: "▣" },
   { id: "products", label: "Products", icon: "▦" },
   { id: "bulk-upload", label: "Bulk Product Upload", icon: "⬆" },
+  { id: "bulk-edit", label: "Bulk Price & Details", icon: "✎" },
   { id: "home", label: "Home page", icon: "⌂" },
   { id: "announcement", label: "Announcement", icon: "☰" },
   { id: "about", label: "About", icon: "※" },
@@ -369,6 +371,8 @@ export default function AdminPage({ initialSection } = {}) {
         {section === "bulk-upload" && (
           <BulkUploadPanel onFlash={flash} />
         )}
+
+        {section === "bulk-edit" && <BulkEditPanel />}
 
         {section === "sliders" && <SlideEditor content={content} setContent={setContent} onSave={saveContent} />}
 

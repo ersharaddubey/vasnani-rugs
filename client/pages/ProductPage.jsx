@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { products } from "../data/products";
 import { money, navigate, readCart, writeCart } from "../lib/store";
-import { cm, ownSize, priceFor, sizeGroups, sqft } from "../data/sizes";
+import { otherUnit, ownSize, priceFor, sizeGroups, sizeLabel, sqft } from "../data/sizes";
 import RoomPreview from "../components/RoomPreview";
 import "./product.css";
 
@@ -51,7 +51,7 @@ export default function ProductPage({ path }) {
           <section>
             <h1>{p.name} {p.weave} Rug</h1>
             <p className="pp-tags"><span>✋ Handmade</span><span>🎨 {p.color}</span></p>
-            <p className="pp-price">{money(price)} <small>for {chosen} ft ({cm(chosen)})</small></p>
+            <p className="pp-price">{money(price)} <small>for {sizeLabel(chosen)} ({otherUnit(chosen)})</small></p>
             {sizeGroups(p).map(([label, list]) => <div key={label}>
               <p className="pp-label">{label}, in feet</p>
               <div className="pp-sizes">{list.map((x) => <button type="button" key={x} className={chosen === x ? "on" : ""} aria-pressed={chosen === x} onClick={() => setPick(x)}>{x}<small>{money(priceFor(p, x))}</small></button>)}</div>
@@ -66,7 +66,7 @@ export default function ProductPage({ path }) {
             <dl className="pp-specs">
               <div><dt>PSFT</dt><dd>{money(Math.round(price / sqft(chosen)))} / sqft</dd></div>
               <div><dt>WEAVING</dt><dd>{p.weave}</dd></div>
-              <div><dt>SIZE</dt><dd>{chosen} ft</dd></div>
+              <div><dt>SIZE</dt><dd>{sizeLabel(chosen)}</dd></div>
               <div><dt>MATERIAL</dt><dd>{p.material}</dd></div>
             </dl>
             <p className="pp-tags"><a href="/custom-rugs">📦 Customised sizes</a><a href="/care-instructions">🔒 Care guidance</a><a href="/shipping-returns">🚚 Free delivery above ₹25,000</a></p>
@@ -89,7 +89,7 @@ export default function ProductPage({ path }) {
         <h2>Customer reviews</h2>
         <p>No reviews for this rug yet. <a href={ask("Review of " + p.name)}>Share your experience</a>.</p>
       </div>
-      <div className="pp-bar"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><button type="button" onClick={add}>Add {chosen} ft to cart</button></div>
+      <div className="pp-bar"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><button type="button" onClick={add}>Add {sizeLabel(chosen)} to cart</button></div>
     </main>
   );
 }

@@ -1,5 +1,5 @@
 import { products } from "../data/products";
-import { ownSize, priceFor } from "../data/sizes";
+import { ownSize, priceFor, sizeLabel } from "../data/sizes";
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const API = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
@@ -26,7 +26,7 @@ export function writeCart(items) {
 }
 export const cartRows = (items) => items.map((i) => {
   const p = products.find((x) => x.id === i.id);
-  return { ...i, product: { ...p, size: `${i.size} ft`, price: priceFor(p, i.size) } };
+  return { ...i, product: { ...p, size: sizeLabel(i.size), price: priceFor(p, i.size) } };
 });
 
 export const SHOP_PHONE = "919119602103";

@@ -3,8 +3,14 @@ export const AREA = ["2×3", "3×5", "4×6", "5×7", "5×8", "6×9", "8×10", "9
 export const RUNNERS = ["2.5×6", "2.5×8", "2.5×10", "2.5×12"];
 
 export const ownSize = (p) => p.size.replace(" ft", "");
-const area = (s) => s.split("×").reduce((a, n) => a * Number(n), 1);
-export const cm = (s) => s.split("×").map((n) => Math.round(Number(n) * 30.48)).join(" × ") + " cm";
+// Sizes are in feet ("5×8") or centimetres ("170×240 cm", used by bulk upload).
+const numbers = (s) => String(s).split(/[×x-]/).map((n) => parseFloat(n));
+export const isCm = (s) => /cm/i.test(s) || numbers(s)[0] > 40;
+const feet = (s) => numbers(s).map((n) => (isCm(s) ? n / 30.48 : n));
+const area = (s) => feet(s).reduce((a, n) => a * n, 1);
+export const cm = (s) => feet(s).map((n) => Math.round(n * 30.48)).join(" × ") + " cm";
+export const sizeLabel = (s) => (isCm(s) ? String(s) : `${s} ft`);
+export const otherUnit = (s) => (isCm(s) ? feet(s).map((n) => n.toFixed(1)).join(" × ") + " ft" : cm(s));
 
 export function sizeGroups(p) {
   if (p.unique) return [["One of a kind", [ownSize(p)]]];

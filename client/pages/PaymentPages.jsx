@@ -1,3 +1,4 @@
+import { sizeLabel } from "../data/sizes";
 import { Steps, Story, Ticket } from "../components/OrderKit";
 import { useEffect, useState } from "react";
 import { API, money, readCart, writeCart, cartRows, whatsappUrl } from "../lib/store";
@@ -32,7 +33,7 @@ export function Checkout() {
       customer.address = [customer.address, city, state].join(", ");
       if (!API) {
         const ref = `VR-${Date.now().toString(36).toUpperCase()}`;
-        const link = whatsappUrl([`New order ${ref}`, ...rows.map((i) => `${i.product.name} ${i.size} ft × ${i.qty} = ${money(i.product.price * i.qty)}`), `Items total: ${money(total)}`, customer.name, `${customer.phone}, ${customer.email}`, `${customer.address} - ${customer.pincode}`].join("\n"));
+        const link = whatsappUrl([`New order ${ref}`, ...rows.map((i) => `${i.product.name} ${sizeLabel(i.size)} × ${i.qty} = ${money(i.product.price * i.qty)}`), `Items total: ${money(total)}`, customer.name, `${customer.phone}, ${customer.email}`, `${customer.address} - ${customer.pincode}`].join("\n"));
         window.open(link, "_blank", "noopener");
         setSent({ ref, link });
         setBusy(false);
