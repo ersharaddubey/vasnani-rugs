@@ -2,7 +2,7 @@ import { Story } from "../components/OrderKit";
 import { useEffect, useState } from "react";
 import { matchRug, products } from "../data/products";
 import { money } from "../lib/store";
-import { priceFor, sizeGroups } from "../data/sizes";
+import { priceFor, sizeGroups, sizeLabel } from "../data/sizes";
 import "./shop.css";
 
 const size = (p) => sizeGroups(p).flatMap(([, list]) => list);
@@ -114,7 +114,7 @@ export default function ShopPage({ path }) {
                 </div>
                 <a className="shop-room" href={"/contact?subject=" + encodeURIComponent("View in my room: " + p.name)}>View in your room ⛶</a>
                 <h3><a href={`/product/${p.id}`}>{p.name}</a></h3>
-                <p>{p.weave} - {p.material}</p><p>{chosen(p) ? `${chosen(p)} ft` : p.size}</p><b>{money(cost(p))}</b>
+                <p>{p.weave} - {p.material}</p><p>{chosen(p) ? sizeLabel(chosen(p)) : p.size}</p><b>{money(cost(p))}</b>
               </article>
             ))}
           </div>
