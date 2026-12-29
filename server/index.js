@@ -2,12 +2,15 @@ import express from 'express';
 import mongoose from 'mongoose';
 import { fileURLToPath } from 'node:url';
 import { createApp } from './app.js';
+import { catalogStore } from './catalog.js';
 
 let saveEnquiry = null;
 let saveOrder = null;
 let recordPayment = null;
+let catalog = null;
 if (process.env.MONGO_URL) {
   await mongoose.connect(process.env.MONGO_URL);
+  catalog = catalogStore(mongoose);
   const Enquiry = mongoose.model('Enquiry', new mongoose.Schema({ name: String, contact: String, message: String }, { timestamps: true }));
   saveEnquiry = (doc) => Enquiry.create(doc);
 
@@ -27,7 +30,7 @@ if (process.env.MONGO_URL) {
 } else {
   console.warn('MONGO_URL not set: orders and enquiries are NOT saved.');
 }
-const app = createApp({ saveEnquiry, saveOrder, recordPayment });
+const app = createApp({ saveEnquiry, saveOrder, recordPayment, catalog });
 // Same-origin hosting: build with VITE_BASE=/ and this server also serves the site.
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
 app.use(express.static(dist));

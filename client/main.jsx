@@ -9,9 +9,11 @@ import './theme.css'
 import './lume.css'
 import App from './App.jsx'
 import './layout.css'
+import { loadRemoteProducts } from './data/products'
+import { API } from './lib/store'
 
-createRoot(document.getElementById('root')).render(
+loadRemoteProducts(API).then(() => createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
   </StrictMode>,
-)
+))

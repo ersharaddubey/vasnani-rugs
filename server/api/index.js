@@ -3,6 +3,7 @@
  * Imports createApp; client data paths resolved via symlink-style relative import.
  */
 import mongoose from 'mongoose';
+import { catalogStore } from '../catalog.js';
 import { createApp } from '../app.js';
 
 const g = globalThis;
@@ -62,6 +63,7 @@ async function mongoHandlers() {
       );
 
     g.__vasnani_handlers = {
+      catalog: catalogStore(mongoose),
       saveEnquiry: (doc) => Enquiry.create(doc),
       saveOrder: (doc) => Order.create(doc),
       recordPayment: async (orderId, event) => {
