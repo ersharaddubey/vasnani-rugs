@@ -34,15 +34,15 @@ export const ROOMS = [
   { id: "living", name: "Living room", tip: "Keep at least the front legs of the sofa and chairs on the rug.", items: [
     ["Small living room", "5×8", living(170)], ["Three-seater sofa", "6×9", living(210)], ["L-shaped sofa", "8×10", sectional]] },
   { id: "bedroom", name: "Bedroom", tip: "Let the rug show 45–90 cm at the sides and foot of the bed.", items: [
-    ["Queen bed", "8×10", bed(152)], ["King bed", "9×12", bed(183)], ["Bedside runner", "2.5×6", bedside, 130]] },
+    ["Queen bed", "8×10", bed(152)], ["King bed", "9×12", bed(183)], ["Bedside runner", "2×6", bedside, 130]] },
   { id: "dining", name: "Dining room", tip: "Allow about 60 cm past the table so chairs stay on the rug when pulled out.", items: [
     ["4 seats", "8×10", dining(100, 100, 1, true, true)], ["6 seats", "9×12", dining(180, 90, 2, true)], ["8 seats", "10×14", dining(240, 100, 3, true)]] },
   { id: "hall", name: "Hall", tip: "In a large hall, size the rug to the seating group, not to the walls.", items: [
     ["Medium hall", "8×10", openPlan], ["Large hall", "9×12", openPlan], ["Very large or open plan", "10×14", openPlan]] },
   { id: "kitchen", name: "Kitchen", tip: "Choose a flat weave that is easy to clean, with a non-slip pad, clear of the stove flame.", items: [
-    ["In front of the sink", "2×3", counter], ["Short counter", "2.5×6", counter], ["Long counter", "2.5×8", counter]] },
+    ["In front of the sink", "2×3", counter], ["Short counter", "2×6", counter], ["Long counter", "2×8", counter]] },
   { id: "entry", name: "Entry and passage", tip: "Check door clearance, and leave floor showing on both sides of a runner.", items: [
-    ["Entrance", "3×5", door], ["Passage", "2.5×8", passage], ["Long corridor", "2.5×12", passage]] },
+    ["Entrance", "3×5", door], ["Passage", "2×8", passage], ["Long corridor", "2×12", passage]] },
   { id: "study", name: "Study and kids room", tip: "Use a low pile under a desk chair so it rolls and slides easily.", items: [
     ["Home office", "5×8", desk], ["Small kids room", "5×7", kids], ["Large kids room", "6×9", kids]] },
 ];

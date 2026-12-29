@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { products, saveProducts } from "../data/products";
-import { AREA, RUNNERS, ownSize, priceFor, sizeGroups, sizeLabel } from "../data/sizes";
+import { ALL_SIZES, ownSize, priceFor, sizeGroups, sizeLabel } from "../data/sizes";
 import { DETAIL_FIELDS, applyBulk } from "../lib/bulkEdit";
 import { money } from "../lib/store";
 
@@ -15,7 +15,7 @@ export default function BulkEditPanel() {
   const [msg, setMsg] = useState("");
 
   const ownSizes = [...new Set(list.map(ownSize))];
-  const allSizes = [...new Set([...ownSizes, ...AREA, ...RUNNERS])];
+  const allSizes = [...new Set([...ALL_SIZES, ...ownSizes])];
   const shown = list.filter((p) =>
     (!sizeFilter || ownSize(p) === sizeFilter) &&
     [p.name, p.category, p.weave, p.material, p.collection].join(" ").toLowerCase().includes(find.trim().toLowerCase())
