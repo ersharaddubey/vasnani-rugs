@@ -57,6 +57,25 @@ export function readColors(data) {
   return { colors, tone };
 }
 
+/** A first guess from the pixels (80x80). The admin checks it before updating. */
+export function guessPattern(data, size = 80) {
+  const light = [], rows = Array(size).fill(0), cols = Array(size).fill(0);
+  for (let i = 0; i < data.length; i += 4) {
+    const v = (data[i] + data[i + 1] + data[i + 2]) / 3, n = i / 4;
+    light.push(v);
+    rows[Math.floor(n / size)] += v / size;
+    cols[n % size] += v / size;
+  }
+  const spread = (list) => {
+    const mean = list.reduce((a, b) => a + b, 0) / list.length;
+    return Math.sqrt(list.reduce((a, b) => a + (b - mean) ** 2, 0) / list.length);
+  };
+  const all = spread(light), r = spread(rows), c = spread(cols);
+  if (all < 12) return "Solid";
+  if (Math.max(r, c) > all * 0.6 && Math.max(r, c) > Math.min(r, c) * 3) return "Striped";
+  return all < 26 ? "Textured" : "Abstract";
+}
+
 /** Looks at the centre of the photo so that the floor around the rug is left out. */
 export function analyzeImage(url) {
   return new Promise((resolve, reject) => {
@@ -68,7 +87,8 @@ export function analyzeImage(url) {
         canvas.width = canvas.height = 80;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, img.width * 0.3, img.height * 0.3, img.width * 0.4, img.height * 0.5, 0, 0, 80, 80);
-        resolve(readColors(ctx.getImageData(0, 0, 80, 80).data));
+        const { data } = ctx.getImageData(0, 0, 80, 80);
+        resolve({ ...readColors(data), pattern: guessPattern(data) });
       } catch (e) { reject(e); }
     };
     img.onerror = () => reject(new Error("Image could not be read."));

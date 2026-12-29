@@ -255,6 +255,19 @@ export function loadProductOverrides() {
   } catch { /* ignore corrupt storage */ }
 }
 
+/** Show the MongoDB catalogue to visitors. The admin page keeps this browser's unpublished edits. */
+export async function loadRemoteProducts(api) {
+  try {
+    if (window.location.pathname.includes("/admin") && localStorage.getItem(STORAGE_KEY)) return;
+    const res = await fetch(`${api}/api/products`, { signal: AbortSignal.timeout(3000) });
+    const list = (await res.json()).products;
+    if (!res.ok || !Array.isArray(list) || !list.length) return;
+    products.length = 0;
+    products.push(...list);
+    rooms.forEach((r) => { r.count = products.filter((p) => p.category === r.name).length; });
+  } catch { /* server unreachable: keep the built-in catalogue */ }
+}
+
 /** Persist the current catalogue and notify the app. */
 export function saveProducts(list) {
   const next = cloneProducts(list);

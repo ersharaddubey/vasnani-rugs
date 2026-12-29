@@ -3,6 +3,7 @@
  * Deploy from repo root. Routes under /api/* hit this function.
  */
 import mongoose from 'mongoose';
+import { catalogStore } from '../server/catalog.js';
 import { createApp } from '../server/app.js';
 
 const g = globalThis;
@@ -62,6 +63,7 @@ async function mongoHandlers() {
       );
 
     g.__vasnani_handlers = {
+      catalog: catalogStore(mongoose),
       saveEnquiry: (doc) => Enquiry.create(doc),
       saveOrder: (doc) => Order.create(doc),
       recordPayment: async (orderId, event) => {

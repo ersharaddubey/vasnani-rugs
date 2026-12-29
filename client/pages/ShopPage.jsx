@@ -13,6 +13,7 @@ const groups = [
   ["size", "Size (cm)", size],
   ["color", "Color", (p) => (p.colors?.length ? p.colors : p.family)],
   ["multi", "Colour mix", (p) => (p.colors?.length > 1 ? "Multicolour" : p.colors?.length ? "Single colour" : null)],
+  ["combo", "Colour combination", (p) => (p.colors?.length > 1 ? p.colors.slice(0, 2).join(" & ") : null)],
   ["tone", "Tone", (p) => p.tone],
   ["material", "Material", (p) => p.material],
   ["price", "Price range", (p) => prices.find(([, a, b]) => p.price >= a && p.price < b)?.[0], prices.map((x) => x[0])],

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API } from "../lib/store";
 import { products, saveProducts } from "../data/products";
 import { PATTERNS, analyzeImage, buildDescription, buildName, uniqueWord } from "../lib/autoTag";
 
@@ -11,6 +12,20 @@ export default function AutoTagPanel() {
   const [before, setBefore] = useState(null);
   const [msg, setMsg] = useState("");
   const targets = products.filter(isModern);
+  const [key, setKey] = useState("");
+
+  const publish = async () => {
+    if (!confirm(`Replace the live catalogue with these ${products.length} products?`)) return;
+    setBusy("Publishing…");
+    try {
+      const res = await fetch(`${API}/api/products`, { method: "PUT", headers: { "Content-Type": "application/json", "x-admin-key": key.trim() }, body: JSON.stringify({ products }) });
+      const data = await res.json().catch(() => ({}));
+      setMsg(res.ok ? `${data.saved} products saved to MongoDB.` : data.error || `Publish failed (${res.status}). Check the API server.`);
+    } catch {
+      setMsg("API server could not be reached. Check VITE_API_URL.");
+    }
+    setBusy("");
+  };
 
   const scan = async () => {
     setMsg("");
@@ -22,9 +37,9 @@ export default function AutoTagPanel() {
       const p = targets[i];
       setBusy(`Scanning ${i + 1}/${targets.length}…`);
       try {
-        const { colors, tone } = await analyzeImage(p.image);
+        const { colors, tone, pattern: guess } = await analyzeImage(p.image);
         const word = uniqueWord(used, i);
-        const pattern = p.pattern || "";
+        const pattern = PATTERNS.includes(p.pattern) ? p.pattern : guess;
         out.push({ id: p.id, image: p.image, old: p.name, word, colors, tone, pattern, name: buildName(word, colors, pattern) });
       } catch {
         failed++;
@@ -79,8 +94,12 @@ export default function AutoTagPanel() {
             {rows.length > 0 && <button type="button" className="admin-btn primary" onClick={apply}>Update {rows.length}</button>}
           </div>
         </div>
-        <p className="admin-note">Colours are read from each photo. Check them, pick a pattern, and edit any name before updating.</p>
+        <p className="admin-note">Colours are read from each photo and the pattern is guessed. Check both, edit any name, then update and publish.</p>
         <label className="admin-note"><input type="checkbox" checked={tufted} onChange={(e) => setTufted(e.target.checked)} /> Set weave to Hand Tufted</label>
+        <p className="admin-note">
+          <input type="password" aria-label="Admin key" placeholder="ADMIN_KEY" value={key} onChange={(e) => setKey(e.target.value)} />{" "}
+          <button type="button" className="admin-btn primary" disabled={!!busy || !key.trim() || rows.length > 0} onClick={publish}>Publish to MongoDB</button>
+        </p>
         {rows.length > 0 && (
           <>
             <label className="admin-note">Pattern for all scanned{" "}

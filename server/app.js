@@ -6,7 +6,7 @@ import { ownSize, priceFor } from '../client/data/sizes.js';
 const API_VERSION = '2025-01-01';
 const clean = (v) => (typeof v === 'string' ? v.trim() : '');
 
-export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = null, saveOrder = null, recordPayment = null } = {}) {
+export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = null, saveOrder = null, recordPayment = null, catalog = null } = {}) {
   const mode = env.CASHFREE_ENV === 'production' ? 'production' : 'sandbox';
   const host = mode === 'production' ? 'https://api.cashfree.com/pg' : 'https://sandbox.cashfree.com/pg';
   const site = clean(env.SITE_URL).replace(/\/$/, '');
@@ -17,9 +17,16 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
 
   const app = express();
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '10kb', verify: (req, res, buf) => { req.rawBody = buf.toString('utf8'); } }));
+  const smallJson = express.json({ limit: '10kb', verify: (req, res, buf) => { req.rawBody = buf.toString('utf8'); } });
+  const isAdmin = (req) => {
+    const given = Buffer.from(req.get('x-admin-key') || '');
+    const key = Buffer.from(clean(env.ADMIN_KEY));
+    return !!key.length && given.length === key.length && crypto.timingSafeEqual(given, key);
+  };
+  // The catalogue upload is large, so it has its own parser (after the key check).
+  app.use((req, res, next) => (req.method === 'PUT' && req.path === '/api/products' ? next() : smallJson(req, res, next)));
   app.use('/api', (req, res, next) => {
-    if (site) res.set({ 'Access-Control-Allow-Origin': new URL(site).origin, 'Access-Control-Allow-Headers': 'Content-Type, x-admin-key', Vary: 'Origin' });
+    if (site) res.set({ 'Access-Control-Allow-Origin': new URL(site).origin, 'Access-Control-Allow-Headers': 'Content-Type, x-admin-key', 'Access-Control-Allow-Methods': 'GET, POST, PUT', Vary: 'Origin' });
     return req.method === 'OPTIONS' ? res.sendStatus(204) : next();
   });
   const limiter = (max) => {
@@ -37,6 +44,26 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
   const statusLimit = limiter(30);
   const uploadLimit = limiter(60);
 
+  app.get('/api/products', limiter(120), async (_req, res) => {
+    try { res.json({ products: catalog ? await catalog.list() : [] }); }
+    catch (e) { console.error(e.message); res.status(500).json({ error: 'Could not load products.' }); }
+  });
+
+  app.put('/api/products', limit, (req, res, next) => (isAdmin(req) ? next() : res.status(401).json({ error: 'Not allowed. Check ADMIN_KEY.' })),
+    express.json({ limit: '4mb' }), async (req, res) => {
+      if (!catalog) return res.status(503).json({ error: 'MongoDB is not configured. Set MONGO_URL on the server.' });
+      const list = req.body?.products;
+      const valid = Array.isArray(list) && list.length > 0 && list.length <= 3000 && list.every((p) =>
+        p && Number.isInteger(p.id) && clean(p.name) && Number(p.price) > 0 && typeof p.image === 'string' && !/^(data|blob):/.test(p.image));
+      if (!valid) return res.status(400).json({ error: 'Every product needs an id, name, price and an uploaded image URL.' });
+      if (new Set(list.map((p) => p.id)).size !== list.length || new Set(list.map((p) => clean(p.name).toLowerCase())).size !== list.length)
+        return res.status(400).json({ error: 'Product ids and names must be unique.' });
+      try {
+        await catalog.save(list.map(({ _id, ...p }) => p));
+        res.json({ saved: list.length });
+      } catch (e) { console.error(e.message); res.status(500).json({ error: 'Could not save products.' }); }
+    });
+
   app.post('/api/orders', limit, async (req, res) => {
     if (!ready) return res.status(503).json({ error: 'Online payment is not configured yet.' });
     const { items, customer = {} } = req.body || {};
@@ -47,8 +74,12 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
     const lines = [];
     let amount = 0;
     const totals = new Map();
+    let catalogue = [];
+    try { if (catalog) catalogue = await catalog.list(); }
+    catch (e) { console.error(e.message); return res.status(502).json({ error: 'Could not check product prices. Please try again.' }); }
+    if (!catalogue.length) catalogue = products;
     for (const row of items) {
-      const product = products.find((p) => p.id === Number(row?.id));
+      const product = catalogue.find((p) => p.id === Number(row?.id));
       const qty = Number(row?.qty);
       const size = product && (row.size === undefined ? ownSize(product) : String(row.size));
       const price = product && priceFor(product, size);
@@ -117,9 +148,7 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
     res.json({ configured: cloudReady, cloudName: cloudReady ? cloudName : null });
   });
   app.post('/api/upload/signature', uploadLimit, (req, res) => {
-    const given = Buffer.from(req.get('x-admin-key') || '');
-    const key = Buffer.from(clean(env.ADMIN_KEY));
-    if (!key.length || given.length !== key.length || !crypto.timingSafeEqual(given, key)) return res.status(401).json({ error: 'Upload not allowed. Check ADMIN_KEY on the server.' });
+    if (!isAdmin(req)) return res.status(401).json({ error: 'Upload not allowed. Check ADMIN_KEY on the server.' });
     if (!cloudReady) {
       return res.status(503).json({ error: 'Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET on the server.' });
     }
