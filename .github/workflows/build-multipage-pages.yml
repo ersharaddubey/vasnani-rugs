@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: multipage-pages-build
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -24,6 +24,7 @@ jobs:
         with:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -44,31 +45,44 @@ jobs:
 
       - name: Publish to GitHub Pages docs folder
         run: |
-          set -e
-          rm -rf docs
-          mkdir -p docs
-          cp -R dist/. docs/
-          cp docs/index.html docs/404.html
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs
-          if git diff --cached --quiet; then
-            echo "No generated Pages changes to publish."
+
+          publish_docs() {
+            rm -rf docs
+            mkdir -p docs
+            cp -R dist/. docs/
+            cp docs/index.html docs/404.html
+            git add -A docs
+            if git diff --cached --quiet; then
+              echo "No generated Pages changes to publish."
+              return 1
+            fi
+            git commit -m "deploy: publish latest editorial storefront"
+            return 0
+          }
+
+          if ! publish_docs; then
             exit 0
           fi
-          git commit -m "deploy: publish latest editorial storefront"
-          # Concurrent Pages/bot pushes on main often break a single rebase
-          for i in 1 2 3 4 5; do
-            git fetch origin main
-            if git rebase origin/main; then
-              if git push origin HEAD:main; then
-                echo "Published docs on attempt $i"
-                exit 0
-              fi
+
+          for i in 1 2 3 4 5 6 7 8; do
+            if git push origin HEAD:main; then
+              echo "Published docs on attempt $i"
+              exit 0
             fi
-            echo "Publish attempt $i failed; retrying…"
-            git rebase --abort 2>/dev/null || true
-            sleep $((i * 2))
+            echo "Push attempt $i failed; syncing with origin/main and retrying…"
+            git fetch origin main
+            git reset --hard origin/main
+            # dist/ is untracked after hard reset; rebuild not needed — copy from workspace
+            if [ ! -d dist ]; then
+              echo "dist missing after reset; rebuilding…"
+              npm run build
+            fi
+            publish_docs || exit 0
+            sleep $((i * 3))
           done
+
           echo "Failed to publish docs after retries"
           exit 1
