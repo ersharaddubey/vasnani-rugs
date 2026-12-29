@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { API } from "../lib/store";
 import { products, saveProducts } from "../data/products";
-import { PATTERNS, analyzeImage, buildDescription, buildName, uniqueWord } from "../lib/autoTag";
+import { PATTERNS, analyzeImage, buildDescription, buildName, fingerprint, samePhoto, uniqueWord } from "../lib/autoTag";
 
 const isModern = (p) => p.collection === "Modern" || /\bmodern\b/i.test(p.name);
 
@@ -25,6 +25,38 @@ export default function AutoTagPanel() {
       setMsg("API server could not be reached. Check VITE_API_URL.");
     }
     setBusy("");
+  };
+
+  const [dupes, setDupes] = useState([]);
+
+  const findDupes = async () => {
+    setMsg("");
+    const seen = [], found = [];
+    let failed = 0;
+    for (let i = 0; i < products.length; i++) {
+      const p = products[i];
+      setBusy(`Checking ${i + 1}/${products.length}…`);
+      try {
+        const print = await fingerprint(p.image);
+        const first = seen.find((s) => samePhoto(s.print, print));
+        if (first) found.push({ keep: first.p, extra: p, remove: true });
+        else seen.push({ p, print });
+      } catch {
+        failed++;
+      }
+    }
+    setDupes(found);
+    setBusy("");
+    setMsg(`${found.length} duplicate(s) found.${failed ? ` ${failed} image(s) could not be checked.` : ""}`);
+  };
+
+  const removeDupes = () => {
+    const ids = new Set(dupes.filter((d) => d.remove).map((d) => d.extra.id));
+    if (!confirm(`Delete ${ids.size} duplicate product(s)? ${products.length - ids.size} will remain.`)) return;
+    setBefore([...products]);
+    saveProducts(products.filter((p) => !ids.has(p.id)));
+    setDupes([]);
+    setMsg(`${ids.size} duplicate(s) deleted.`);
   };
 
   const scan = async () => {
@@ -96,6 +128,26 @@ export default function AutoTagPanel() {
         </div>
         <p className="admin-note">Colours are read from each photo and the pattern is guessed. Check both, edit any name, then update and publish.</p>
         <label className="admin-note"><input type="checkbox" checked={tufted} onChange={(e) => setTufted(e.target.checked)} /> Set weave to Hand Tufted</label>
+        <p className="admin-note">
+          <button type="button" className="admin-btn" disabled={!!busy || rows.length > 0} onClick={findDupes}>Find duplicate photos</button>{" "}
+          {dupes.length > 0 && <button type="button" className="admin-btn primary" disabled={!!busy} onClick={removeDupes}>Delete {dupes.filter((d) => d.remove).length} duplicates</button>}
+        </p>
+        {dupes.length > 0 && (
+          <div className="admin-table-wrap">
+            <table className="admin-table">
+              <thead><tr><th>Delete</th><th>Keep</th><th>Duplicate</th></tr></thead>
+              <tbody>
+                {dupes.map((d) => (
+                  <tr key={d.extra.id}>
+                    <td><input type="checkbox" aria-label={`Delete ${d.extra.name}`} checked={d.remove} onChange={() => setDupes((list) => list.map((x) => (x === d ? { ...x, remove: !x.remove } : x)))} /></td>
+                    <td><img className="admin-thumb" src={d.keep.image} alt="" loading="lazy" /> {d.keep.name}</td>
+                    <td><img className="admin-thumb" src={d.extra.image} alt="" loading="lazy" /> {d.extra.name}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
         <p className="admin-note">
           <input type="password" aria-label="Admin key" placeholder="ADMIN_KEY" value={key} onChange={(e) => setKey(e.target.value)} />{" "}
           <button type="button" className="admin-btn primary" disabled={!!busy || !key.trim() || rows.length > 0} onClick={publish}>Publish to MongoDB</button>

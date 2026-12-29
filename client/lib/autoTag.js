@@ -113,3 +113,30 @@ export const buildName = (word, colors, pattern) =>
 export function buildDescription({ name, weave, colors, pattern, material }) {
   return `${name} ${weave} Rug in ${colors.join(", ").toLowerCase()}. A ${pattern ? pattern.toLowerCase() + " " : ""}modern carpet in ${String(material || "wool").toLowerCase()} for living rooms, bedrooms and dining spaces. Available in multiple sizes.`;
 }
+
+/** Small copy of the whole photo, used to spot the same picture uploaded twice. */
+export function fingerprint(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 32;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, 32, 32);
+        resolve({ ratio: img.width / img.height, data: ctx.getImageData(0, 0, 32, 32).data });
+      } catch (e) { reject(e); }
+    };
+    img.onerror = () => reject(new Error("Image could not be read."));
+    img.src = url.replace("/image/upload/", "/image/upload/w_300,c_limit/");
+  });
+}
+
+/** Same shape and almost identical pixels. A colour variant of a design differs far more. */
+export function samePhoto(a, b) {
+  if (Math.abs(a.ratio - b.ratio) > 0.02) return false;
+  let diff = 0;
+  for (let i = 0; i < a.data.length; i++) diff += Math.abs(a.data[i] - b.data[i]);
+  return diff / a.data.length < 3;
+}
