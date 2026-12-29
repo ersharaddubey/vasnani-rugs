@@ -43,7 +43,12 @@ function xhrUpload(url, body, onProgress) {
       try {
         const json = JSON.parse(xhr.responseText);
         if (xhr.status >= 200 && xhr.status < 300) resolve(json);
-        else reject(new Error(json.error?.message || "Upload failed."));
+        else {
+          const err = new Error(`Cloudinary: ${json.error?.message || "Upload failed."}`);
+          // Wrong API key/secret/preset: every other file will fail the same way.
+          err.fatal = xhr.status === 401;
+          reject(err);
+        }
       } catch {
         reject(new Error("Invalid upload response."));
       }
@@ -75,22 +80,62 @@ async function uploadUnsigned(file, onProgress) {
   return data.secure_url || data.url;
 }
 
+const KEY_STORE = "vasnani-upload-key";
+const FOLDER = "vasnani-rugs/products";
+// Cloudinary accepts a signature for 1 hour, so one is reused for a whole bulk import.
+const SIG_TTL = 45 * 60 * 1000;
+let cached = null; // { key, sig, at }
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const fatal = (message, status) => Object.assign(new Error(message), { fatal: true, status });
+
+/** Ask for the upload key once per tab session. */
+function getUploadKey() {
+  let key = sessionStorage.getItem(KEY_STORE);
+  if (key) return key;
+  key = (window.prompt("Upload key (server ADMIN_KEY):") || "").trim();
+  if (!key) throw fatal("Upload key not entered.");
+  sessionStorage.setItem(KEY_STORE, key);
+  return key;
+}
+
+async function getSignature() {
+  const key = getUploadKey();
+  if (cached && cached.key === key && Date.now() - cached.at < SIG_TTL) return cached.sig;
+
+  for (let attempt = 1; ; attempt++) {
+    let res;
+    try {
+      res = await fetch(`${API}/api/upload/signature`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-key": key },
+        body: JSON.stringify({ folder: FOLDER }),
+        signal: AbortSignal.timeout(20000),
+      });
+    } catch {
+      if (attempt >= 3) throw fatal("Upload server is not reachable. Try again.");
+      await sleep(2000 * attempt);
+      continue;
+    }
+    if (res.status === 429) {
+      if (attempt >= 3) throw fatal("Too many requests. Try again in a minute.");
+      await sleep(61000);
+      continue;
+    }
+    const sig = await res.json().catch(() => ({}));
+    if (res.ok) {
+      cached = { key, sig, at: Date.now() };
+      return sig;
+    }
+    // Only a rejected key is forgotten; other errors keep it.
+    if (res.status === 401) sessionStorage.removeItem(KEY_STORE);
+    throw fatal(sig.error || "Could not get upload signature.", res.status);
+  }
+}
+
 /** Signed upload via your API server (ADMIN_KEY + Cloudinary secret on server). */
 async function uploadSigned(file, onProgress) {
-  const key =
-    sessionStorage.getItem("vasnani-upload-key") ||
-    window.prompt("Upload key (server ADMIN_KEY):") ||
-    "";
-  const sigRes = await fetch(`${API}/api/upload/signature`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-admin-key": key },
-    body: JSON.stringify({ folder: "vasnani-rugs/products" }),
-  });
-  const sig = await sigRes.json();
-  if (sigRes.ok) sessionStorage.setItem("vasnani-upload-key", key);
-  else sessionStorage.removeItem("vasnani-upload-key");
-  if (!sigRes.ok) throw new Error(sig.error || "Could not get upload signature.");
-
+  const sig = await getSignature();
   const body = new FormData();
   body.append("file", file);
   body.append("api_key", sig.apiKey);
@@ -99,22 +144,27 @@ async function uploadSigned(file, onProgress) {
   body.append("folder", sig.folder);
 
   const url = `https://api.cloudinary.com/v1_1/${sig.cloudName}/image/upload`;
-  const data = await xhrUpload(url, body, onProgress);
-  return data.secure_url || data.url;
+  try {
+    const data = await xhrUpload(url, body, onProgress);
+    return data.secure_url || data.url;
+  } catch (err) {
+    cached = null;
+    throw err;
+  }
 }
 
 /**
  * Upload an image to Cloudinary.
- * Prefers signed API when VITE_API_URL is set; otherwise unsigned preset.
+ * Uses the signed API when VITE_API_URL is set; otherwise the unsigned preset.
  */
 export async function uploadToCloudinary(file, onProgress) {
   if (API) {
     try {
       return await uploadSigned(file, onProgress);
     } catch (err) {
-      // Fall through to unsigned if API is misconfigured
-      const msg = err?.message || "";
-      if (!/not configured|not set|ADMIN_KEY|signature/i.test(msg)) throw err;
+      // Fall back only when the server has no Cloudinary config and a preset exists.
+      const { cloudName, uploadPreset } = getCloudinaryConfig();
+      if (err.status !== 503 || !cloudName || !uploadPreset) throw err;
     }
   }
   return uploadUnsigned(file, onProgress);

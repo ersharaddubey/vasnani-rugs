@@ -35,6 +35,7 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
   };
   const limit = limiter(10);
   const statusLimit = limiter(30);
+  const uploadLimit = limiter(60);
 
   app.post('/api/orders', limit, async (req, res) => {
     if (!ready) return res.status(503).json({ error: 'Online payment is not configured yet.' });
@@ -109,13 +110,15 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
     catch { res.status(500).json({ error: 'Could not save the enquiry.' }); }
   });
 
-  const cloudReady = !!(env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET);
+  // Trim: a stray space or newline pasted into the env causes Cloudinary 401.
+  const [cloudName, apiKey, apiSecret] = ['CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET'].map((k) => clean(env[k]));
+  const cloudReady = !!(cloudName && apiKey && apiSecret);
   app.get('/api/upload/status', (_req, res) => {
-    res.json({ configured: cloudReady, cloudName: cloudReady ? env.CLOUDINARY_CLOUD_NAME : null });
+    res.json({ configured: cloudReady, cloudName: cloudReady ? cloudName : null });
   });
-  app.post('/api/upload/signature', limit, (req, res) => {
+  app.post('/api/upload/signature', uploadLimit, (req, res) => {
     const given = Buffer.from(req.get('x-admin-key') || '');
-    const key = Buffer.from(env.ADMIN_KEY || '');
+    const key = Buffer.from(clean(env.ADMIN_KEY));
     if (!key.length || given.length !== key.length || !crypto.timingSafeEqual(given, key)) return res.status(401).json({ error: 'Upload not allowed. Check ADMIN_KEY on the server.' });
     if (!cloudReady) {
       return res.status(503).json({ error: 'Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET on the server.' });
@@ -123,9 +126,9 @@ export function createApp({ env = process.env, fetchImpl = fetch, saveEnquiry = 
     const folder = 'vasnani-rugs/products';
     const timestamp = Math.round(Date.now() / 1000);
     const params = { folder, timestamp };
-    const toSign = Object.keys(params).sort().map((k) => `${k}=${params[k]}`).join('&') + env.CLOUDINARY_API_SECRET;
+    const toSign = Object.keys(params).sort().map((k) => `${k}=${params[k]}`).join('&') + apiSecret;
     const signature = crypto.createHash('sha1').update(toSign).digest('hex');
-    res.json({ cloudName: env.CLOUDINARY_CLOUD_NAME, apiKey: env.CLOUDINARY_API_KEY, timestamp, folder, signature });
+    res.json({ cloudName, apiKey, timestamp, folder, signature });
   });
 
   return app;

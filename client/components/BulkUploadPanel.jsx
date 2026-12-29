@@ -246,6 +246,7 @@ export default function BulkUploadPanel({ onFlash }) {
 
     const created = [];
     const failed = [];
+    let stopReason = "";
     const sizeUnit = common.sizeUnit || "cm";
 
     try {
@@ -273,6 +274,11 @@ export default function BulkUploadPanel({ onFlash }) {
             name: d.name || d.imageName,
             error: err?.message || "Upload failed",
           });
+          // Key or config problem: stop instead of failing every remaining file.
+          if (err?.fatal) {
+            stopReason = err.message;
+            break;
+          }
         }
 
         setImportProgress({
@@ -295,14 +301,16 @@ export default function BulkUploadPanel({ onFlash }) {
       }
 
       const result = {
-        ok: failed.length === 0,
+        ok: failed.length === 0 && !stopReason,
         created: created.length,
         failed: failed.length,
         failures: failed,
       };
       setImportResult(result);
 
-      if (failed.length === 0) {
+      if (stopReason) {
+        flash(`Import stopped (${created.length} added): ${stopReason}`, true);
+      } else if (failed.length === 0) {
         flash(
           `Bulk import complete — ${created.length} product(s) added to catalogue.`
         );
