@@ -305,7 +305,7 @@ export default function AdminPage({ initialSection } = {}) {
                     </label>
                     <label>Category
                       <select value={form.category} onChange={(e) => setField("category", e.target.value)}>
-                        {["Living Room","Dining Room","Bedroom","Hallway","Kids Room"].map((x) => <option key={x}>{x}</option>)}
+                        {["Living Room","Bedroom","Dining Room","Hall","Kitchen","Entry & Passage","Study Room","Kids Room"].map((x) => <option key={x}>{x}</option>)}
                       </select>
                     </label>
                     <label>Weave

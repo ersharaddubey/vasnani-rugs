@@ -1,7 +1,7 @@
 import { ownSize, sqft } from "../data/sizes.js";
 
 export const DETAIL_FIELDS = [
-  ["category", "Room", ["Living Room", "Dining Room", "Bedroom", "Hallway", "Kids Room"]],
+  ["category", "Room", ["Living Room", "Bedroom", "Dining Room", "Hall", "Kitchen", "Entry & Passage", "Study Room", "Kids Room"]],
   ["weave", "Weave", ["Hand Knotted", "Hand Tufted", "Flat Weave", "Hand Loom"]],
   ["material", "Material", ["Wool", "Wool and silk", "Silk", "Cotton", "Jute", "Viscose"]],
   ["style", "Style", ["Traditional", "Modern", "Transitional", "Tribal", "Contemporary"]],

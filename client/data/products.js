@@ -196,7 +196,6 @@ export const rooms = [
   { name: "Hallway", image: photos[6] },
 ];
 
-rooms.forEach((r) => { r.count = products.filter((p) => p.category === r.name).length; });
 
 export const weaves = [
   { name: "Hand Knotted", desc: "Each knot tied by hand — the highest form of craftsmanship." },
@@ -237,9 +236,20 @@ products.forEach((p) => {
 
 const STORAGE_KEY = "vasnani-products-v1";
 
+export const ROOMS = ["Living Room", "Bedroom", "Dining Room", "Hall", "Kitchen", "Entry & Passage", "Study Room", "Kids Room"];
+export const roomName = (name) => (name === "Hallway" ? "Entry & Passage" : name);
+
+/** Rooms a rug is listed under. Modern rugs come in every size, so they suit every room; runners suit narrow spaces. */
+export function roomsOf(p) {
+  if (p.unique || p.style !== "Modern" || p.collection !== "Modern") return [roomName(p.category)];
+  return p.shape === "Runner" ? ["Hall", "Kitchen", "Entry & Passage"] : ROOMS;
+}
+
 function cloneProducts(list) {
   return JSON.parse(JSON.stringify(list));
 }
+
+rooms.forEach((r) => { r.count = products.filter((p) => roomsOf(p).includes(roomName(r.name))).length; });
 
 /** Load any admin overrides from localStorage (browser only). */
 export function loadProductOverrides() {
@@ -251,7 +261,7 @@ export function loadProductOverrides() {
     if (!Array.isArray(saved) || !saved.length) return;
     products.length = 0;
     products.push(...saved);
-    rooms.forEach((r) => { r.count = products.filter((p) => p.category === r.name).length; });
+    rooms.forEach((r) => { r.count = products.filter((p) => roomsOf(p).includes(roomName(r.name))).length; });
   } catch { /* ignore corrupt storage */ }
 }
 
@@ -264,7 +274,7 @@ export async function loadRemoteProducts(api) {
     if (!res.ok || !Array.isArray(list) || !list.length) return;
     products.length = 0;
     products.push(...list);
-    rooms.forEach((r) => { r.count = products.filter((p) => p.category === r.name).length; });
+    rooms.forEach((r) => { r.count = products.filter((p) => roomsOf(p).includes(roomName(r.name))).length; });
   } catch { /* server unreachable: keep the built-in catalogue */ }
 }
 
@@ -273,7 +283,7 @@ export function saveProducts(list) {
   const next = cloneProducts(list);
   products.length = 0;
   products.push(...next);
-  rooms.forEach((r) => { r.count = products.filter((p) => p.category === r.name).length; });
+  rooms.forEach((r) => { r.count = products.filter((p) => roomsOf(p).includes(roomName(r.name))).length; });
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   } catch { /* storage blocked */ }
@@ -291,6 +301,6 @@ loadProductOverrides();
 
 // Shared by header search and the shop: every typed word must match.
 export const matchRug = (p, q) => {
-  const text = [p.name, p.category, p.weave, p.color, p.family, p.material, p.style, p.pattern, p.description, "rug"].join(" ").toLowerCase();
+  const text = [p.name, p.category, ...roomsOf(p), p.weave, p.color, p.family, p.material, p.style, p.pattern, p.description, "rug"].join(" ").toLowerCase();
   return q.toLowerCase().split(/\s+/).every((w) => text.includes(w));
 };

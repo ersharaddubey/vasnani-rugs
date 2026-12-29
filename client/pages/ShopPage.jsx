@@ -1,6 +1,6 @@
 import { Story } from "../components/OrderKit";
 import { useEffect, useState } from "react";
-import { matchRug, products } from "../data/products";
+import { matchRug, products, roomName, roomsOf, ROOMS } from "../data/products";
 import { SWATCH as swatch } from "../lib/autoTag";
 import { money } from "../lib/store";
 import { ownSize, priceFor, sizeGroups, sizeLabel } from "../data/sizes";
@@ -23,7 +23,7 @@ const groups = [
   ["pattern", "Pattern", (p) => p.pattern],
   ["designer", "Designer", (p) => p.designer],
   ["collection", "Collection", (p) => p.collection],
-  ["room", "Room", (p) => p.category],
+  ["room", "Room", roomsOf, ROOMS],
 ];
 const values = ([, , get, fixed]) => fixed || [...new Set(products.flatMap(get).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 
@@ -31,7 +31,7 @@ export default function ShopPage({ path }) {
   const params = new URLSearchParams(window.location.search);
   const [picked, setPicked] = useState(() => {
     const start = {};
-    for (const [from, key] of [["room", "room"], ["weave", "weave"], ["style", "style"], ["badge", "collection"]]) if (params.get(from)) start[key] = [params.get(from)];
+    for (const [from, key] of [["room", "room"], ["weave", "weave"], ["style", "style"], ["badge", "collection"]]) if (params.get(from)) start[key] = [key === "room" ? roomName(params.get(from)) : params.get(from)];
     for (const [key] of groups) if (params.getAll(key).length) start[key] = params.getAll(key);
     return start;
   });
