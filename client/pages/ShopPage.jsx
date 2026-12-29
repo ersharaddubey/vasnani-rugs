@@ -2,7 +2,7 @@ import { Story } from "../components/OrderKit";
 import { useEffect, useState } from "react";
 import { matchRug, products } from "../data/products";
 import { money } from "../lib/store";
-import { priceFor, sizeGroups, sizeLabel } from "../data/sizes";
+import { ownSize, priceFor, sizeGroups, sizeLabel } from "../data/sizes";
 import "./shop.css";
 
 const size = (p) => sizeGroups(p).flatMap(([, list]) => list);
@@ -10,7 +10,7 @@ const prices = [["Under ₹20,000", 0, 20000], ["₹20,000 - ₹50,000", 20000, 
 const swatch = { Blue: "#2f6690", Red: "#c0392b", Yellow: "#d99a1e", Pink: "#d57a9a", Green: "#5f8a55", Grey: "#8d8d92", Beige: "#c8ae85" };
 const groups = [
   ["ready", "Availability", (p) => (p.ready ? "Ready To Ship" : null), ["Ready To Ship"]],
-  ["size", "Size (ft.)", size],
+  ["size", "Size (cm)", size],
   ["color", "Color", (p) => p.family],
   ["material", "Material", (p) => p.material],
   ["price", "Price range", (p) => prices.find(([, a, b]) => p.price >= a && p.price < b)?.[0], prices.map((x) => x[0])],
@@ -84,7 +84,7 @@ export default function ShopPage({ path }) {
                     return (
                       <label key={v} className={count ? "" : "off"}>
                         <input type="checkbox" disabled={!count} checked={!!picked[key]?.includes(v)} onChange={() => toggle(key, v)} />
-                        {key === "color" && <i style={{ background: swatch[v] }} />}{v} <span>({count})</span>
+                        {key === "color" && <i style={{ background: swatch[v] }} />}{key === "size" ? sizeLabel(v) : v} <span>({count})</span>
                       </label>
                     );
                   })}
@@ -97,7 +97,7 @@ export default function ShopPage({ path }) {
         <section>
           <div className="shop-tools">
             <div className="shop-chips">
-              {chips.map(([key, v]) => <button type="button" key={key + v} onClick={() => toggle(key, v)}>{v} ✕</button>)}
+              {chips.map(([key, v]) => <button type="button" key={key + v} onClick={() => toggle(key, v)}>{key === "size" ? sizeLabel(v) : v} ✕</button>)}
               {(chips.length > 0 || q) && <button type="button" onClick={clear}>Clear all</button>}
               <span>{list.length} {list.length === 1 ? "rug" : "rugs"}</span>
             </div>
@@ -114,7 +114,7 @@ export default function ShopPage({ path }) {
                 </div>
                 <a className="shop-room" href={"/contact?subject=" + encodeURIComponent("View in my room: " + p.name)}>View in your room ⛶</a>
                 <h3><a href={`/product/${p.id}`}>{p.name}</a></h3>
-                <p>{p.weave} - {p.material}</p><p>{chosen(p) ? sizeLabel(chosen(p)) : p.size}</p><b>{money(cost(p))}</b>
+                <p>{p.weave} - {p.material}</p><p>{chosen(p) ? sizeLabel(chosen(p)) : sizeLabel(ownSize(p))}</p><b>{money(cost(p))}</b>
               </article>
             ))}
           </div>

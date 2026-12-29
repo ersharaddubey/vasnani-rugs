@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from "react";
-import { cm, priceFor } from "../data/sizes";
+import { cm, priceFor, sizeLabel } from "../data/sizes";
 import { ROOMS } from "./RoomPlan";
 
 // three.js is large, so it is downloaded only when a product page is opened.
@@ -22,8 +22,8 @@ export default function RoomPreview({ product, onPickSize }) {
       <Suspense fallback={<div className="pp-loading">Loading 3D view…</div>}>
         <Room3D room={room.id} index={index} rugWidth={width} rugDepth={depth} photo={product.image} label={`${product.name} in a ${room.name.toLowerCase()}, ${title}`} />
       </Suspense>
-      <div className="pp-options">{room.items.map(([name, ft], i) => <button type="button" key={name} aria-pressed={i === index} onClick={() => setIndex(i)}><b>{name}</b><span>{ft} ft · {cm(ft)}</span></button>)}</div>
-      {priceFor(product, size) && <button type="button" className="pp-add" onClick={() => onPickSize(size)}>Choose {size} ft</button>}
+      <div className="pp-options">{room.items.map(([name, ft], i) => <button type="button" key={name} aria-pressed={i === index} onClick={() => setIndex(i)}><b>{name}</b><span>{sizeLabel(ft)}</span></button>)}</div>
+      {priceFor(product, size) && <button type="button" className="pp-add" onClick={() => onPickSize(size)}>Choose {sizeLabel(size)}</button>}
       <p className="pp-note">A to-scale 3D illustration with this rug’s photo on the floor; colours can differ in a real room. <a href="/size-guide">Full size guide</a></p>
     </>
   );

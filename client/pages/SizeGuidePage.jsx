@@ -17,7 +17,6 @@ export default function SizeGuide() {
                 <h3>{title}</h3>
                 <Plan title={title} size={size} furniture={furniture} offset={offset} />
                 <b>{cm(size)}</b>
-                <span>{size} ft</span>
               </article>
             ))}
           </div>

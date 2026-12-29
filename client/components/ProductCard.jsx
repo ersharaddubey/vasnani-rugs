@@ -1,3 +1,4 @@
+import { ownSize, sizeLabel } from "../data/sizes";
 export default function ProductCard({ product }) {
   const price = (n) =>
     new Intl.NumberFormat("en-IN", {
@@ -16,7 +17,7 @@ export default function ProductCard({ product }) {
       </a>
       <div className="product-info">
         <p className="product-meta">
-          {product.weave} · {product.size}
+          {product.weave} · {sizeLabel(ownSize(product))}
         </p>
         <h3 className="product-name">
           <a href={`/product/${product.id}`}>{product.name}</a>

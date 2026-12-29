@@ -9,8 +9,8 @@ export const isCm = (s) => /cm/i.test(s) || numbers(s)[0] > 40;
 const feet = (s) => numbers(s).map((n) => (isCm(s) ? n / 30.48 : n));
 const area = (s) => feet(s).reduce((a, n) => a * n, 1);
 export const cm = (s) => feet(s).map((n) => Math.round(n * 30.48)).join(" × ") + " cm";
-export const sizeLabel = (s) => (isCm(s) ? String(s) : `${s} ft`);
-export const otherUnit = (s) => (isCm(s) ? feet(s).map((n) => n.toFixed(1)).join(" × ") + " ft" : cm(s));
+// Display is always in cm. Size keys stay as they are (cart, orders and the server use them).
+export const sizeLabel = (s) => cm(s).replace(/ × /g, "×");
 
 export function sizeGroups(p) {
   if (p.unique) return [["One of a kind", [ownSize(p)]]];

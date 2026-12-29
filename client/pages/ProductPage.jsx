@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { products } from "../data/products";
 import { money, navigate, readCart, writeCart } from "../lib/store";
-import { otherUnit, ownSize, priceFor, sizeGroups, sizeLabel, sqft } from "../data/sizes";
+import { ownSize, priceFor, sizeGroups, sizeLabel, sqft } from "../data/sizes";
 import RoomPreview from "../components/RoomPreview";
 import "./product.css";
 
@@ -51,10 +51,10 @@ export default function ProductPage({ path }) {
           <section>
             <h1>{p.name} {p.weave} Rug</h1>
             <p className="pp-tags"><span>✋ Handmade</span><span>🎨 {p.color}</span></p>
-            <p className="pp-price">{money(price)} <small>for {sizeLabel(chosen)} ({otherUnit(chosen)})</small></p>
+            <p className="pp-price">{money(price)} <small>for {sizeLabel(chosen)}</small></p>
             {sizeGroups(p).map(([label, list]) => <div key={label}>
-              <p className="pp-label">{label}, in feet</p>
-              <div className="pp-sizes">{list.map((x) => <button type="button" key={x} className={chosen === x ? "on" : ""} aria-pressed={chosen === x} onClick={() => setPick(x)}>{x}<small>{money(priceFor(p, x))}</small></button>)}</div>
+              <p className="pp-label">{label}, in cm</p>
+              <div className="pp-sizes">{list.map((x) => <button type="button" key={x} className={chosen === x ? "on" : ""} aria-pressed={chosen === x} onClick={() => setPick(x)}>{sizeLabel(x).replace(" cm", "")}<small>{money(priceFor(p, x))}</small></button>)}</div>
             </div>)}
             <p className="pp-note">{chosen === ownSize(p) ? "This is the listed size." : "Made to order in this size. We confirm the delivery time after you order."} <a href="#size-guide">Which size fits?</a></p>
             <div className="pp-qty">Quantity<span><button type="button" aria-label="Decrease" onClick={() => setQty(Math.max(1, qty - 1))}>−</button><b>{qty}</b><button type="button" aria-label="Increase" onClick={() => setQty(Math.min(max, qty + 1))}>+</button></span></div>

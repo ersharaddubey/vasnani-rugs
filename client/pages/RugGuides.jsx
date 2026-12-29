@@ -114,10 +114,10 @@ export function RugPlacement() {
           <table>
             <thead><tr><th>Room idea</th><th>Often works</th><th>Notes</th></tr></thead>
             <tbody>
-              <tr><td>Compact seating</td><td>5×8 ft</td><td>Front legs on rug</td></tr>
-              <tr><td>Main living</td><td>8×10 / 9×12 ft</td><td>Match sofa length</td></tr>
-              <tr><td>Dining 6-seater</td><td>8×10 ft</td><td>Check chair pull-out</td></tr>
-              <tr><td>King bed</td><td>9×12 ft</td><td>Or large runner set</td></tr>
+              <tr><td>Compact seating</td><td>152×244 cm</td><td>Front legs on rug</td></tr>
+              <tr><td>Main living</td><td>244×305 / 274×366 cm</td><td>Match sofa length</td></tr>
+              <tr><td>Dining 6-seater</td><td>244×305 cm</td><td>Check chair pull-out</td></tr>
+              <tr><td>King bed</td><td>274×366 cm</td><td>Or large runner set</td></tr>
             </tbody>
           </table>
         </div>
