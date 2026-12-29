@@ -1,5 +1,6 @@
 import SlideEditor from "../components/SlideEditor";
 import BulkEditPanel from "../components/BulkEditPanel";
+import AutoTagPanel from "../components/AutoTagPanel";
 import BulkUploadPanel from "../components/BulkUploadPanel";
 import { useEffect, useRef, useState } from "react";
 import { products, photos, saveProducts, resetProducts } from "../data/products";
@@ -16,6 +17,7 @@ const NAV = [
   { id: "products", label: "Products", icon: "▦" },
   { id: "bulk-upload", label: "Bulk Product Upload", icon: "⬆" },
   { id: "bulk-edit", label: "Bulk Price & Details", icon: "✎" },
+  { id: "auto-tag", label: "Auto Name & Tags", icon: "✦" },
   { id: "home", label: "Home page", icon: "⌂" },
   { id: "announcement", label: "Announcement", icon: "☰" },
   { id: "about", label: "About", icon: "※" },
@@ -131,7 +133,9 @@ export default function AdminPage({ initialSection } = {}) {
     e.preventDefault();
     if (!String(form.name).trim()) return flash("Name is required.", true);
     if (!String(form.image).trim()) return flash("Image is required.", true);
-    const item = toProduct(form);
+    const old = list.find((p) => p.id === Number(form.id));
+    const item = { ...old, ...toProduct(form) };
+    if (old && old.color !== item.color) { delete item.colors; item.family = item.color; }
     const exists = list.some((p) => p.id === item.id);
     const next = exists ? list.map((p) => (p.id === item.id ? item : p)) : [...list, item];
     saveProducts(next); setList([...products]); setEditing(false); setForm(emptyForm());
@@ -373,6 +377,8 @@ export default function AdminPage({ initialSection } = {}) {
         )}
 
         {section === "bulk-edit" && <BulkEditPanel />}
+
+        {section === "auto-tag" && <AutoTagPanel />}
 
         {section === "sliders" && <SlideEditor content={content} setContent={setContent} onSave={saveContent} />}
 

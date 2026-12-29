@@ -1,3 +1,4 @@
+import { products } from "./data/products";
 import { lazy, Suspense, useEffect, useState } from "react";
 import AnnouncementBar from "./components/AnnouncementBar";
 import Header from "./components/Header";
@@ -43,7 +44,8 @@ function RouteView() {
       "/admin": ["Admin | Vasanani Rugs", "Product catalogue admin for Vasanani Rugs."],
       "/admin/bulk-upload": ["Bulk Product Upload | Vasanani Admin", "Bulk folder scan, mapping and product preview for Vasanani Rugs."]
     };
-    const pageMeta = pageTitles[path] || pages[path] || ["Vasanani Rugs | Rugs for Your Space", "Explore the Vasanani Rugs collection, product information and customer guides."];
+    const rug = path.startsWith("/product/") && products.find((x) => x.id === Number(path.split("/")[2]));
+    const pageMeta = (rug && [`${rug.name} ${rug.weave} Rug | Vasanani Rugs`, String(rug.description || "").slice(0, 160)]) || pageTitles[path] || pages[path] || ["Vasanani Rugs | Rugs for Your Space", "Explore the Vasanani Rugs collection, product information and customer guides."];
     document.title = pageMeta[0];
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {

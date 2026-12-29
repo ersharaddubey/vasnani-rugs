@@ -7,7 +7,8 @@ export const DETAIL_FIELDS = [
   ["style", "Style", ["Traditional", "Modern", "Transitional", "Tribal", "Contemporary"]],
   ["badge", "Badge", ["Bestseller", "New", "Sale", "Premium"]],
   ["collection", "Collection"],
-  ["color", "Color"],
+  ["pattern", "Pattern", ["Abstract", "Geometric", "Floral", "Solid", "Striped", "Textured", "Traditional", "Distressed", "Tribal"]],
+  ["color", "Color (comma separated)"],
   ["description", "Description"],
 ];
 
@@ -32,6 +33,7 @@ export function applyBulk(list, ids, price, details) {
     const originalPrice = next === p.price || !(p.price > 0)
       ? p.originalPrice
       : Math.max(next, Math.round(((p.originalPrice || p.price) / p.price) * next));
-    return { ...p, ...filled, price: next, originalPrice };
+    const colors = filled.color?.split(/[,&]/).map((c) => c.trim()).filter(Boolean);
+    return { ...p, ...filled, ...(colors?.length && { colors, family: colors[0] }), price: next, originalPrice };
   });
 }

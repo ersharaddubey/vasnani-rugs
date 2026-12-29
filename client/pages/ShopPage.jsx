@@ -1,17 +1,19 @@
 import { Story } from "../components/OrderKit";
 import { useEffect, useState } from "react";
 import { matchRug, products } from "../data/products";
+import { SWATCH as swatch } from "../lib/autoTag";
 import { money } from "../lib/store";
 import { ownSize, priceFor, sizeGroups, sizeLabel } from "../data/sizes";
 import "./shop.css";
 
 const size = (p) => sizeGroups(p).flatMap(([, list]) => list);
 const prices = [["Under ₹20,000", 0, 20000], ["₹20,000 - ₹50,000", 20000, 50000], ["₹50,000 - ₹1,00,000", 50000, 100000]];
-const swatch = { Blue: "#2f6690", Red: "#c0392b", Yellow: "#d99a1e", Pink: "#d57a9a", Green: "#5f8a55", Grey: "#8d8d92", Beige: "#c8ae85" };
 const groups = [
   ["ready", "Availability", (p) => (p.ready ? "Ready To Ship" : null), ["Ready To Ship"]],
   ["size", "Size (cm)", size],
-  ["color", "Color", (p) => p.family],
+  ["color", "Color", (p) => (p.colors?.length ? p.colors : p.family)],
+  ["multi", "Colour mix", (p) => (p.colors?.length > 1 ? "Multicolour" : p.colors?.length ? "Single colour" : null)],
+  ["tone", "Tone", (p) => p.tone],
   ["material", "Material", (p) => p.material],
   ["price", "Price range", (p) => prices.find(([, a, b]) => p.price >= a && p.price < b)?.[0], prices.map((x) => x[0])],
   ["shape", "Shape", (p) => p.shape],
@@ -22,7 +24,7 @@ const groups = [
   ["collection", "Collection", (p) => p.collection],
   ["room", "Room", (p) => p.category],
 ];
-const values = ([, , get, fixed]) => fixed || [...new Set(products.flatMap(get))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+const values = ([, , get, fixed]) => fixed || [...new Set(products.flatMap(get).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 
 export default function ShopPage({ path }) {
   const params = new URLSearchParams(window.location.search);
@@ -76,6 +78,7 @@ export default function ShopPage({ path }) {
             {groups.map((g) => {
               const [key, title, get] = g;
               const all = values(g);
+              if (!all.length) return null;
               return (
                 <fieldset key={key}>
                   <legend>{title}</legend>
